@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import ExamsPanel from './ExamsPanel.jsx';
 import TimetablePanel from './TimetablePanel.jsx';
 import ResultsSystem from './ResultsSystem.jsx';
@@ -51,6 +52,7 @@ export default function AcademicDashboard() {
             <p>Ratiba kuu, ripoti za walimu, mitihani na matokeo viko chini yako.</p>
           </section>
         )}
+        {tab === 'home' && <EventBanner />}
         {tab === 'home' && <AcademicHome go={go} />}
         {tab === 'timetable' && <TimetablePanel />}
         {tab === 'reports' && <AcademicReports />}
@@ -79,3 +81,4 @@ export default function AcademicDashboard() {
     </div>
   );
 }
+

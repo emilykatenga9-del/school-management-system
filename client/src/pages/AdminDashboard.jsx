@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import { useNavigate } from 'react-router-dom';
 import AdminExtras from './AdminExtras.jsx';
@@ -78,7 +79,7 @@ export default function AdminDashboard() {
         {showBell && <div className="card bell-panel"><div className="card-head"><h3 className="card-title"><Megaphone size={20} /> Matangazo ({lists.announcements.length})</h3><button className="link-btn" onClick={()=>setShowBell(false)}>Funga</button></div>{lists.announcements.slice().reverse().map(a=><div className="ann-row" key={a._id}><b>{a.title}</b><p>{a.content||a.message||""}</p></div>)}{lists.announcements.length===0 && <p className="muted">Hakuna matangazo.</p>}</div>}        <section className="hero"><div><small>{new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small>
           <h1>Karibu tena, {me?.firstName || "Admin"}</h1><p>Muhtasari wa shule kwa leo: wanafunzi, walimu, madarasa na malipo.</p></div>
           <div className="hero-btns"><button onClick={()=>setTab('register')}>Sajili Mpya</button><button className="ghost" onClick={()=>setTab('extras')}>Angalia Payments</button></div>
-        </section>
+        </section><EventBanner />
         {msg && <div className="card"><p>{msg}</p></div>}        {me && !me.photo && <div className="card photo-prompt"><div><b>Weka profile picture yako</b><p>Bonyeza duara la jina lako juu kulia, chagua picha.</p></div><label className="upload-btn">Chagua Picha<input type="file" accept="image/*" hidden onChange={uploadPhoto} /></label></div>}
         {tab==='overview' && <>
           <div className="stat-grid">{stats.map(([Icon,label,value,sub,color])=>(

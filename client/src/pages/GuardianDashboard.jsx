@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import PayBills from './PayBills.jsx';
@@ -39,7 +40,7 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
     {menu.map(([k,l,Icon])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}><Icon size={19}/>{l}<ChevronRight size={16} className="side-arrow"/></button>)}
     <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Toka</button></aside>
     <main className="admin-main"><div className="topbar"><div><h3 style={{color:'#fff'}}>{menu.find(m=>m[0]===tab)?.[1]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-    <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Watoto wako, ada, mahudhurio na matangazo viko hapa. Unaweza kulipa ada moja kwa moja.</p></div></section>
+    <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Watoto wako, ada, mahudhurio na matangazo viko hapa. Unaweza kulipa ada moja kwa moja.</p></div></section><EventBanner />
     {tab==='home'&&<><div className="module-grid">
       <button className="module-box" onClick={()=>setTab('students')} style={{textAlign:'left',cursor:'pointer',border:'none'}}><Users size={22} color="#2563eb"/><b>Watoto Wangu</b><span className="module-big">{kids.length}</span><span>{kids.map(k=>k.user?.firstName).join(', ')||'Hakuna bado'}</span></button>
       <button className="module-box" onClick={()=>setTab('payments')} style={{textAlign:'left',cursor:'pointer',border:'none'}}><Wallet size={22} color="#d97706"/><b>Deni la Ada</b><span className="module-big">{balance.toLocaleString()} TZS</span><span>{bills.length} bili, bonyeza kulipa</span></button>

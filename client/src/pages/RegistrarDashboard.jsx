@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import TransactionsPanel from './TransactionsPanel.jsx';
@@ -30,7 +31,7 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     {menu.map(([k,l,Icon])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}><Icon size={19}/>{l}<ChevronRight size={16} className="side-arrow"/></button>)}
     <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Toka</button></aside>
     <main className="admin-main"><div className="topbar"><div><h3 style={{color:'#fff'}}>{menu.find(m=>m[0]===tab)?.[1]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-    <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Udahili, kumbukumbu za wanafunzi na wazazi, na orodha za madarasa viko chini yako.</p></div></section>
+    <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Udahili, kumbukumbu za wanafunzi na wazazi, na orodha za madarasa viko chini yako.</p></div></section><EventBanner />
     {tab==='home'&&<div className="module-grid">{[['students','Wanafunzi'],['guardians','Wazazi'],['classes','Madarasa'],['teachers','Walimu']].map(([k,l])=>
       <button key={k} className="module-box" onClick={()=>setTab(k)} style={{textAlign:'left',cursor:'pointer',border:'none'}}><b>{l}</b><span className="module-big">{counts[k]??'...'}</span><span>Bonyeza kuona orodha</span></button>)}</div>}
     {tab==='students'&&<List path="/registrar/students" empty="Hakuna wanafunzi bado." reset/>}

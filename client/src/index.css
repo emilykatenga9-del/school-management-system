@@ -574,3 +574,14 @@ body{background:#0d1b33}
   .bottom-nav button.active{background:#c9a227;color:#0d1b33;font-weight:700}
   .sheet{max-height:75vh;overflow-y:auto}
 }
+
+/* Event banner */
+.event-banner{background:linear-gradient(120deg,#7c2d12,#b45309 55%,#c9a227);border-radius:18px;padding:14px 16px;margin:14px 0;color:#fff;cursor:pointer}
+.event-head{display:flex;align-items:center;gap:12px}
+.event-icon{font-size:34px}
+.event-text{flex:1}.event-text b{font-size:17px}.event-text p{margin:2px 0 0;color:#fde68a;font-size:13px}
+.event-prep{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:12px 14px;cursor:default}
+.event-prep-title{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 8px}
+.event-prep label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.event-prep label.done{text-decoration:line-through;opacity:.65}
+.event-prep input{width:18px;height:18px;accent-color:#c9a227}

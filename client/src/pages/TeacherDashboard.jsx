@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import ExamsPanel from './ExamsPanel.jsx';
@@ -51,7 +52,7 @@ export default function TeacherDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Ripoti ya kufundisha, assignment na alama za masomo yako viko hapa.</p></div></section>
+      <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Ripoti ya kufundisha, assignment na alama za masomo yako viko hapa.</p></div></section><EventBanner />
       {tab==='home' && <>
         <div className="module-grid">
           <button className="module-box" onClick={()=>go('exams')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><FileText size={22} color="#2563eb"/><b>Mitihani ya masomo yangu</b><span className="module-big" style={{color:'#fff'}}>{exams.length}</span><span>{bilaAlama} bado hazina alama</span></button>

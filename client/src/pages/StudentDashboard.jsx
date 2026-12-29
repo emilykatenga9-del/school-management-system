@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import StudentSubmissions from './StudentSubmissions.jsx';
@@ -91,7 +92,7 @@ export default function StudentDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Assignments, notes, mitihani na malipo yako viko hapa.</p></div></section>
+      <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Assignments, notes, mitihani na malipo yako viko hapa.</p></div></section><EventBanner />
       {tab==='home' && <>
         <div className="module-grid">
           {box('assignments',ClipboardList,'#dc2626','Assignments zinazosubiri',pending,'kati ya '+asg.length+' zote')}

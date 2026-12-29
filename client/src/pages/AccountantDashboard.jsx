@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import EventBanner from './EventBanner.jsx';
 import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import PaymentsPanel from './PaymentsPanel.jsx';
@@ -76,7 +77,7 @@ export default function AccountantDashboard() {
         <section className="hero"><div>
           <h1>Karibu, {user?.firstName}</h1>
           <p>Wewe ndiye unajaza malipo. Mkuu anaona ripoti tu.</p>
-        </div></section>
+        </div></section><EventBanner />
         {tab === 'home' && <>
           <div className="module-grid">
             {[[Wallet,'Ada & Malipo','Kujaza na kubadili malipo','payments','#2563eb'],
