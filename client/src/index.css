@@ -715,3 +715,39 @@ body{font-size:15px!important}
   .login-btn{height:54px;font-size:17px}
   .login-footer{margin-top:auto;font-size:12px}
 }
+
+/* Login sample 1: nyeupe, navy na gold */
+.login-page{background:#fff!important;position:fixed;inset:0;height:100dvh;overflow:hidden;display:flex;justify-content:center}
+.login-content{width:100%;max-width:400px;height:100%;display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:28px 26px 22px;box-sizing:border-box}
+.login-logo{width:76px;height:76px;margin:0 auto 12px;border:2px solid #c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff}
+.login-logo svg{width:46px;height:46px}
+.login-title{font-size:30px;letter-spacing:5px;color:#12284b;margin:0;font-weight:800}
+.login-divider{display:flex;align-items:center;gap:10px;margin:10px auto 12px;width:230px}
+.login-divider span{flex:1;height:1px;background:#d9c27a}
+.login-divider i{width:7px;height:7px;background:#c9a227;transform:rotate(45deg)}
+.login-school{font-size:15px;color:#24344d;font-weight:600;margin:0}
+.login-diocese{font-size:13px;color:#7a8494;margin:3px 0 0}
+.login-welcome{font-size:22px;color:#12284b;margin:26px 0 4px;text-align:left}
+.login-sub{font-size:14px;color:#7a8494;margin:0 0 16px;text-align:left}
+.login-form{text-align:left;display:flex;flex-direction:column;background:none;border:0;box-shadow:none;padding:0;margin:0}
+.login-label{font-size:14px;font-weight:600;color:#24344d;margin:12px 0 6px}
+.login-label:first-of-type{margin-top:0}
+.login-form input{width:100%;height:50px;border:1.5px solid #d7dce6;border-radius:12px;padding:0 14px;font-size:16px;box-sizing:border-box;background:#f8fafc;color:#12284b}
+.login-form input:focus{outline:none;border-color:#12284b;background:#fff}
+.login-forgot{font-size:13px;color:#7a8494;text-align:right;margin:10px 0 0}
+.login-btn{margin-top:18px;height:52px;border:0;border-radius:12px;background:#12284b;color:#fff;font-size:16px;font-weight:700;width:100%}
+.login-footer{margin-top:auto;padding-top:20px;font-size:11px;letter-spacing:3px;color:#98a2b3}
+@media(max-width:820px){
+  html{zoom:.68}
+  .login-page{height:147dvh}
+  .login-content{padding:40px 36px 30px}
+  .login-logo{width:88px;height:88px}
+  .login-title{font-size:36px}
+  .login-school{font-size:17px}
+  .login-diocese{font-size:15px}
+  .login-welcome{font-size:26px;margin-top:34px}
+  .login-sub{font-size:16px}
+  .login-label{font-size:16px}
+  .login-form input{height:56px;font-size:17px}
+  .login-btn{height:56px;font-size:17px}
+}
