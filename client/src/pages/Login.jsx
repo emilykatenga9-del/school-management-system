@@ -40,8 +40,6 @@ export default function Login() {
         <div className="login-divider"><span></span><i></i><span></span></div>
         <p className="login-school">Saint John Henry Newman School</p>
         <p className="login-diocese">Jimbo Katoliki Kigoma</p>
-        <h2 className="login-welcome">Karibu tena</h2>
-        <p className="login-sub">Ingia kuendelea na masomo yako</p>
 
         <form className="login-form" onSubmit={handleSubmit}>
           {error && <div className="error">{error}</div>}
