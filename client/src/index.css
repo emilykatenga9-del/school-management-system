@@ -322,3 +322,30 @@ body{font-size:14px}
   .admin-form button { width: 100% !important; }
   .data-table { display: block; overflow-x: auto; }
 }
+
+/* Mobile bottom menu */
+@media (max-width: 1100px) {
+  html, body { overflow-x: hidden; }
+  .admin-shell, .admin-shell.dark { display: block !important; }
+  .admin-side { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 50; height: auto; flex-direction: row; align-items: stretch; overflow-x: auto; overflow-y: hidden; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; background: #0d1626 !important; border-top: 1px solid #1c2a42; scrollbar-width: none; }
+  .admin-side::-webkit-scrollbar { display: none; }
+  .admin-logo, .side-label, .side-card { display: none !important; }
+  .admin-side > button { width: auto; flex: 1 0 64px; flex-direction: column; justify-content: center; gap: 3px; font-size: 11px; padding: 7px 4px; border-radius: 12px; text-align: center; }
+  .logout { margin: 0 !important; }
+  .admin-main { padding: 12px 12px 96px !important; }
+  .topbar { margin: 0 0 16px; padding: 10px 0; height: auto; flex-wrap: wrap; }
+  .search-box { order: 3; width: 100%; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero h1 { font-size: 20px; }
+  .hero-btns { width: 100%; }
+  .hero-btns button { flex: 1; padding: 10px 6px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 13px; }
+  .stat-card h2 { font-size: 17px; overflow-wrap: anywhere; }
+  .dash-grid, .admin-grid { grid-template-columns: 1fr; }
+  .card { padding: 14px; margin-bottom: 12px; }
+  .module-grid { grid-template-columns: 1fr 1fr; }
+  .admin-form { grid-template-columns: 1fr; }
+  .admin-form button { width: 100% !important; }
+  .data-table { display: block; overflow-x: auto; }
+}
