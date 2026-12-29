@@ -122,6 +122,20 @@ const deleteStudent = async (req, res) => {
     }
 };
 
+const resetStudentPassword = async (req, res) => {
+    try {
+        const student = await StudentModel.findById(req.params.id);
+        if (!student) return res.status(404).json({ success: false, message: 'Mwanafunzi hajapatikana' });
+        const newPassword = (req.body.password || '1234').toString();
+        if (newPassword.length < 4) return res.status(400).json({ success: false, message: 'Password iwe angalau herufi 4' });
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        await UserModel.findByIdAndUpdate(student.user, { password: hashedPassword });
+        return res.json({ success: true, message: 'Password imerudishwa kuwa ' + newPassword });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 const requestStudentControlChange = async (req, res) => {
   try {
     const { controlNumber, reason } = req.body;
@@ -145,4 +159,4 @@ const reviewStudentControlChange = async (req, res) => {
     return res.json({ success:true, message: req.body.approve ? 'Imepitishwa, control number imebadilika' : 'Ombi limekataliwa', data:s });
   } catch(e){ return res.status(500).json({ success:false, message:e.message }); }
 };
-module.exports = { requestStudentControlChange, reviewStudentControlChange, addStudent, getStudents, getStudentById, updateStudent, deleteStudent };
+module.exports = { requestStudentControlChange, reviewStudentControlChange, addStudent, getStudents, getStudentById, updateStudent, deleteStudent, resetStudentPassword };

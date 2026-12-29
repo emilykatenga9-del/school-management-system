@@ -1,7 +1,7 @@
 ﻿const { Router } = require('express');
 const { userProtector, requireRole } = require('../middleware/user.middleware.js');
 const { handleUserPhotoUpload } = require('../middleware/multer.middleware.js');
-const { addStudent, getStudents, getStudentById, updateStudent } = require('../controllers/student.controller.js');
+const { addStudent, getStudents, getStudentById, updateStudent, resetStudentPassword } = require('../controllers/student.controller.js');
 const { addGuardian, getGuardians, getGuardianById, updateGuardian } = require('../controllers/guardian.controller.js');
 const { getClasses, getClassByID } = require('../controllers/class.controller.js');
 const { addTeacher, getTeachers } = require('../controllers/teacher.controller.js');
@@ -18,6 +18,7 @@ router.post('/students', handleUserPhotoUpload, addStudent);
 router.get('/students', getStudents);
 router.get('/students/:id', getStudentById);
 router.patch('/students/:id', handleUserPhotoUpload, updateStudent);
+router.patch('/students/:id/reset-password', resetStudentPassword);
 router.post('/guardians', handleUserPhotoUpload, addGuardian);
 router.get('/guardians', getGuardians);
 router.get('/guardians/:id', getGuardianById);
@@ -36,5 +37,3 @@ router.get('/events', getEvents);
 router.get('/announcements', (req, res, next) => { req.query.targetAudience = 'all,staff,registrar'; next(); }, getAnnouncements);
 router.get('/transactions', getTransactions);
 module.exports = router;
-
-
