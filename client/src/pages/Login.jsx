@@ -56,8 +56,9 @@ export default function Login() {
           <p className="login-forgot">Umesahau nenosiri? Wasiliana na ofisi ya shule.</p>
           <button className="login-btn" disabled={loading}>{loading ? 'Inaingia...' : 'Ingia'}</button>
         </form>
-        <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI</p>
+        <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI<br/><small>{window.location.origin}</small></p>
       </div>
     </div>
   );
 }
+
