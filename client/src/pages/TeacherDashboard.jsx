@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import ExamsPanel from './ExamsPanel.jsx';
 import ResultsSystem from './ResultsSystem.jsx';
@@ -66,6 +67,7 @@ export default function TeacherDashboard(){
       {tab==='attendance' && <Attendance/>}
       {tab==='events' && <Events/>}
       {tab==='announcements' && <Announcements/>}
-    </main>
+    </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+

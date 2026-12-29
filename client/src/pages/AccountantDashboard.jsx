@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import PaymentsPanel from './PaymentsPanel.jsx';
 import TransactionsPanel from './TransactionsPanel.jsx';
@@ -96,9 +97,10 @@ export default function AccountantDashboard() {
           <div className="card"><h3 className="card-title">{labels[tab]}</h3>
             <p className="muted">Sehemu hii bado haijaunganishwa. Kwa sasa tumia Ada & Malipo.</p></div>}
         {tab === 'announcements' && <Announcements />}
-      </main>
+      </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
     </div>
   );
 }
+
 
 

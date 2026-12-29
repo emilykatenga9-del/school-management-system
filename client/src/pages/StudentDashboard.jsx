@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import StudentSubmissions from './StudentSubmissions.jsx';
 import PayBills from './PayBills.jsx';
@@ -111,8 +112,9 @@ export default function StudentDashboard(){
       {tab==='events' && <List path="/student/events" empty="Hakuna matukio bado."/>}
       {tab==='announcements' && <List path="/student/announcements" empty="Hakuna matangazo bado."/>}
       {tab==='complaints' && <Complaints/>}
-    </main>
+    </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 

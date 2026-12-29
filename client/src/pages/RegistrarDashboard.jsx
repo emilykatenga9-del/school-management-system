@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import TransactionsPanel from './TransactionsPanel.jsx';
 import RegisterPanel from './RegisterPanel.jsx';
@@ -43,4 +44,4 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     {tab==='register'&&<RegisterPanel role="registrar"/>}
     {tab==='staff'&&<List path="/registrar/staff" empty="Hakuna wafanyakazi bado."/>}
     {tab==='announcements'&&<List path="/registrar/announcements" empty="Hakuna matangazo bado."/>}
-    </main></div>; }
+    </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }

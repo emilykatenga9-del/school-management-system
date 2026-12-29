@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import { useNavigate } from 'react-router-dom';
 import AdminExtras from './AdminExtras.jsx';
 import ExamsPanel from './ExamsPanel.jsx';
@@ -138,8 +139,9 @@ export default function AdminDashboard() {
             {person('staff', [{ name:'role', el:(<select key="r" required defaultValue="" onChange={(e)=>set('staff_role',e.target.value)}><option value="" disabled>Chagua kazi</option><option value="academic">Mkuu wa Taaluma</option><option value="accountant">Mhasibu</option><option value="registrar">Registrar</option></select>)}])}
             <p className="muted">Mfanyakazi anaingia kwa email na password uliyoweka.</p></div>
         </>}
-      </main></div>);
+      </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>);
 }
+
 
 
 

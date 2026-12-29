@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import BottomNav from './BottomNav.jsx';
 import api from '../lib/api.js';
 import PayBills from './PayBills.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -55,4 +56,5 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
     {tab==='events'&&<List path="/guardian/events" empty="Hakuna matukio bado."/>}
     {tab==='announcements'&&<List path="/guardian/announcements" empty="Hakuna matangazo bado."/>}
     {tab==='complaints'&&<Complaints/>}
-    </main></div>; }
+    </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
+
