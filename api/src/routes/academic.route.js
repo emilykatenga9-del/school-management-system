@@ -1,0 +1,44 @@
+﻿const { Router } = require('express');
+const { userProtector, requireRole } = require('../middleware/user.middleware.js');
+const { addExam, getExams, getExamById, updateExam, deleteExam, updateResults, submitResults, uploadExamFile, approvePaper, returnPaper } = require('../controllers/exam.controller.js');
+const { getClasses } = require('../controllers/class.controller.js');
+const { getTeachers } = require('../controllers/teacher.controller.js');
+const { getStudents } = require('../controllers/student.controller.js');
+const { getTimetable, addTimetable, deleteTimetable, updateTimetable, copyTimetable } = require('../controllers/timetable.controller.js');
+const { handlePdfUpload } = require('../middleware/multer.middleware.js');
+const { getLessons, approveLesson, returnLesson } = require('../controllers/lesson.controller.js');
+const { getAttendances } = require('../controllers/attendance.controller.js');
+const { getAnnouncements, addAnnouncement } = require('../controllers/announcement.controller.js');
+const router = Router();
+const StudentModel = require('../models/student.model.js');
+router.use(userProtector, requireRole('academic'));
+router.get('/classes', getClasses);
+router.get('/teachers', getTeachers);
+router.get('/students', getStudents);
+router.patch('/students/:id/results-info', async (req, res) => { try { const s = await StudentModel.findByIdAndUpdate(req.params.id, { character: req.body.character, combination: req.body.combination }, { new: true }); if (!s) return res.status(404).json({ success: false, message: 'Mwanafunzi hajapatikana' }); return res.json({ success: true, data: s }); } catch (e) { return res.status(500).json({ success: false, message: e.message }); } });
+router.post('/exams', addExam);
+router.get('/exams', getExams);
+router.get('/exams/:id', getExamById);
+router.patch('/exams/:id', updateExam);
+router.delete('/exams/:id', deleteExam);
+router.patch('/exams/:id/results', updateResults);
+router.patch('/exams/:id/submit', submitResults);
+router.get('/timetable', getTimetable);
+router.post('/timetable', addTimetable);
+router.delete('/timetable/:id', deleteTimetable);
+router.patch('/timetable/:id', updateTimetable);
+router.post('/timetable/copy', copyTimetable);
+router.post('/exams/:id/paper', handlePdfUpload, uploadExamFile('paperUrl'));
+router.post('/exams/:id/marking-scheme', handlePdfUpload, uploadExamFile('markingSchemeUrl'));
+router.patch('/exams/:id/paper-approve', approvePaper);
+router.patch('/exams/:id/paper-return', returnPaper);
+router.get('/lessons', getLessons);
+router.patch('/lessons/:id/approve', approveLesson);
+router.patch('/lessons/:id/return', returnLesson);
+router.get('/attendance', getAttendances);
+router.post('/announcements', (req,res,next)=>{ req.body.category='academic'; next(); }, addAnnouncement);
+router.get('/announcements', (req, res, next) => { req.query.targetAudience = 'all,staff,academic,teachers'; next(); }, getAnnouncements);
+module.exports = router;
+
+
+

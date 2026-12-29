@@ -1,0 +1,51 @@
+﻿import { useEffect, useState } from 'react';
+import api from '../lib/api.js';
+const TYPES=[['students','🎓 Mwanafunzi'],['guardians','👨‍👩‍👧 Mzazi / Mlezi'],['teachers','👩‍🏫 Mwalimu'],['staff','🧑‍💼 Mfanyakazi']];
+const inp={padding:10,borderRadius:8,border:'1px solid #cbd5e1',width:'100%'};
+export default function RegisterPanel({ role }) {
+  const [type,setType]=useState('students'); const [msg,setMsg]=useState(''); const [busy,setBusy]=useState(false);
+  const [classes,setClasses]=useState([]); const [newG,setNewG]=useState(false); const [guardians,setGuardians]=useState([]);
+  useEffect(()=>{ api.get('/'+role+'/classes').then(r=>setClasses(r.data.data||[])).catch(()=>{});
+                  api.get('/'+role+'/guardians').then(r=>setGuardians(r.data.data||[])).catch(()=>{}); },[role]);
+  const submit=async(e)=>{ e.preventDefault(); setBusy(true); setMsg('');
+    const f=Object.fromEntries(new FormData(e.target).entries()); const g={}; Object.keys(f).filter(k=>k.startsWith('g_')).forEach(k=>{ g[k.slice(2)]=f[k]; delete f[k]; });
+    Object.keys(f).forEach(k=>{ if(f[k]==='') delete f[k]; });
+    try{ if(type==='students'&&newG){ const gr=await api.post('/'+role+'/guardians',g); f.guardian=gr.data.data._id; } const r=await api.post('/'+role+'/'+type,f);
+      setMsg('✅ Amesajiliwa: '+f.firstName+' '+f.lastName+' ('+f.email+'). Password yake ni ile uliyoweka.');
+      e.target.reset(); setNewG(false);
+      if(type==='guardians') api.get('/'+role+'/guardians').then(r=>setGuardians(r.data.data||[])).catch(()=>{});
+    }catch(err){ setMsg('❌ '+(err.response?.data?.message||err.message)); } finally{ setBusy(false); } };
+  const F=({name,label,...p})=><label style={{display:'block'}}>{label}<input name={name} style={inp} {...p}/></label>;
+  return <div className="card"><h3 className="card-title">Usajili Mpya</h3>
+    <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:16}}>
+      {TYPES.map(([k,l])=><button key={k} onClick={()=>{setType(k);setMsg('');}} className="btn" style={{opacity:type===k?1:0.55}}>{l}</button>)}
+    </div>
+    <form onSubmit={submit} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:12}}>
+      <F name="firstName" label="Jina la kwanza *" required/>
+      <F name="lastName" label="Jina la mwisho *" required/>
+      <F name="email" label="Email *" type="email" required placeholder="mf. juma@school.ac.tz"/>
+      <F name="password" label="Password ya awali * (herufi 8+)" required minLength={8} placeholder="mf. Juma@123"/>
+      <label>Jinsia<select name="gender" style={inp}><option value="">Chagua</option><option value="male">Kiume</option><option value="female">Kike</option></select></label>
+      <F name="phone" label="Namba ya simu" placeholder="07..."/>
+      <F name="dateOfBirth" label="Tarehe ya kuzaliwa" type="date"/>
+      {type==='students'&&<>
+        <label>Darasa<select name="classId" style={inp}><option value="">Bila darasa</option>{classes.map(c=><option key={c._id} value={c._id}>{c.className}</option>)}</select></label>
+        <label>Mzazi / Mlezi<select name="guardian" style={inp} onChange={e=>setNewG(e.target.value==='new')}><option value="">Bila mzazi</option><option value="new">➕ Sajili mzazi mpya hapa hapa</option>{guardians.map(g=><option key={g._id} value={g._id}>{g.user?.firstName} {g.user?.lastName}</option>)}</select></label>
+        <F name="emergencyContact" label="Namba ya dharura *" required placeholder="07..."/>
+        {newG&&<><F name="g_firstName" label="Mzazi: Jina la kwanza *" required/><F name="g_lastName" label="Mzazi: Jina la mwisho *" required/><F name="g_email" label="Mzazi: Email *" type="email" required/><F name="g_password" label="Mzazi: Password * (8+)" required minLength={8}/><F name="g_phone" label="Mzazi: Simu"/></>}
+      </>}
+      {type==='teachers'&&<>
+        <F name="qualificationTitle" label="Sifa / Shahada" placeholder="mf. BEd, Diploma"/>
+        <F name="qualificationDocument" label="Namba/jina la cheti *" required placeholder="mf. Cheti cha Ualimu 2020"/>
+      </>}
+      {type==='staff'&&<label>Kazi *<select name="role" style={inp} required>
+        <option value="academic">Mkuu wa Taaluma (Academic)</option>
+        <option value="accountant">Mhasibu (Accountant)</option>
+        <option value="registrar">Registrar</option></select></label>}
+      <div style={{alignSelf:'end'}}><button className="btn" disabled={busy} style={{width:'100%'}}>{busy?'Inasajili...':'✅ Sajili'}</button></div>
+    </form>
+    {msg&&<p style={{marginTop:14}}>{msg}</p>}
+    <p className="muted">Mtu aliyesajiliwa anaingia kwa email na password uliyoweka hapa.</p>
+  </div>;
+}
+
