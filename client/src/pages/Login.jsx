@@ -42,7 +42,7 @@ export default function Login() {
         <p className="login-school">Saint John Henry Newman School</p>
         <p className="login-diocese">Jimbo Katoliki Kigoma</p>
 
-        <form className="login-form" onSubmit={handleSubmit}>
+        <h2 className="login-welcome">Karibu tena</h2><p className="login-sub">Ingia kuendelea kwenye akaunti yako</p><form className="login-form" onSubmit={handleSubmit}>
           {error && <div className="error">{error}</div>}
           <label className="login-label">Barua pepe</label>
           <input type="email" placeholder="mfano@shule.ac.tz" value={email} onChange={(e) => setEmail(e.target.value)} required />
@@ -56,9 +56,10 @@ export default function Login() {
           <p className="login-forgot">Umesahau nenosiri? Wasiliana na ofisi ya shule.</p>
           <button className="login-btn" disabled={loading}>{loading ? 'Inaingia...' : 'Ingia'}</button>
         </form>
-        <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI<br/><small>{window.location.origin}</small></p>
+        <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI</p>
       </div>
     </div>
   );
 }
+
 

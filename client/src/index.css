@@ -638,3 +638,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .module-big{font-size:24px!important}
   .login-content h1{font-size:32px!important}
 }
+
+/* Login iliyopangika */
+.login-page{min-height:100dvh;align-items:flex-start}
+.login-content{display:flex;flex-direction:column;min-height:calc(100dvh - 48px)}
+.login-form{background:#fff;border:1px solid #e6eaf1;border-radius:20px;padding:22px 20px 24px;box-shadow:0 18px 45px rgba(18,40,75,.10);margin-top:8px}
+.login-label:first-of-type{margin-top:0}
+.login-footer{margin-top:auto;padding-top:28px}
+@media(max-width:820px){
+  .login-page{min-height:133.34dvh}
+  .login-content{min-height:calc(133.34dvh - 48px);padding:40px 30px 34px}
+  .login-logo{width:96px;height:96px}
+  .login-title{font-size:40px}
+  .login-welcome{font-size:26px;margin:34px 0 6px}
+  .login-sub{font-size:15px;margin-bottom:20px}
+}
