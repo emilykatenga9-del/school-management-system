@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react';
+import SeasonFX from './SeasonFX.jsx';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -26,7 +27,7 @@ export default function Login() {
   };
 
   return (
-    <div className="login-page">
+    <div className="login-page"><SeasonFX />
       <div className="login-content">
         <div className="login-logo">
           <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="#12284b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

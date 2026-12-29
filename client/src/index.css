@@ -585,3 +585,7 @@ body{background:#0d1b33}
 .event-prep label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px}
 .event-prep label.done{text-decoration:line-through;opacity:.65}
 .event-prep input{width:18px;height:18px;accent-color:#c9a227}
+
+/* Seasonal effects login */
+.season-fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.season-tag{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:51;background:rgba(13,27,51,.88);color:#f5d67b;border:1px solid rgba(201,162,39,.55);padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}

@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react';
+import SeasonFX from './SeasonFX.jsx';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, GraduationCap, ArrowLeft } from 'lucide-react';
 
@@ -60,7 +61,7 @@ export default function AdminLogin() {
   const backToLogin = () => { setStep('login'); setError(''); setNotice(''); };
 
   return (
-    <main className="admin-login-page">
+    <main className="admin-login-page"><SeasonFX />
       <div className="admin-login-card">
         <div className="admin-login-logo">
           <span><GraduationCap size={20} /></span><b>SchoolPro</b>
@@ -126,4 +127,5 @@ export default function AdminLogin() {
     </main>
   );
 }
+
 
