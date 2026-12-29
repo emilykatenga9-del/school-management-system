@@ -447,3 +447,50 @@ body, button, input, select, textarea {
 .login-welcome{margin-top:20px}
 .login-footer{margin-top:22px}
 .password-field button{width:auto !important;right:10px}
+
+/* Newman light theme: dashboard zote na admin */
+body{background:#f7f5ef}
+.admin-shell,.admin-shell.dark{background:#f7f5ef!important;color:#24344d!important}
+.admin-main{background:#f7f5ef!important}
+.admin-side{background:#12284b!important;border-right:none}
+.admin-logo{color:#fff}
+.logo-badge{background:#c9a227!important;color:#12284b!important}
+.admin-logo small{color:#b9c4d6}
+.side-label{color:#8fa0ba}
+.admin-side>button{color:#c7d2e4}
+.admin-side>button:hover{background:#1b3866;color:#fff}
+.admin-side>button.active{background:#c9a227!important;color:#12284b!important}
+.logout{color:#fca5a5!important}
+.topbar{background:#fff!important;border-bottom:1px solid #e7e2d4}
+.search-box{background:#f7f5ef!important;border:1px solid #e7e2d4;color:#98a2b3}
+.search-box input{color:#24344d}
+.icon-btn{background:#fff!important;border:1px solid #e7e2d4;color:#24344d}
+.profile{color:#24344d}
+.avatar{background:#12284b!important;color:#c9a227!important}
+.bell i{background:#c9a227;color:#12284b}
+.hero small{color:#a8841c;font-weight:700;letter-spacing:1px}
+.hero h1{color:#12284b!important}
+.hero p{color:#7a8494}
+.hero-btns button{background:#12284b;color:#fff}
+.hero-btns button.ghost{background:#fff;color:#24344d;border:1px solid #e7e2d4}
+.stat-card{background:#fff!important;border:1px solid #e7e2d4;color:#24344d;box-shadow:0 2px 10px rgba(18,40,75,.05)}
+.stat-card small{color:#7a8494}
+.stat-card h2{color:#12284b}
+.stat-card p{color:#15803d}
+.card{background:#fff!important;border:1px solid #e7e2d4;color:#24344d;box-shadow:0 2px 10px rgba(18,40,75,.05)}
+.card-head h3,.card-title{color:#12284b}
+.muted{color:#7a8494}
+.link-btn{color:#a8841c}
+.admin-form input,.admin-form select,.admin-form textarea{background:#fff;color:#24344d;border:1px solid #d7dce6}
+.admin-form input:focus,.admin-form select:focus{border-color:#12284b}
+.admin-form button{background:#12284b!important;color:#fff!important}
+.data-table th{color:#98a2b3;border-bottom:1px solid #e7e2d4}
+.data-table td{border-bottom:1px solid #f0ece0;color:#24344d}
+.card ul{color:#24344d}
+.status{background:#fef3c7;color:#b45309}
+.status.paid{background:#dcfce7;color:#15803d}
+.status.unpaid{background:#fee2e2;color:#b91c1c}
+.event-row,.ann-row{border-bottom:1px solid #f0ece0}
+.event-row>span{background:#f3ead0;color:#a8841c}
+.event-row small{color:#7a8494}
+.bar-track{background:#eef0f4}
