@@ -494,3 +494,49 @@ body{background:#f7f5ef}
 .event-row>span{background:#f3ead0;color:#a8841c}
 .event-row small{color:#7a8494}
 .bar-track{background:#eef0f4}
+
+/* Newman dark navy na dhahabu: sample 6 */
+body{background:#0d1b33}
+.admin-shell,.admin-shell.dark{background:#0d1b33!important;color:#e8edf5!important}
+.admin-main{background:#0d1b33!important}
+.admin-side{background:#0a1730!important;border-right:1px solid rgba(201,162,39,.25)}
+.admin-logo{color:#fff}
+.logo-badge{background:#c9a227!important;color:#0d1b33!important}
+.admin-logo small{color:#93a5c0}
+.side-label{color:#7186a6}
+.admin-side>button{color:#b7c4da}
+.admin-side>button:hover{background:#16294a;color:#fff}
+.admin-side>button.active{background:#c9a227!important;color:#0d1b33!important}
+.topbar{background:#0d1b33!important;border-bottom:1px solid rgba(201,162,39,.25)}
+.search-box{background:#14263f!important;border:1px solid rgba(201,162,39,.3);color:#93a5c0}
+.search-box input{color:#fff}
+.icon-btn{background:#14263f!important;border:1px solid rgba(201,162,39,.3);color:#e8edf5}
+.profile{color:#e8edf5}
+.avatar{background:#c9a227!important;color:#0d1b33!important}
+.bell i{background:#c9a227;color:#0d1b33}
+.hero small{color:#c9a227;font-weight:700;letter-spacing:1px}
+.hero h1{color:#fff!important}
+.hero p{color:#a8b6cc}
+.hero-btns button{background:#c9a227;color:#0d1b33}
+.hero-btns button.ghost{background:#14263f;color:#e8edf5;border:1px solid rgba(201,162,39,.35)}
+.stat-card{background:#14263f!important;border:1px solid rgba(201,162,39,.3);color:#e8edf5;box-shadow:none}
+.stat-card small{color:#a8b6cc}
+.stat-card h2{color:#fff}
+.stat-card p{color:#7ee2b8}
+.card{background:#14263f!important;border:1px solid rgba(201,162,39,.3);color:#e8edf5;box-shadow:none}
+.card-head h3,.card-title{color:#fff}
+.muted{color:#a8b6cc}
+.link-btn{color:#c9a227}
+.admin-form input,.admin-form select,.admin-form textarea{background:#0d1b33;color:#fff;border:1px solid rgba(201,162,39,.35)}
+.admin-form input:focus,.admin-form select:focus{border-color:#c9a227}
+.admin-form button{background:#c9a227!important;color:#0d1b33!important}
+.data-table th{color:#93a5c0;border-bottom:1px solid rgba(201,162,39,.3)}
+.data-table td{border-bottom:1px solid #1d3355;color:#dbe4f2}
+.card ul{color:#dbe4f2}
+.status{background:#3a2f0d;color:#f2cf6b}
+.status.paid{background:#0d3527;color:#7ee2b8}
+.status.unpaid{background:#3d1d26;color:#fda4af}
+.event-row,.ann-row{border-bottom:1px solid #1d3355}
+.event-row>span{background:#26365a;color:#c9a227}
+.event-row small{color:#a8b6cc}
+.bar-track{background:#1d3355}
