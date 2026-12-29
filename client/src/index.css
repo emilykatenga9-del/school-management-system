@@ -438,3 +438,12 @@ body, button, input, select, textarea {
 .login-btn{margin-top:20px;height:54px;border:none;border-radius:12px;background:#12284b;color:#fff;font-size:17px;font-weight:700;width:100%}
 .login-btn:disabled{opacity:.6}
 .login-footer{margin-top:34px;font-size:12px;letter-spacing:3px;color:#98a2b3}
+
+/* Ondoa pembetatu ya zamani */
+.login-page::before,.login-page::after,.login-content::before,.login-content::after{display:none !important;content:none !important}
+.login-page{background:#fff !important;background-image:none !important}
+.login-content{padding-top:22px}
+.login-logo{width:88px;height:88px}
+.login-welcome{margin-top:20px}
+.login-footer{margin-top:22px}
+.password-field button{width:auto !important;right:10px}
