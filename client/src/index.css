@@ -404,3 +404,14 @@ body, button, input, select, textarea {
   .admin-side > button { font-weight: 500 !important; }
   .stat-card h2 { font-weight: 600 !important; }
 }
+/* Marekebisho ya simu: menu ya chini iwe fupi */
+@media (max-width: 768px) {
+  .admin-side .admin-logo, .admin-side .side-label, .admin-side .side-arrow { display: none !important; }
+  .admin-side { padding: 4px 6px calc(4px + env(safe-area-inset-bottom)) !important; gap: 2px !important; }
+  .admin-side > button { flex: 0 0 62px !important; font-size: 10px !important; padding: 6px 2px !important; gap: 2px !important; }
+  .admin-side > button svg { width: 20px !important; height: 20px !important; }
+  .admin-main { padding-bottom: 76px !important; }
+  .topbar h3 { font-size: 16px !important; }
+  .hero h1 { font-size: 18px !important; }
+  .module-big { font-size: 22px !important; }
+}
