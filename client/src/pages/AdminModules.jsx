@@ -46,7 +46,6 @@ function StudentsPanel({ lists, onDelete, onEditPerson }) {
   );
 }
 
-
 function TeachersPanel({ lists, onDelete, onEditPerson }) {
   const [q, setQ] = useState(''); const [page, setPage] = useState(1);
   const classNames = (t) => {
@@ -70,7 +69,6 @@ function TeachersPanel({ lists, onDelete, onEditPerson }) {
   );
 }
 
-
 function ClassesPanel({ lists, onDelete, onEditClass }) {
   const [q, setQ] = useState(''); const [page, setPage] = useState(1);
   const studentCount = (c) => lists.students.filter(st => (st.classId?._id || st.classId || st.class?._id || st.class) === c._id).length;
@@ -93,12 +91,11 @@ function ClassesPanel({ lists, onDelete, onEditClass }) {
   );
 }
 
-
-const ATT_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin';
+const ATT_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '') + '/admin';
 const attHeaders = () => ({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('adminToken') });
 const STATUS_LABEL = { present: 'Yupo', absent: 'Hayupo', late: 'Amechelewa', excused: 'Ruhusa' };
 
-ï»¿function AttendancePanel({ lists }) {
+function AttendancePanel({ lists }) {
   const [classId, setClassId] = useState('');
   const [teacher, setTeacher] = useState('');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -147,7 +144,7 @@ const STATUS_LABEL = { present: 'Yupo', absent: 'Hayupo', late: 'Amechelewa', ex
       const fresh = await (await fetch(ATT_BASE + '/attendance?classId=' + classId + '&date=' + date, { headers: attHeaders() })).json();
       setSavedRecords(fresh.data || []);
       setMsg('Mahudhurio yamehifadhiwa: wanafunzi ' + records.length + ' wa ' + (lists.classes.find(c => c._id === classId)?.className || '') + ', tarehe ' + date);
-    } catch { setMsg('Imeshindwa kuunganika na api. Hakikisha api inawaka kwenye port 5000.'); }
+    } catch { setMsg('Imeshindwa kuunganika na api.'); }
   };
   const count = (st) => students.filter(x => (marks[x._id] || 'present') === st).length;
   useEffect(() => {
@@ -203,7 +200,7 @@ const STATUS_LABEL = { present: 'Yupo', absent: 'Hayupo', late: 'Amechelewa', ex
         <small className="muted">Bonyeza darasa kulichagua.</small>
       </div>
       {!classId ? <div className="empty"><ClipboardCheck size={34} /><b>Chagua darasa</b><small>Wanafunzi wa darasa hilo wataonekana hapa.</small></div> :
-      students.length === 0 ? <div className="empty"><ClipboardCheck size={34} /><b>Hakuna wanafunzi</b><small>Darasa hili halina mwanafunzi. Angalia kama wanafunzi wamesajiliwa kwenye darasa hili.</small></div> : <>
+      students.length === 0 ? <div className="empty"><ClipboardCheck size={34} /><b>Hakuna wanafunzi</b><small>Darasa hili halina mwanafunzi.</small></div> : <>
         <div style={{display:'flex',gap:10,flexWrap:'wrap',margin:'14px 0'}}>
           {OPTS.map(([k,label,color]) => <span key={k} style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:color}}>{label}: {count(k)}</span>)}
           <button onClick={() => { const m = {}; students.forEach(st => m[st._id] = 'present'); setMarks(m); }}>Wote Yupo</button>
@@ -213,7 +210,7 @@ const STATUS_LABEL = { present: 'Yupo', absent: 'Hayupo', late: 'Amechelewa', ex
             <td><b>{st.user?.firstName} {st.user?.lastName}</b></td><td>{(() => { const g = guardianInfo(st); return <><b>{g.name}</b>{g.phone ? <><br /><a href={'tel:' + g.phone}>{g.phone}</a></> : <><br /><small className="muted">Hakuna simu</small></>}</>; })()}</td>
             <td>{(() => { const s = statsOf(st); if (!s.total) return <small className="muted">Bado hakuna</small>;
               const danger = s.pct < 90 && s.total >= 5;
-              return <><b style={{color: danger ? '#dc2626' : '#16a34a'}}>{s.pct}%</b>{danger ? ' ?' : ''}<br /><small className="muted">Amekosa siku {s.absent} / {s.total}</small></>; })()}</td>
+              return <><b style={{color: danger ? '#dc2626' : '#16a34a'}}>{s.pct}%</b>{danger ? ' !' : ''}<br /><small className="muted">Amekosa siku {s.absent} / {s.total}</small></>; })()}</td>
             <td><div style={{display:'flex',gap:6,flexWrap:'wrap'}}>{OPTS.map(([k,label,color]) =>
               <button key={k} onClick={() => setMarks(m => ({ ...m, [st._id]: k }))}
                 style={{padding:'7px 12px',borderRadius:99,cursor:'pointer',fontWeight:600,border:'1px solid ' + color,
@@ -250,7 +247,7 @@ const STATUS_LABEL = { present: 'Yupo', absent: 'Hayupo', late: 'Amechelewa', ex
   );
 }
 
-ï»¿function TimetablePanel({ lists }) {
+function TimetablePanel({ lists }) {
   const [lessons, setLessons] = useState([]);
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [filterTeacher, setFilterTeacher] = useState('');
@@ -347,5 +344,3 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
     </div>
   );
 }
-
-
