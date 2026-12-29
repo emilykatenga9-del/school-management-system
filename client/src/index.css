@@ -673,3 +673,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .login-title{font-size:36px}
   .login-welcome{font-size:24px;margin-top:22px}
 }
+
+/* Font kama WhatsApp, hakuna zoom */
+html{zoom:1}
+*{font-family:Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+body{font-size:15px!important}
+.hero h1{font-size:24px!important}
+.hero p{font-size:14px!important}
+.bottom-nav button,.acad-nav button{font-size:11px!important}
+.topbar h3{font-size:17px!important}
+.stat-card h2{font-size:21px!important}
+.module-big{font-size:21px!important}
+.login-page{height:100dvh}
+.login-content{min-height:0;height:100%;padding:20px 24px;max-width:400px}
+.login-logo{width:72px;height:72px}
+.login-logo svg{width:44px;height:44px}
+.login-title{font-family:Roboto,system-ui,sans-serif;font-size:28px;letter-spacing:4px}
+.login-school{font-size:15px}
+.login-diocese{font-size:13px}
+.login-welcome{font-size:21px;margin:22px 0 4px}
+.login-sub{font-size:14px;margin-bottom:16px}
+.login-label{font-size:14px}
+.login-form input{height:50px;font-size:16px}
+.login-btn{height:50px;font-size:16px}
+.login-footer{font-size:11px}
