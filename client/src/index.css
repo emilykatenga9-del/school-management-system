@@ -589,3 +589,11 @@ body{background:#0d1b33}
 /* Seasonal effects login */
 .season-fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 .season-tag{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:51;background:rgba(13,27,51,.88);color:#f5d67b;border:1px solid rgba(201,162,39,.55);padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+
+/* Install card */
+.install-card{position:fixed;left:12px;right:12px;bottom:96px;z-index:80;display:flex;align-items:center;gap:11px;background:rgba(13,27,51,.97);border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:12px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.install-card img{width:46px;height:46px;border-radius:12px}
+.install-text{flex:1}.install-text b{font-size:15px}.install-text p{margin:2px 0 0;color:#a8b6cc;font-size:12.5px}
+.install-btn{display:flex;align-items:center;gap:6px;background:#c9a227;color:#0d1b33;border:0;font-weight:800;padding:11px 14px;border-radius:13px}
+.install-share,.install-x{background:#1d3355;color:#e8edf5;border:0;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+@media(min-width:821px){.install-card{left:auto;right:22px;bottom:22px;width:400px}}
