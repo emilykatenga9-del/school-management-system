@@ -370,3 +370,22 @@ img, table { max-width: 100%; }
   .admin-side > button { flex: 1 0 clamp(58px, 17vw, 76px); font-size: clamp(10px, 2.8vw, 11.5px); }
   .search-box { width: 100%; }
 }
+/* Simu: WhatsApp style, computer haiguswi */
+@media (max-width: 768px) {
+  body { font-size: 14.5px; line-height: 1.45; }
+  .admin-main { padding: 10px 10px 84px !important; }
+  .hero { padding: 14px !important; }
+  .hero h1 { font-size: 17px; line-height: 1.3; }
+  .hero p { font-size: 13px; }
+  .hero-btns button { font-size: 13.5px; padding: 9px 10px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-card { padding: 12px; }
+  .stat-card h2 { font-size: 18px; }
+  .stat-card p, .stat-card span { font-size: 12px; }
+  .card { padding: 13px; margin-bottom: 10px; }
+  .card-head h3, .card-title { font-size: 15px; }
+  .module-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .admin-side > button { font-size: 11px; }
+  input, select, textarea { font-size: 15px !important; }
+  table { font-size: 13px; }
+}
