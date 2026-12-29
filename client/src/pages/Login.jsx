@@ -1,5 +1,4 @@
 ﻿import { useState } from 'react';
-import SeasonFX from './SeasonFX.jsx';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -29,39 +28,34 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-content">
-        <div className="login-logo">
-          <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="#12284b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M32 6v10M27 11h10" stroke="#c9a227" />
-            <path d="M32 16 L14 30v26h36V30z" />
-            <path d="M26 56V42a6 6 0 0 1 12 0v14" />
-            <circle cx="32" cy="33" r="3.4" stroke="#c9a227" />
-          </svg>
-        </div>
+        <img className="login-crest" src="/icon-512.png" alt="Newman" />
         <h1 className="login-title">NEWMAN</h1>
         <div className="login-divider"><span></span><i></i><span></span></div>
-        <p className="login-school">Saint John Henry Newman School</p>
+        <p className="login-school">Saint John Henry Newman School,</p>
         <p className="login-diocese">Jimbo Katoliki Kigoma</p>
-
-        <h2 className="login-welcome">Karibu tena</h2><p className="login-sub">Ingia kuendelea kwenye akaunti yako</p><form className="login-form" onSubmit={handleSubmit}>
+        <h2 className="login-welcome">Karibu tena</h2>
+        <p className="login-sub">Tafadhali ingia ili kuendelea</p>
+        <form className="login-form" onSubmit={handleSubmit}>
           {error && <div className="error">{error}</div>}
           <label className="login-label">Barua pepe</label>
-          <input type="email" placeholder="mfano@shule.ac.tz" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <label className="login-label">Nenosiri</label>
-          <div className="password-field">
-            <input type={showPassword ? 'text' : 'password'} placeholder="Weka nenosiri lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <button type="button" aria-label="Onyesha nenosiri" onClick={() => setShowPassword(!showPassword)}>
-              {showPassword ? 'Ficha' : 'Onyesha'}
-            </button>
+          <div className="login-field"><span className="login-icon">&#9993;</span>
+            <input type="email" placeholder="Weka barua pepe yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
-          <p className="login-forgot">Umesahau nenosiri? Wasiliana na ofisi ya shule.</p>
-          <button className="login-btn" disabled={loading}>{loading ? 'Inaingia...' : 'Ingia'}</button>
+          <label className="login-label">Nenosiri</label>
+          <div className="login-field"><span className="login-icon">&#128274;</span>
+            <input type={showPassword ? 'text' : 'password'} placeholder="Weka nenosiri lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <button type="button" className="login-eye" aria-label="Onyesha nenosiri" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
+          </div>
+          <div className="login-row">
+            <label className="login-remember"><input type="checkbox" /> Kumbuka mimi</label>
+            <span className="login-forgot2">Umesahau nenosiri?</span>
+          </div>
+          <button className="login-btn" disabled={loading}>{loading ? 'Inaingia...' : <>Ingia <span className="login-arrow">&#8594;</span></>}</button>
         </form>
+        <p className="login-register">Hujaji na akaunti? <b>Jisajili</b></p>
+        <div className="login-divider login-divider2"><span></span><i></i><span></span></div>
         <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI</p>
       </div>
     </div>
   );
 }
-
-
-
-
