@@ -264,3 +264,33 @@ body{font-size:14px}
 .admin-shell.dark .module-big{color:#fff!important}
 
 .module-big{color:#fff !important;}
+
+@media (max-width: 760px) {
+  body { font-size: 13px; }
+  .admin-shell, .admin-shell.dark {
+    grid-template-columns: 1fr !important;
+    font-size: 13px;
+  }
+  .admin-side {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px;
+  }
+  .admin-logo { width: auto; padding: 4px 8px; font-size: 15px; }
+  .side-label, .side-card { display: none; }
+  .admin-side > button { width: auto; font-size: 13px; padding: 9px 11px; }
+  .admin-main { padding: 14px; }
+  .hero { padding: 18px; }
+  .hero h1 { font-size: 20px; }
+  .hero p { font-size: 13px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 13px; }
+  .stat-card h2 { font-size: 18px; }
+  .card { padding: 14px; overflow-x: auto; }
+  .data-table { font-size: 12px; min-width: 560px; }
+  .login-content h1, .admin-login-card h1 { font-size: 24px; }
+}
