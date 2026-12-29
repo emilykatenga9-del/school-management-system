@@ -349,3 +349,24 @@ body{font-size:14px}
   .admin-form button { width: 100% !important; }
   .data-table { display: block; overflow-x: auto; }
 }
+
+/* Fluid: inajirekebisha kwenye browser yoyote */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, table { max-width: 100%; }
+@media (max-width: 1100px) {
+  body { font-size: clamp(12.5px, 3.4vw, 14px); }
+  .admin-main { padding: clamp(10px, 3vw, 18px) clamp(10px, 3vw, 18px) 96px !important; }
+  .hero h1 { font-size: clamp(18px, 5vw, 24px); }
+  .hero p { font-size: clamp(12px, 3.2vw, 13.5px); line-height: 1.5; }
+  .hero-btns { flex-wrap: wrap; }
+  .hero-btns button { flex: 1 1 130px; font-size: clamp(12px, 3.2vw, 13px); }
+  .stat-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: clamp(8px, 2.5vw, 14px); }
+  .stat-card { padding: clamp(12px, 3.5vw, 18px); }
+  .stat-card h2 { font-size: clamp(17px, 4.8vw, 22px); }
+  .card { padding: clamp(13px, 3.5vw, 19px); }
+  .card-head h3, .card-title { font-size: clamp(14px, 3.8vw, 15.5px); }
+  .module-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .admin-form { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .admin-side > button { flex: 1 0 clamp(58px, 17vw, 76px); font-size: clamp(10px, 2.8vw, 11.5px); }
+  .search-box { width: 100%; }
+}
