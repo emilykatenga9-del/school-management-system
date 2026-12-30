@@ -8,17 +8,17 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, BookOpen, ClipboardList, Award, CalendarCheck, Wallet, Megaphone, CalendarDays, MessageSquareWarning, LogOut, GraduationCap, ChevronRight, ChevronDown, FileText, NotebookPen, HelpCircle } from 'lucide-react';
 const menu = [
-  { key:'home', label:'Nyumbani', Icon:LayoutDashboard },
-  { key:'masomo', label:'Masomo Yangu', Icon:BookOpen, children:[['lessons','Vipindi Vilivyofundishwa',NotebookPen],['resources','Notes & Resources',FileText],['homeworks','Homework',ClipboardList]] },
-  { key:'kazi', label:'Kazi za Kufanya', Icon:ClipboardList, children:[['assignments','Assignments',FileText],['quizzes','Quizzes',HelpCircle]] },
-  { key:'exams', label:'Mitihani', Icon:Award },
-  { key:'attendance', label:'Mahudhurio Yangu', Icon:CalendarCheck },
-  { key:'payments', label:'Malipo Yangu', Icon:Wallet },
+  { key:'home', label:'Home', Icon:LayoutDashboard },
+  { key:'masomo', label:'Subjects Yangu', Icon:BookOpen, children:[['lessons','Vipindi Vilivyofundishwa',NotebookPen],['resources','Notes & Resources',FileText],['homeworks','Homework',ClipboardList]] },
+  { key:'kazi', label:'Assignment za Kufanya', Icon:ClipboardList, children:[['assignments','Assignments',FileText],['quizzes','Quizzes',HelpCircle]] },
+  { key:'exams', label:'Exams', Icon:Award },
+  { key:'attendance', label:'Attendance Yangu', Icon:CalendarCheck },
+  { key:'payments', label:'Payments Yangu', Icon:Wallet },
   { key:'events', label:'Matukio', Icon:CalendarDays },
-  { key:'announcements', label:'Matangazo', Icon:Megaphone },
+  { key:'announcements', label:'Announcements', Icon:Megaphone },
   { key:'complaints', label:'Malalamiko', Icon:MessageSquareWarning },
 ];
-const labels = { home:'Nyumbani', lessons:'Vipindi Vilivyofundishwa', resources:'Notes & Resources', homeworks:'Homework', assignments:'Assignments', quizzes:'Quizzes', exams:'Mitihani', attendance:'Mahudhurio Yangu', payments:'Malipo Yangu', events:'Matukio', announcements:'Matangazo', complaints:'Malalamiko' };
+const labels = { home:'Home', lessons:'Vipindi Vilivyofundishwa', resources:'Notes & Resources', homeworks:'Homework', assignments:'Assignments', quizzes:'Quizzes', exams:'Exams', attendance:'Attendance Yangu', payments:'Payments Yangu', events:'Matukio', announcements:'Announcements', complaints:'Malalamiko' };
 const titleOf = (x) => x.title || x.assignmentName || x.resourceName || x.subject || x.name || 'Bila jina';
 const subOf = (x) => [x.subject && x.title ? x.subject : null, x.description || x.resourceDescription || x.instructions || x.teacherNotes || x.content, x.location, x.status].filter(Boolean).join(' | ');
 const dateOf = (x) => { const d = x.dueDate || x.startDate || x.examDate || x.date || x.createdAt; return d ? new Date(d).toLocaleDateString('en-GB') : ''; };
@@ -41,8 +41,8 @@ function Complaints(){
   const [items,setItems]=useState([]); const [f,setF]=useState({category:'Academic',severity:'Medium'}); const [msg,setMsg]=useState('');
   const load=()=>api.get('/student/complaints').then(r=>setItems(r.data.data||[])).catch(()=>{});
   useEffect(()=>{ load(); },[]);
-  const send=async(e)=>{ e.preventDefault(); try{ await api.post('/student/complaints',f); setMsg('Lalamiko limetumwa ✅'); e.target.reset(); setF({category:'Academic',severity:'Medium'}); load(); }catch(err){ setMsg(err.response?.data?.message||err.message); } };
-  return <div className="card"><h3 className="card-title">Tuma Lalamiko</h3>
+  const send=async(e)=>{ e.preventDefault(); try{ await api.post('/student/complaints',f); setMsg('Lalamiko lhas been sent ✅'); e.target.reset(); setF({category:'Academic',severity:'Medium'}); load(); }catch(err){ setMsg(err.response?.data?.message||err.message); } };
+  return <div className="card"><h3 className="card-title">Send Lalamiko</h3>
     {msg && <p>{msg}</p>}
     <form className="admin-form" onSubmit={send}>
       <input required maxLength="100" placeholder="Kichwa cha lalamiko" onChange={e=>setF({...f,title:e.target.value})} />
@@ -53,7 +53,7 @@ function Complaints(){
       <select value={f.severity} onChange={e=>setF({...f,severity:e.target.value})}>
         <option value="Low">Kawaida</option><option value="Medium">Muhimu</option><option value="High">Muhimu sana</option>
       </select>
-      <button>Tuma</button>
+      <button>Send</button>
     </form>
     <h3 className="card-title" style={{marginTop:20}}>Malalamiko Yangu ({items.length})</h3>
     {items.length===0 ? <p className="muted">Hujatuma lalamiko lolote.</p> : items.map(x=>
@@ -78,7 +78,7 @@ export default function StudentDashboard(){
   const box=(k,Icon,color,t,big,small)=><button className="module-box" onClick={()=>go(k)} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><Icon size={22} color={color}/><b>{t}</b><span className="module-big" style={{color:'#fff'}}>{big}</span><span>{small}</span></button>;
   return <div className="admin-shell">
     <aside className="admin-side">
-      <div className="admin-logo"><span className="logo-badge"><GraduationCap size={26}/></span><div><b>Mwanafunzi</b><small>{user?.firstName} {user?.lastName}</small></div></div>
+      <div className="admin-logo"><span className="logo-badge"><GraduationCap size={26}/></span><div><b>Student</b><small>{user?.firstName} {user?.lastName}</small></div></div>
       <p className="side-label">MENU YANGU</p>
       {menu.map(({key,label,Icon,children})=>!children ? (
         <button key={key} className={tab===key?'active':''} onClick={()=>go(key)}><Icon size={19}/>{label}<ChevronRight size={16} className="side-arrow"/></button>
@@ -88,34 +88,35 @@ export default function StudentDashboard(){
           {open[key] && children.map(([k,l,I])=><button key={k} className={tab===k?'active':''} onClick={()=>go(k)} style={{paddingLeft:44,fontSize:14}}><I size={16}/>{l}</button>)}
         </div>
       ))}
-      <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Toka</button>
+      <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Logout</button>
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Karibu, {user?.firstName}</h1><p>Assignments, notes, mitihani na malipo yako viko hapa.</p></div></section><EventBanner />
+      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Assignments, notes, mitihani na malipo yako viko hapa.</p></div></section><EventBanner />
       {tab==='home' && <>
         <div className="module-grid">
           {box('assignments',ClipboardList,'#dc2626','Assignments zinazosubiri',pending,'kati ya '+asg.length+' zote')}
-          {box('announcements',Megaphone,'#2563eb','Matangazo',ann.length,ann[0]?.title||'Hakuna tangazo jipya')}
-          {box('attendance',CalendarCheck,'#16a34a','Mahudhurio',attPct+'%',att.length+' siku zilizorekodiwa')}
+          {box('announcements',Megaphone,'#2563eb','Announcements',ann.length,ann[0]?.title||'No tangazo jipya')}
+          {box('attendance',CalendarCheck,'#16a34a','Attendance',attPct+'%',att.length+' siku zilizorekodiwa')}
           {box('payments',Wallet,'#d97706','Balance ya malipo',balance.toLocaleString()+' TZS',pay.length+' bili')}
         </div>
-        <div className="card"><h3 className="card-title">Kinachokusubiri</h3>{pending>0?<p>📌 Una assignment {pending} ambazo hujawasilisha bado.</p>:<p className="muted">Hakuna kinachokusubiri. Kazi safi. ✅</p>}</div>
+        <div className="card"><h3 className="card-title">Kinachokusubiri</h3>{pending>0?<p>📌 Una assignment {pending} ambazo hujawasilisha bado.</p>:<p className="muted">No kinachokusubiri. Assignment safi. ✅</p>}</div>
       </>}
-      {tab==='lessons' && <List path="/student/lessons" empty="Hakuna vipindi vilivyorekodiwa bado."/>}
-      {tab==='resources' && <List path="/student/resources" empty="Hakuna notes bado."/>}
-      {tab==='homeworks' && <List path="/student/homeworks" empty="Hakuna homework bado."/>}
+      {tab==='lessons' && <List path="/student/lessons" empty="No vipindi vilivyorekodiwa bado."/>}
+      {tab==='resources' && <List path="/student/resources" empty="No notes bado."/>}
+      {tab==='homeworks' && <List path="/student/homeworks" empty="No homework bado."/>}
       {tab==='assignments' && <StudentSubmissions/>}
-      {tab==='quizzes' && <List path="/student/quizzes" empty="Hakuna quiz bado."/>}
-      {tab==='exams' && <List path="/student/exams" empty="Hakuna mitihani bado."/>}
-      {tab==='attendance' && <List path="/student/attendance" empty="Mahudhurio hayajarekodiwa bado."/>}
+      {tab==='quizzes' && <List path="/student/quizzes" empty="No quiz bado."/>}
+      {tab==='exams' && <List path="/student/exams" empty="No mitihani bado."/>}
+      {tab==='attendance' && <List path="/student/attendance" empty="Attendance hayajarekodiwa bado."/>}
       {tab==='payments' && <PayBills role="student"/>}
-      {tab==='events' && <List path="/student/events" empty="Hakuna matukio bado."/>}
-      {tab==='announcements' && <List path="/student/announcements" empty="Hakuna matangazo bado."/>}
+      {tab==='events' && <List path="/student/events" empty="No matukio bado."/>}
+      {tab==='announcements' && <List path="/student/announcements" empty="No announcements yet."/>}
       {tab==='complaints' && <Complaints/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

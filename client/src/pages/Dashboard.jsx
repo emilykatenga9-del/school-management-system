@@ -18,12 +18,12 @@ function attSummary(items) {
   const n = (st) => items.filter((x) => x.status === st).length;
   const total = items.length;
   const pct = total ? Math.round(((n('present') + n('late')) / total) * 100) : 0;
-  return 'Mahudhurio: ' + pct + '% | present ' + n('present') + ' | late ' + n('late') + ' | absent ' + n('absent') + ' | excused ' + n('excused') + ' | jumla ' + total;
+  return 'Attendance: ' + pct + '% | present ' + n('present') + ' | late ' + n('late') + ' | absent ' + n('absent') + ' | excused ' + n('excused') + ' | jumla ' + total;
 }
 function paySummary(items) {
   const sum = (k) => items.reduce((a, x) => a + (x[k] || 0), 0);
   const fmt = (n) => n.toLocaleString() + ' TZS';
-  return 'Jumla: ' + fmt(sum('amount')) + ' | Imelipwa: ' + fmt(sum('amountPaid')) + ' | Balance: ' + fmt(sum('amount') - sum('amountPaid'));
+  return 'Total: ' + fmt(sum('amount')) + ' | Imelipwa: ' + fmt(sum('amountPaid')) + ' | Balance: ' + fmt(sum('amount') - sum('amountPaid'));
 }
 function label(item) {
   if (item.amount !== undefined && item.purpose) return item.title + ' - ' + item.amount.toLocaleString() + ' TZS, paid ' + (item.amountPaid || 0).toLocaleString() + ', balance ' + Math.max(item.amount - (item.amountPaid || 0), 0).toLocaleString() + ' (' + item.status + ')';
@@ -62,7 +62,7 @@ export default function Dashboard() {
     <div className="dashboard">
       <header>
         <h1>{user.role} Dashboard</h1>
-        <button onClick={() => { logout(); navigate('/login'); }}>Toka</button>
+        <button onClick={() => { logout(); navigate('/login'); }}>Logout</button>
       </header>
       <div className="card">
         <h2>{user.firstName} {user.lastName}</h2>
@@ -74,7 +74,7 @@ export default function Dashboard() {
         <div className="card" key={s}>
           <h3>{s} ({data[s]?.length ?? 0})</h3>
           {errors[s] && <p style={{color:'red'}}>{errors[s]}</p>}
-          {!errors[s] && data[s]?.length === 0 && <p>Hakuna data bado.</p>}
+          {!errors[s] && data[s]?.length === 0 && <p>No data bado.</p>}
           {s === 'payments' && data[s]?.length > 0 && <p><b>{paySummary(data[s])}</b></p>}
           {s === 'attendance' && data[s]?.length > 0 && <p><b>{attSummary(data[s])}</b></p>}
           <ul>
@@ -87,6 +87,7 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
 
 

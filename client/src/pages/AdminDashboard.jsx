@@ -41,7 +41,7 @@ export default function AdminDashboard() {
       <select required defaultValue="" onChange={(e)=>set(path+'_gender', e.target.value)}>
         <option value="" disabled>gender</option><option>male</option><option>female</option><option>other</option></select>
       <input required type="date" onChange={(e)=>set(path+'_dateOfBirth', e.target.value)} />
-      {extra.map((x) => x.el)}<button>Sajili</button></form>);
+      {extra.map((x) => x.el)}<button>Register</button></form>);
   const classSelect = (path) => (
     <select key="cls" required defaultValue="" onChange={(e)=>set(path + (path==='students'?'_classId':'_classes'), e.target.value)}>
       <option value="" disabled>Select class</option>
@@ -74,7 +74,7 @@ export default function AdminDashboard() {
           <label className="search-box"><Search size={18} /><input placeholder="Search payment, student..." value={q} onChange={e=>setQ(e.target.value)} /></label>
           <div className="top-actions"><button className="icon-btn" onClick={()=>setDark(!dark)} title={dark ? "Light mode" : "Dark mode"}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button><button className="icon-btn" onClick={load} title="Refresh"><RefreshCw size={18} /></button>
             <button className="icon-btn bell" onClick={()=>setShowBell(!showBell)} title="Announcements"><Bell size={18} />{lists.announcements.length>0 && <i>{lists.announcements.length}</i>}</button>
-            <div className="profile"><label className="avatar" title="Badili profile picture">{me?.photo ? <img src={me.photo} alt="Admin" /> : (me?.firstName?.[0] || "A")}<i><Camera size={12} /></i><input type="file" accept="image/*" hidden onChange={uploadPhoto} /></label><div><b>{me ? me.firstName + " " + me.lastName : "Administrator"}</b><small>{me?.email || "Admin Account"}</small></div></div></div>
+            <div className="profile"><label className="avatar" title="Change profile picture">{me?.photo ? <img src={me.photo} alt="Admin" /> : (me?.firstName?.[0] || "A")}<i><Camera size={12} /></i><input type="file" accept="image/*" hidden onChange={uploadPhoto} /></label><div><b>{me ? me.firstName + " " + me.lastName : "Administrator"}</b><small>{me?.email || "Admin Account"}</small></div></div></div>
         </header>
         {showBell && <div className="card bell-panel"><div className="card-head"><h3 className="card-title"><Megaphone size={20} /> Announcements ({lists.announcements.length})</h3><button className="link-btn" onClick={()=>setShowBell(false)}>Close</button></div>{lists.announcements.slice().reverse().map(a=><div className="ann-row" key={a._id}><b>{a.title}</b><p>{a.content||a.message||""}</p></div>)}{lists.announcements.length===0 && <p className="muted">No announcements.</p>}</div>}        <section className="hero"><div><small>{new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small>
           <h1>Welcome back, {me?.firstName || "Admin"}</h1><p>School summary for today: students, teachers, classes and payments.</p></div>
@@ -97,15 +97,15 @@ export default function AdminDashboard() {
                   </div></div></div>
               <div className="card"><div className="card-head"><div><h3>Recent Payments</h3><small>Recent payments</small></div>
                 <button className="link-btn" onClick={()=>setTab('extras')}>View All</button></div>
-                {recentPays.length===0 ? <div className="empty"><CreditCard size={34} /><b>Hakuna payments bado</b><small>Bili zikiwekwa zitaonekana hapa.</small></div> :
+                {recentPays.length===0 ? <div className="empty"><CreditCard size={34} /><b>No payments bado</b><small>Bili zikiwekwa zitaonekana hapa.</small></div> :
                 <table className="data-table"><thead><tr><th>Student</th><th>Title</th><th>Amount</th><th>Paid</th><th>Status</th></tr></thead>
                   <tbody>{recentPays.map(p=><tr key={p._id}><td><b>{p.student?.user?.firstName} {p.student?.user?.lastName}</b></td><td>{p.title}</td><td>{money(p.amount)}</td><td>{money(p.amountPaid)}</td><td><span className={'status '+p.status}>{p.status}</span></td></tr>)}</tbody></table>}
               </div>
             </div>
             <div className="right-col">
               <div className="card"><div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Upcoming Events</h3></div>
-                {lists.events.slice(-4).reverse().map(e=><div className="event-row" key={e._id}><span><CalendarDays size={18} /></span><div><b>{e.title||e.name}</b><small><Clock3 size={13} /> {String(e.date||e.eventDate||'Tarehe haijawekwa').slice(0,10)}</small></div></div>)}
-                {lists.events.length===0 && <p className="muted">Hakuna events bado.</p>}</div>
+                {lists.events.slice(-4).reverse().map(e=><div className="event-row" key={e._id}><span><CalendarDays size={18} /></span><div><b>{e.title||e.name}</b><small><Clock3 size={13} /> {String(e.date||e.eventDate||'Date haijawekwa').slice(0,10)}</small></div></div>)}
+                {lists.events.length===0 && <p className="muted">No events bado.</p>}</div>
               <div className="card"><div className="card-head"><h3 className="card-title"><Megaphone size={20} /> Announcements</h3></div>
                 {lists.announcements.slice(-3).reverse().map(a=><div className="ann-row" key={a._id}><b>{a.title}</b><p>{a.content||a.message||''}</p></div>)}
                 {lists.announcements.length===0 && <p className="muted">No announcements yet.</p>}</div>
@@ -117,31 +117,32 @@ export default function AdminDashboard() {
       {tab==='control' && <ControlNumbersPanel mode="admin" />}
           {MODULES[tab] && tab!=='exams' && tab!=='fees' && <AdminModules tab={tab} lists={lists} onDelete={remove} onEditClass={editClass} onEditPerson={editPerson} />}
         {tab==='register' && <>
-          <div className="card"><h3>Sajili Class</h3>
+          <div className="card"><h3>Register Class</h3>
             <form className="admin-form" onSubmit={(e)=>create(e,'classes',['className','classCode'])}>
               <input required placeholder="className mf. Form One A" onChange={(e)=>set('classes_className',e.target.value)} />
-              <input required placeholder="classCode mf. F1A" onChange={(e)=>set('classes_classCode',e.target.value)} /><button>Sajili</button></form>
+              <input required placeholder="classCode mf. F1A" onChange={(e)=>set('classes_classCode',e.target.value)} /><button>Register</button></form>
             <p className="muted">Total classes: <b>{lists.classes.length}</b>. Kuyaona, kuyarekebisha au kuyafuta, nenda menu ya Classes.</p></div>
-          <div className="card"><h3>Sajili Guardian</h3>
+          <div className="card"><h3>Register Guardian</h3>
             {person('guardians', [{ name:'idType', el:(<select key="id" required defaultValue="" onChange={(e)=>set('guardians_idType',e.target.value)}><option value="" disabled>idType</option><option>National ID</option><option>Passport</option><option>Other</option></select>)}])}
             <p className="muted">Total guardians: <b>{lists.guardians.length}</b>. Guardian anaonekana pembeni ya mwanafunzi wake kwenye Students na Fees & Payments.</p></div>
-          <div className="card"><h3>Sajili Teacher</h3>
+          <div className="card"><h3>Register Teacher</h3>
             {person('teachers', [{ name:'classes', el: classSelect('teachers') },
               { name:'qualificationTitle', el:<input key="qt" required placeholder="qualificationTitle" onChange={(e)=>set('teachers_qualificationTitle',e.target.value)} /> },
               { name:'qualificationDocument', el:<input key="qd" required placeholder="qualificationDocument" onChange={(e)=>set('teachers_qualificationDocument',e.target.value)} /> }])}
             <p className="muted">Total teachers: <b>{lists.teachers.length}</b>. Kuwaona, kuwarekebisha au kuwafuta, nenda menu ya Teachers.</p></div>
-          <div className="card"><h3>Sajili Student</h3>
+          <div className="card"><h3>Register Student</h3>
             {person('students', [{ name:'classId', el: classSelect('students') },
               { name:'guardian', el:(<select key="g" required defaultValue="" onChange={(e)=>set('students_guardian',e.target.value)}><option value="" disabled>Select guardian</option>{lists.guardians.map(g=><option key={g._id} value={g._id}>{g.user?.firstName} {g.user?.lastName}</option>)}</select>) },
               { name:'emergencyContact', el:<input key="ec" required placeholder="emergencyContact" onChange={(e)=>set('students_emergencyContact',e.target.value)} /> },
               { name:'idType', el:(<select key="id" required defaultValue="" onChange={(e)=>set('students_idType',e.target.value)}><option value="" disabled>idType</option><option>National ID</option><option>Passport</option><option>Other</option></select>) }])}
             <p className="muted">Total students: <b>{lists.students.length}</b>. Kuwaona pamoja na guardian wao, kuwarekebisha au kuwafuta, nenda menu ya Students.</p></div>
-          <div className="card"><h3>Sajili Mfanyakazi (Academic / Accountant / Registrar)</h3>
+          <div className="card"><h3>Register Mfanyakazi (Academic / Accountant / Registrar)</h3>
             {person('staff', [{ name:'role', el:(<select key="r" required defaultValue="" onChange={(e)=>set('staff_role',e.target.value)}><option value="" disabled>Select role</option><option value="academic">Academic Head</option><option value="accountant">Accountant</option><option value="registrar">Registrar</option></select>)}])}
             <p className="muted">Staff sign in with the email and password you set.</p></div>
         </>}
       </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>);
 }
+
 
 
 

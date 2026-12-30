@@ -19,9 +19,10 @@ export default function BottomNav({ menu, tab, go, onLogout }) {
           {rest.map(([k, l, I]) => (
             <button key={k} className="sheet-item" onClick={() => pick(k)}><I size={20} />{l}</button>
           ))}
-          <button className="sheet-item danger" onClick={onLogout}><LogOut size={20} />Toka</button>
+          <button className="sheet-item danger" onClick={onLogout}><LogOut size={20} />Logout</button>
         </div>
       </div>
     )}
   </>);
 }
+

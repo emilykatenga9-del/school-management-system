@@ -67,25 +67,25 @@ export default function AdminExtras() {
     const r = await fetch(BASE + '/payments/' + id + '/record', { method: 'PATCH', headers: headers(), body: JSON.stringify({ amountPaid: Number(amt), method: 'mobile_money' }) });
     const data = await r.json();
     if (!r.ok) return setMsg('Error: ' + (data.message || r.status));
-    setMsg('Malipo yamerekodiwa'); load();
+    setMsg('Payments yamerekodiwa'); load();
   };
 
   return (<>
     {msg && <div className="card"><p>{msg}</p></div>}
-    <div className="card"><h3>Tangazo (Announcement)</h3>
+    <div className="card"><h3>Announcement (Announcement)</h3>
       <form className="admin-form" onSubmit={(e)=>create(e,'announcements',['title','content','category','severity','targetAudience'])}>
         <input required placeholder="Kichwa cha tangazo" onChange={(e)=>set('announcements_title',e.target.value)} />
-        <input required placeholder="Ujumbe wa tangazo" onChange={(e)=>set('announcements_content',e.target.value)} />
+        <input required placeholder="Message wa tangazo" onChange={(e)=>set('announcements_content',e.target.value)} />
         <select required defaultValue="" onChange={(e)=>set('announcements_category',e.target.value)}>
-          <option value="" disabled>Aina ya tangazo</option><option value="general">Kawaida</option><option value="academic">Masomo</option><option value="event">Tukio</option><option value="holiday">Likizo</option><option value="other">Nyingine</option>
+          <option value="" disabled>Aina ya tangazo</option><option value="general">Kawaida</option><option value="academic">Subjects</option><option value="event">Tukio</option><option value="holiday">Likizo</option><option value="other">Nyingine</option>
         </select>
         <select required defaultValue="" onChange={(e)=>set('announcements_severity',e.target.value)}>
           <option value="" disabled>Umuhimu</option><option value="low">Kawaida</option><option value="medium">Muhimu</option><option value="high">Muhimu sana</option><option value="critical">Dharura</option>
         </select>
         <select required defaultValue="" onChange={(e)=>set('announcements_targetAudience',e.target.value)}>
-          <option value="" disabled>Inawahusu nani?</option><option value="all">Wote</option><option value="staff">Wafanyakazi wote (walimu, academic, accountant)</option><option value="teachers">Walimu tu</option><option value="academic">Academic tu</option><option value="accountant">Accountant tu</option><option value="students">Wanafunzi tu</option><option value="guardians">Wazazi tu</option>
+          <option value="" disabled>Inawahusu nani?</option><option value="all">All</option><option value="staff">Wafanyakazi wote (walimu, academic, accountant)</option><option value="teachers">Teachers tu</option><option value="academic">Academic tu</option><option value="accountant">Accountant tu</option><option value="students">Students tu</option><option value="guardians">Parents tu</option>
         </select>
-        <button>Tuma Tangazo</button>
+        <button>Send Announcement</button>
       </form>
       <ul>{ann.map(a=><li key={a._id}>{a.title} ({a.targetAudience})</li>)}</ul>
     </div>
@@ -96,7 +96,7 @@ export default function AdminExtras() {
         <input required type="date" onChange={(e)=>set('events_startDate',e.target.value)} />
         <input required type="date" onChange={(e)=>set('events_endDate',e.target.value)} />
         <input required placeholder="location" onChange={(e)=>set('events_location',e.target.value)} />
-        <button>Weka Tukio</button>
+        <button>Enter Tukio</button>
       </form>
       <ul>{ev.map(x=><li key={x._id}>{x.title} - {x.location}</li>)}</ul>
     </div>
@@ -110,7 +110,7 @@ export default function AdminExtras() {
         <select required defaultValue="" onChange={(e)=>set('assignments_teacher',e.target.value)}><option value="" disabled>teacher</option>{teachers.map(x=><option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select>
         <input required type="date" onChange={(e)=>set('assignments_dueDate',e.target.value)} />
         <label>PDF ya assignment (hiari) <input type="file" accept="application/pdf" onChange={(e)=>set('assignments_file',e.target.files[0])} /></label>
-        <button>Weka Assignment</button>
+        <button>Enter Assignment</button>
       </form>
       <ul>{asg.map(a=><li key={a._id}>{a.assignmentName} - {a.class?.className}{a.assignmentFileUrl && <> - <a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + a.assignmentFileUrl} target="_blank" rel="noreferrer">PDF</a></>} <button onClick={()=>viewSubs(a._id)}>Submissions</button></li>)}</ul>
       {subs.map(s=><p key={s._id}>{s.student?.user?.firstName} {s.student?.user?.lastName} - {s.status}{s.score != null ? ' - ' + s.score : ''}{s.fileUrl && <> - <a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + s.fileUrl} target="_blank" rel="noreferrer">PDF</a></>}</p>)}
@@ -121,12 +121,13 @@ export default function AdminExtras() {
         <input placeholder="resourceDescription" onChange={(e)=>set('resources_resourceDescription',e.target.value)} />
         <select defaultValue="" onChange={(e)=>set('resources_classId',e.target.value)}><option value="">class (wote)</option>{classes.map(x=><option key={x._id} value={x._id}>{x.className}</option>)}</select>
         <label>PDF <input required type="file" accept="application/pdf" onChange={(e)=>set('resources_file',e.target.files[0])} /></label>
-        <button>Weka Resource</button>
+        <button>Enter Resource</button>
       </form>
       <ul>{res.map(x=><li key={x._id}>{x.resourceName} - {x.class?.className || 'wote'} - <a href={x.resourceUrl?.startsWith('/') ? (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.resourceUrl : x.resourceUrl} target="_blank" rel="noreferrer">PDF</a></li>)}</ul>
     </div>
   </>);
 }
+
 
 
 

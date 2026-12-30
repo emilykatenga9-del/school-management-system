@@ -41,7 +41,7 @@ export default function AcademicReports() {
       <div style={{display:'flex',gap:10,flexWrap:'wrap',margin:'12px 0'}}>
         <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#16a34a'}}>Wamereporti: {reportedIds.length}/{teachers.length}</span>
         <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#d97706'}}>Zinasubiri: {lessons.filter(l => (l.reportStatus || 'submitted') === 'submitted').length}</span>
-        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#2563eb'}}>Mahudhurio leo: {attendance.length} wamechukuliwa, {attendance.filter(a => a.status === 'absent').length} hawapo</span>
+        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#2563eb'}}>Attendance leo: {attendance.length} wamechukuliwa, {attendance.filter(a => a.status === 'absent').length} hawapo</span>
       </div>
       {notReported.length > 0 && <p><b>Hawajareporti:</b> {notReported.map(t => (t.user?.firstName || '') + ' ' + (t.user?.lastName || '')).join(', ')}</p>}
       {msg && <p style={{fontWeight:600}}>{msg}</p>}
@@ -68,4 +68,5 @@ export default function AcademicReports() {
     </div>
   </>);
 }
+
 

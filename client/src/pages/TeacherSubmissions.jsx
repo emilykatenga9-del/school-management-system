@@ -34,7 +34,7 @@ export default function TeacherSubmissions() {
 
   return (
     <div className="card">
-      <h3>Submissions za Wanafunzi</h3>
+      <h3>Submissions za Students</h3>
       {msg && <p>{msg}</p>}
       {assignments.map(a => (
         <div key={a._id}>
@@ -57,6 +57,7 @@ export default function TeacherSubmissions() {
     </div>
   );
 }
+
 
 
 

@@ -40,13 +40,14 @@ export default function StudentSubmissions() {
             {sub?.fileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + sub.fileUrl} target="_blank" rel="noreferrer">PDF uliyowasilisha</a></p>}
             <textarea placeholder="Andika jibu lako" defaultValue={sub?.answerText || ''}
               onChange={e => setAnswers({ ...answers, [a._id]: e.target.value })} style={{width:'100%'}} />
-            <label>PDF ya jibu (hiari) <input type="file" accept="application/pdf" onChange={e => setFiles({ ...files, [a._id]: e.target.files[0] })} /></label> <button onClick={() => submit(a._id)}>{sub ? 'Tuma tena' : 'Wasilisha'}</button>
+            <label>PDF ya jibu (hiari) <input type="file" accept="application/pdf" onChange={e => setFiles({ ...files, [a._id]: e.target.files[0] })} /></label> <button onClick={() => submit(a._id)}>{sub ? 'Send tena' : 'Wasilisha'}</button>
           </div>
         );
       })}
-      {assignments.length === 0 && <p>Hakuna assignment bado.</p>}
+      {assignments.length === 0 && <p>No assignment bado.</p>}
     </div>
   );
 }
+
 
 

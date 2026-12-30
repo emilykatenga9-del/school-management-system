@@ -23,8 +23,9 @@ export default function InstallApp(){
       <div className="install-text"><b>App ya Newman</b>
         <p>{ios&&!prompt?'Bonyeza Share ⬆️ kisha "Add to Home Screen"':'Idownload kwenye simu yako, ifunguke kama app halisi'}</p></div>
       {prompt&&<button className="install-btn" onClick={install}><Download size={17}/> Download</button>}
-      <button className="install-share" onClick={share} aria-label="Tuma link"><Share2 size={17}/></button>
-      <button className="install-x" onClick={close} aria-label="Funga"><X size={17}/></button>
+      <button className="install-share" onClick={share} aria-label="Send link"><Share2 size={17}/></button>
+      <button className="install-x" onClick={close} aria-label="Close"><X size={17}/></button>
     </div>
   );
 }
+

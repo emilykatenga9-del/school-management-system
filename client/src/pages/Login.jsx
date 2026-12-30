@@ -19,7 +19,7 @@ export default function Login() {
       const user = await login(email, password);
       navigate('/' + user.role);
     } catch (err) {
-      setError(err.response?.data?.message || 'Imeshindikana kuIngia. Jaribu tena.');
+      setError(err.response?.data?.message || 'Imeshindikana kuIngia. Try again.');
     } finally {
       setLoading(false);
     }
@@ -42,11 +42,11 @@ export default function Login() {
             {error && <div className="error">{error}</div>}
             <label className="login-label">Email</label>
             <div className="login-field"><span className="login-icon">&#9993;</span>
-              <input type="email" placeholder="Weka Email yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <input type="email" placeholder="Enter Email yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <label className="login-label">Password</label>
             <div className="login-field"><span className="login-icon">&#128274;</span>
-              <input type={showPassword ? 'text' : 'password'} placeholder="Weka Password lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <input type={showPassword ? 'text' : 'password'} placeholder="Enter Password lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
               <button type="button" className="login-eye" aria-label="Onyesha Password" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
             </div>
             <div className="login-row">
@@ -63,6 +63,7 @@ export default function Login() {
     </div>
   );
 }
+
 
 
 

@@ -10,23 +10,23 @@ import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Wallet, Receipt, TrendingUp, Banknote, Megaphone, LogOut, GraduationCap, ChevronRight, ChevronDown } from 'lucide-react';
 
 const menu = [
-  { key: 'home', label: 'Nyumbani', Icon: LayoutDashboard },
+  { key: 'home', label: 'Home', Icon: LayoutDashboard },
   { key: 'fedha', label: 'Fedha', Icon: Wallet, children: [
-    ['payments', 'Ada & Malipo', Receipt],
-    ['transactions', 'Malipo Yaliyoingia', Banknote],
+    ['payments', 'Fees & Payments', Receipt],
+    ['transactions', 'Payments Yaliyoingia', Banknote],
     ['control', 'Control Number', Receipt],
     ['debts', 'Madeni', TrendingUp],
-    ['payroll', 'Mishahara', Banknote],
+    ['payroll', 'Payroll', Banknote],
   ]},
-  { key: 'announcements', label: 'Matangazo', Icon: Megaphone },
+  { key: 'announcements', label: 'Announcements', Icon: Megaphone },
 ];
-const labels = { home: 'Nyumbani', payments: 'Ada & Malipo', transactions: 'Malipo Yaliyoingia', control: 'Control Number za Wanafunzi', debts: 'Madeni', payroll: 'Mishahara', announcements: 'Matangazo' };
+const labels = { home: 'Home', payments: 'Fees & Payments', transactions: 'Payments Yaliyoingia', control: 'Control Number za Students', debts: 'Madeni', payroll: 'Payroll', announcements: 'Announcements' };
 
 function Announcements() {
   const [ann, setAnn] = useState([]);
   useEffect(() => { api.get('/accountant/announcements').then(r => setAnn(r.data.data || [])).catch(() => {}); }, []);
-  return <div className="card"><h3 className="card-title">Matangazo</h3>
-    {ann.length === 0 ? <p className="muted">Hakuna matangazo bado.</p> :
+  return <div className="card"><h3 className="card-title">Announcements</h3>
+    {ann.length === 0 ? <p className="muted">No announcements yet.</p> :
       ann.map(a => <div key={a._id} style={{borderBottom:'1px solid #e2e8f0',padding:'10px 0'}}>
         <b>{a.title}</b><p style={{margin:'4px 0'}}>{a.content}</p>
         <small className="muted">{new Date(a.createdAt).toLocaleDateString('en-GB')}</small>
@@ -69,21 +69,21 @@ export default function AccountantDashboard() {
             ))}
           </div>
         ))}
-        <button className="logout" onClick={() => { logout(); navigate('/login'); }}><LogOut size={18} /> Toka</button>
+        <button className="logout" onClick={() => { logout(); navigate('/login'); }}><LogOut size={18} /> Logout</button>
       </aside>
       <main className="admin-main">
         <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3>
           <p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
         <section className="hero"><div>
-          <h1>Karibu, {user?.firstName}</h1>
+          <h1>Welcome, {user?.firstName}</h1>
           <p>Wewe ndiye unajaza malipo. Mkuu anaona ripoti tu.</p>
         </div></section><EventBanner />
         {tab === 'home' && <>
           <div className="module-grid">
-            {[[Wallet,'Ada & Malipo','Kujaza na kubadili malipo','payments','#2563eb'],
-              [TrendingUp,'Madeni','Wanafunzi wenye madeni ya ada','debts','#ea580c'],
-              [Banknote,'Mishahara','Walimu na wafanyakazi','payroll','#16a34a'],
-              [Megaphone,'Matangazo','Kutoka kwa Mkuu','announcements','#7c3aed']]
+            {[[Wallet,'Fees & Payments','Kujaza na kubadili malipo','payments','#2563eb'],
+              [TrendingUp,'Madeni','Students wenye madeni ya ada','debts','#ea580c'],
+              [Banknote,'Payroll','Teachers na wafanyakazi','payroll','#16a34a'],
+              [Megaphone,'Announcements','Kutoka kwa Mkuu','announcements','#7c3aed']]
               .map(([Icon,t,d,k,color]) =>
               <button key={k} className="module-box" onClick={() => go(k)} style={{textAlign:'left',cursor:'pointer',border:'none'}}>
                 <Icon size={22} color={color} /><b>{t}</b><span>{d}</span>
@@ -96,12 +96,13 @@ export default function AccountantDashboard() {
         {tab === 'control' && <ControlNumbersPanel mode="accountant" />}
         {(tab === 'debts' || tab === 'payroll') &&
           <div className="card"><h3 className="card-title">{labels[tab]}</h3>
-            <p className="muted">Sehemu hii bado haijaunganishwa. Kwa sasa tumia Ada & Malipo.</p></div>}
+            <p className="muted">Sehemu hii bado haijaunganishwa. Kwa sasa tumia Fees & Payments.</p></div>}
         {tab === 'announcements' && <Announcements />}
       </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
     </div>
   );
 }
+
 
 
 

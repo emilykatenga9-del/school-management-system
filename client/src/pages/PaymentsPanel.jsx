@@ -24,18 +24,18 @@ export default function PaymentsPanel({ mode }) {
   };
   const requestControl = async (x) => {
     const cn = prompt('Control number mpya\nYa sasa: ' + (x.controlNumber || 'hakuna')); if (!cn) return;
-    const reason = prompt('Sababu ya kubadilisha'); if (!reason) return;
+    const reason = prompt('Reason ya kubadilisha'); if (!reason) return;
     const r = await fetch(base + '/payments/' + x._id + '/control-request', { method: 'PATCH', headers: headers(), body: JSON.stringify({ controlNumber: cn, reason }) });
-    const d = await r.json(); setMsg(r.ok ? 'Ombi limetumwa kwa Mkuu, subiri upitishaji' : 'Error: ' + (d.message || r.status)); load();
+    const d = await r.json(); setMsg(r.ok ? 'Ombi lhas been sent kwa Mkuu, subiri upitishaji' : 'Error: ' + (d.message || r.status)); load();
   };
   const reviewControl = async (x, approve) => {
     const r = await fetch(base + '/payments/' + x._id + '/control-review', { method: 'PATCH', headers: headers(), body: JSON.stringify({ approve }) });
     const d = await r.json(); setMsg(d.message || ('Error ' + r.status)); load();
   };  const recordPay = async (x) => {
-    const amt = prompt('Kiasi kilicholipwa sasa (TZS)\nDeni: ' + money(x.balance)); if (!amt) return;
+    const amt = prompt('Kiasi kilicholipwa sasa (TZS)\nDebt: ' + money(x.balance)); if (!amt) return;
     const method = prompt('Njia: cash, mobile_money, bank_transfer, card, cheque', 'mobile_money') || 'cash';
     const r = await fetch(base + '/payments/' + x._id + '/record', { method: 'PATCH', headers: headers(), body: JSON.stringify({ amountPaid: Number(amt), method }) });
-    const d = await r.json(); setMsg(r.ok ? 'Malipo yamerekodiwa' : 'Error: ' + (d.message || r.status)); load();
+    const d = await r.json(); setMsg(r.ok ? 'Payments yamerekodiwa' : 'Error: ' + (d.message || r.status)); load();
   };
   const money = (n) => 'TZS ' + (n || 0).toLocaleString();
   const stuName = (s) => ((s?.user?.firstName || '') + ' ' + (s?.user?.lastName || '')).trim();
@@ -71,40 +71,40 @@ export default function PaymentsPanel({ mode }) {
   );
   return (<>
     <div className="card">
-      <div className="card-head"><div><h3 className="card-title">Ada & Malipo</h3>
-      <small className="muted">Mwanafunzi mmoja, row moja, pamoja na guardian wake{isAdmin ? ' | Mkuu: kuona tu' : ' | Accountant'}</small></div>
+      <div className="card-head"><div><h3 className="card-title">Fees & Payments</h3>
+      <small className="muted">Student mmoja, row moja, pamoja na guardian wake{isAdmin ? ' | Mkuu: kuona tu' : ' | Accountant'}</small></div>
       <span className="badge">{pct}% Imekusanywa</span></div>
       {msg && <p>{msg}</p>}
       <div style={{display:'flex',gap:14,flexWrap:'wrap',margin:'16px 0'}}>
-        {kpi('Bili Zote', money(total), students.length + ' wanafunzi', '#2563eb')}
+        {kpi('Bili All', money(total), students.length + ' wanafunzi', '#2563eb')}
         {kpi('Imekusanywa', money(collected), groups.paid.length + ' wamelipa kabisa', '#16a34a')}
-        {kpi('Deni Lililobaki', money(total - collected), groups.partial.length + ' wamelipa kidogo', '#d97706')}
+        {kpi('Debt Lililobaki', money(total - collected), groups.partial.length + ' wamelipa kidogo', '#d97706')}
         {kpi('Hawajalipa', groups.pending.length, groups.nobill.length + ' hawana bili', '#dc2626')}
       </div>
       <div style={{height:10,borderRadius:99,background:'rgba(127,127,127,.2)',overflow:'hidden'}}>
         <div style={{height:'100%',width:pct + '%',background:'linear-gradient(90deg,#059669,#34d399)'}}></div></div>
       <form className="admin-form" onSubmit={e => e.preventDefault()} style={{marginTop:16}}>
-        <input placeholder="Tafuta mwanafunzi au guardian..." value={q} onChange={e => setQ(e.target.value)} />
-        <select value={cls} onChange={e => setCls(e.target.value)}><option value="">Madarasa yote</option>{classNames.map(c => <option key={c}>{c}</option>)}</select>
+        <input placeholder="Search mwanafunzi au guardian..." value={q} onChange={e => setQ(e.target.value)} />
+        <select value={cls} onChange={e => setCls(e.target.value)}><option value="">Classes yote</option>{classNames.map(c => <option key={c}>{c}</option>)}</select>
         <select value={term} onChange={e => setTerm(e.target.value)}><option value="">Term zote</option>{terms.map(t => <option key={t}>{t}</option>)}</select>
       </form>
       {!isAdmin && <form className="admin-form" onSubmit={create} style={{marginTop:14}}>
         <select required defaultValue="" onChange={e => setF({ ...f, student: e.target.value })}><option value="" disabled>mwanafunzi</option>{students.map(x => <option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select>
-        <input required placeholder="title mf. Ada Term 1" onChange={e => setF({ ...f, title: e.target.value })} />
+        <input required placeholder="title mf. Fees Term 1" onChange={e => setF({ ...f, title: e.target.value })} />
         <select value={f.purpose} onChange={e => setF({ ...f, purpose: e.target.value })}>{['tuition','exam_fee','transport','uniform','books','hostel','activity','library','other'].map(p => <option key={p}>{p}</option>)}</select>
         <input required type="number" min="0" placeholder="amount TZS" onChange={e => setF({ ...f, amount: Number(e.target.value) })} />
         <input placeholder="term mf. Term 1" onChange={e => setF({ ...f, term: e.target.value })} />
         <input placeholder="academicYear mf. 2026" onChange={e => setF({ ...f, academicYear: e.target.value })} />
         <input type="date" onChange={e => setF({ ...f, dueDate: e.target.value })} />
-        <button>Weka Bili</button></form>}
+        <button>Enter Bili</button></form>}
     </div>
     <div className="card">
       <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:16}}>
-        {[['all','Wote'],['paid','Waliolipa Kabisa'],['partial','Waliolipa Kidogo'],['pending','Hawajalipa'],['nobill','Hawana Bili']].map(([k,label]) =>
+        {[['all','All'],['paid','Waliolipa Kabisa'],['partial','Waliolipa Kidogo'],['pending','Hawajalipa'],['nobill','Hawana Bili']].map(([k,label]) =>
           <button key={k} onClick={() => setTab(k)} style={{padding:'9px 16px',borderRadius:99,border:'1px solid rgba(127,127,127,.3)',cursor:'pointer',fontWeight:600,background: tab === k ? '#059669' : 'transparent',color: tab === k ? '#fff' : 'inherit'}}>{label} ({groups[k].length})</button>)}
       </div>
-      {rows.length === 0 ? <p className="muted">Hakuna mwanafunzi kwenye kundi hili.</p> :
-      <table className="data-table"><thead><tr><th>#</th><th>Mwanafunzi</th><th>Guardian</th><th>Darasa</th><th>Bili</th><th>Amelipa</th><th>Deni</th><th>Hali</th><th></th></tr></thead>
+      {rows.length === 0 ? <p className="muted">No mwanafunzi kwenye kundi hili.</p> :
+      <table className="data-table"><thead><tr><th>#</th><th>Student</th><th>Guardian</th><th>Class</th><th>Bili</th><th>Amelipa</th><th>Debt</th><th>Status</th><th></th></tr></thead>
         <tbody>{pageRows.map((r,i) => <>
           <tr key={r.s._id}><td>{(page - 1) * PAGE + i + 1}</td>
             <td><b>{stuName(r.s)}</b><br/><small style={{opacity:.7}}>{r.s.user?.email || ''}</small></td>
@@ -112,7 +112,7 @@ export default function PaymentsPanel({ mode }) {
             <td>{money(r.amount)}<br/><small style={{opacity:.7}}>{r.mine.length} bili</small></td>
             <td>{money(r.paidAmt)}</td><td><b>{money(r.balance)}</b></td>
             <td><span style={{padding:'5px 11px',borderRadius:99,fontSize:12,fontWeight:700,color:'#fff',background:STATUS[r.status][1]}}>{STATUS[r.status][0]}</span></td>
-            <td>{r.mine.length > 0 && <button onClick={() => setOpen(open === r.s._id ? null : r.s._id)}>{open === r.s._id ? 'Funga' : 'Bili'}</button>}</td></tr>
+            <td>{r.mine.length > 0 && <button onClick={() => setOpen(open === r.s._id ? null : r.s._id)}>{open === r.s._id ? 'Close' : 'Bili'}</button>}</td></tr>
           {open === r.s._id && <tr key={r.s._id + '-b'}><td></td><td colSpan={8}>
             {r.mine.map(x => <p key={x._id} style={{margin:'6px 0'}}>{x.title} ({x.purpose}{x.term ? ', ' + x.term : ''}): {money(x.amount)}, amelipa {money(x.amountPaid)}, deni <b>{money(x.balance)}</b> [{x.status}]
               {!isAdmin && x.status !== 'paid' && <> <button onClick={() => recordPay(x)}>Record</button></>}</p>)}
@@ -120,12 +120,13 @@ export default function PaymentsPanel({ mode }) {
         </>)}</tbody></table>}
       <div style={{display:'flex',gap:10,alignItems:'center',marginTop:16}}>
         <button disabled={page <= 1} onClick={() => setPage(page - 1)}>Nyuma</button>
-        <span>Page {page} / {pages} | Wanafunzi {rows.length}</span>
+        <span>Page {page} / {pages} | Students {rows.length}</span>
         <button disabled={page >= pages} onClick={() => setPage(page + 1)}>Mbele</button>
       </div>
     </div>
   </>);
 }
+
 
 
 

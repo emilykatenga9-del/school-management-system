@@ -49,7 +49,7 @@ export default function AdminLogin() {
 
   const verifyCode = (e) => { e.preventDefault(); run(async () => {
     const data = await post('/verify-reset-code', { email: email.trim(), code: code.trim() });
-    setResetToken(data.resetToken); setNotice('Msimbo umekubaliwa. Weka password mpya.'); setStep('reset');
+    setResetToken(data.resetToken); setNotice('Msimbo umekubaliwa. Enter password mpya.'); setStep('reset');
   }); };
 
   const savePassword = (e) => { e.preventDefault(); run(async () => {
@@ -87,11 +87,11 @@ export default function AdminLogin() {
         {step === 'forgot' && (
           <form onSubmit={sendCode}>
             <h1>Umesahau password?</h1>
-            <p className="admin-login-sub">Weka email ya admin. Tutakutumia msimbo wa tarakimu 6 kuthibitisha ni wewe.</p>
+            <p className="admin-login-sub">Enter email ya admin. Tutakutumia msimbo wa tarakimu 6 kuthibitisha ni wewe.</p>
             {error && <p className="admin-login-error">{error}</p>}
             <label>Email</label>
             <input type="email" autoFocus required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inatuma...' : 'Tuma msimbo'}</button>
+            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inatuma...' : 'Send msimbo'}</button>
             <button type="button" className="admin-forgot" onClick={backToLogin}><ArrowLeft size={14} /> Rudi kwenye sign in</button>
           </form>
         )}
@@ -99,12 +99,12 @@ export default function AdminLogin() {
         {step === 'code' && (
           <form onSubmit={verifyCode}>
             <h1>Ingiza msimbo</h1>
-            <p className="admin-login-sub">{notice} Angalia email ya <b>{email}</b>. Msimbo unatumika kwa dakika 10.</p>
+            <p className="admin-login-sub">{notice} View email ya <b>{email}</b>. Msimbo unatumika kwa dakika 10.</p>
             {error && <p className="admin-login-error">{error}</p>}
             <label>Msimbo wa tarakimu 6</label>
             <input className="admin-code-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
             <button className="admin-signin-btn" disabled={loading || code.length !== 6}>{loading ? 'Inahakiki...' : 'Hakiki msimbo'}</button>
-            <button type="button" className="admin-forgot" onClick={() => setStep('forgot')}>Hukuupata? Tuma tena</button>
+            <button type="button" className="admin-forgot" onClick={() => setStep('forgot')}>Hukuupata? Send tena</button>
           </form>
         )}
 
@@ -120,12 +120,13 @@ export default function AdminLogin() {
             </div>
             <label>Rudia password mpya</label>
             <input type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inahifadhi...' : 'Badili password'}</button>
+            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inahifadhi...' : 'Change password'}</button>
           </form>
         )}
       </div>
     </main>
   );
 }
+
 
 

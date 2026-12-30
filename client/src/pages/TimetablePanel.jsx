@@ -61,7 +61,7 @@ export default function TimetablePanel() {
       return '<tr>' + (i === 0 ? '<td rowspan="' + allTimes.length + '"><b>' + DAYS[d] + '</b></td>' : '') + '<td>' + t + '</td>' + cells + '</tr>';
     }).join('')).join('');
     const w = window.open('', '_blank');
-    w.document.write('<html><head><title>Ratiba Kuu</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial}h2{text-align:center;margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:4px;text-align:center;font-size:11px}th{background:#1e3a5f;color:#fff}</style></head><body>'
+    w.document.write('<html><head><title>Master Timetable</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial}h2{text-align:center;margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:4px;text-align:center;font-size:11px}th{background:#1e3a5f;color:#fff}</style></head><body>'
       + '<h2>ST. NEWMAN SECONDARY SCHOOL</h2><h3 style="text-align:center;margin:0 0 10px">RATIBA KUU YA MASOMO</h3>'
       + '<table><tr><th>Siku</th><th>Muda</th>' + classes.map(c => '<th>' + c.className + '</th>').join('') + '</tr>' + body + '</table>'
       + '<p style="margin-top:14px;font-size:12px">Imetengenezwa na: Academic Office &nbsp;|&nbsp; Imepitishwa na Mkuu wa Shule: __________________</p>'
@@ -70,19 +70,19 @@ export default function TimetablePanel() {
   };
 
   return (<div className="card">
-    <div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Ratiba Kuu</h3>
-      <button style={btn} onClick={printPdf}><Printer size={16} /> Chapisha PDF</button></div>
+    <div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Master Timetable</h3>
+      <button style={btn} onClick={printPdf}><Printer size={16} /> Print PDF</button></div>
     <p className="muted">Mtiririko wa madarasa yote, Form One hadi Form Six. Kwenye kisanduku: somo na vifupi vya mwalimu. Mfumo unazuia mwalimu au darasa kupangwa mara mbili muda mmoja.</p>
     {msg && <p className="muted" style={{ marginTop: 8 }}><b>{msg}</b></p>}
 
-    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Muhula:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Nakili kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
-      <div><label style={lbl}>Darasa</label><select value={f.classId} onChange={e => setF({ ...f, classId: e.target.value })}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
+    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Nakili kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
+      <div><label style={lbl}>Class</label><select value={f.classId} onChange={e => setF({ ...f, classId: e.target.value })}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
       <div><label style={lbl}>Siku</label><select value={f.day} onChange={e => setF({ ...f, day: e.target.value })}>{[1,2,3,4,5,6].map(d => <option key={d} value={d}>{DAYS[d]}</option>)}</select></div>
       <div><label style={lbl}>Kuanza</label><input type="time" value={f.startTime} onChange={e => setF({ ...f, startTime: e.target.value })} /></div>
       <div><label style={lbl}>Kumaliza</label><input type="time" value={f.endTime} onChange={e => setF({ ...f, endTime: e.target.value })} /></div>
-      <div><label style={lbl}>Somo (kifupi)</label><input required placeholder="Mf. MATH" value={f.subject || ''} onChange={e => setF({ ...f, subject: e.target.value.toUpperCase() })} /></div>
-      <div><label style={lbl}>Mwalimu</label><select value={f.teacher || ''} onChange={e => setF({ ...f, teacher: e.target.value })}><option value="">Bila mwalimu</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName} ({initials(t)})</option>)}</select></div>
-      <div style={{ alignSelf: 'end' }}><button style={{ width: '100%', padding: '10px 12px' }}>{editId ? 'Hifadhi Mabadiliko' : 'Ongeza Kipindi'}</button>{editId && <button type="button" style={{ width: '100%', marginTop: 6 }} onClick={() => setEditId(null)}>Ghairi</button>}</div>
+      <div><label style={lbl}>Subject (kifupi)</label><input required placeholder="Mf. MATH" value={f.subject || ''} onChange={e => setF({ ...f, subject: e.target.value.toUpperCase() })} /></div>
+      <div><label style={lbl}>Teacher</label><select value={f.teacher || ''} onChange={e => setF({ ...f, teacher: e.target.value })}><option value="">Bila mwalimu</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName} ({initials(t)})</option>)}</select></div>
+      <div style={{ alignSelf: 'end' }}><button style={{ width: '100%', padding: '10px 12px' }}>{editId ? 'Save Mabadiliko' : 'Add Kipindi'}</button>{editId && <button type="button" style={{ width: '100%', marginTop: 6 }} onClick={() => setEditId(null)}>Ghairi</button>}</div>
     </form>
 
 <style>{`.tt-grid{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -101,13 +101,14 @@ export default function TimetablePanel() {
             : <tr key={t}><td><b>P{dTimes.slice(0, ti + 1).filter(x => !BREAKS[x]).length}</b><br /><small>{t}</small></td>
               {classes.map(c => { const x = cell(c._id, t, d); return <td key={c._id} onClick={() => edit(x, c._id, t, d)} style={{ cursor: 'pointer' }} title="Bonyeza kubadili">
                 {x ? <div><b>{x.subject}</b><br /><small className="muted">{initials(x.teacher)}</small>
-                  <button title="Futa" onClick={(e) => { e.stopPropagation(); del(x._id); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }}><Trash2 size={13} /></button></div> : ''}
+                  <button title="Delete" onClick={(e) => { e.stopPropagation(); del(x._id); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }}><Trash2 size={13} /></button></div> : ''}
               </td>; })}</tr>)}</tbody></table></div>
       </div>;
     })}
-    {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Madarasa yaliyopo ni {classes.length} tu. Form zinazokosekana ziongezwe kwenye Admin, Madarasa, ndipo zitaonekana hapa kwa mtiririko.</p>}
+    {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Classes yaliyopo ni {classes.length} tu. Form zinazokosekana ziongezwe kwenye Admin, Classes, ndipo zitaonekana hapa kwa mtiririko.</p>}
   </div>);
 }
+
 
 
 
