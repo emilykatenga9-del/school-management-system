@@ -17,12 +17,12 @@ export default function TransactionsPanel({ role }) {
     </div>
     <div className="card"><h3 className="card-title">Payments Yaliyoingia ({shown.length})</h3>
       <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:12}}>
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search jina, risiti, namba..." style={{padding:10,borderRadius:8,border:'1px solid #cbd5e1',minWidth:240}}/>
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search name, receipt, number..." style={{padding:10,borderRadius:8,border:'1px solid #cbd5e1',minWidth:240}}/>
         <select value={filter} onChange={e=>setFilter(e.target.value)} style={{padding:10,borderRadius:8,border:'1px solid #cbd5e1'}}>
           <option value="all">Njia zote</option>{PROVIDERS.map(p=><option key={p.key} value={p.key}>{p.name}</option>)}
         </select>
       </div>
-      {shown.length===0 && <p className="muted">No malipo bado.</p>}
+      {shown.length===0 && <p className="muted">No payments yet.</p>}
       {shown.map(t=><div key={t._id} style={{borderBottom:'1px solid #e2e8f0',padding:'10px 0'}}>
         <b>{fmt(t.amount)} TZS</b> <span style={{background:providerOf(t.provider).color,color:'#fff',borderRadius:6,padding:'2px 8px',fontWeight:700}}>{providerOf(t.provider).short}</span>
         <p style={{margin:'4px 0'}}>{t.payment?.title||'Bili'} | Student: {t.student?.user?.firstName} {t.student?.user?.lastName}{t.student?.class?' ('+t.student.class.className+')':''}</p>
@@ -31,6 +31,7 @@ export default function TransactionsPanel({ role }) {
     </div>
   </div>;
 }
+
 
 
 

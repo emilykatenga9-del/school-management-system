@@ -40,7 +40,7 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
     {menu.map(([k,l,Icon])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}><Icon size={19}/>{l}<ChevronRight size={16} className="side-arrow"/></button>)}
     <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Logout</button></aside>
     <main className="admin-main"><div className="topbar"><div><h3 style={{color:'#fff'}}>{menu.find(m=>m[0]===tab)?.[1]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-    <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Watoto wako, ada, mahudhurio na matangazo viko hapa. Unaweza kulipa ada moja kwa moja.</p></div></section><EventBanner />
+    <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your children, fees, attendance and announcements are here. You can pay fees directly.</p></div></section><EventBanner />
     {tab==='home'&&<><div className="module-grid">
       <button className="module-box" onClick={()=>setTab('students')} style={{textAlign:'left',cursor:'pointer',border:'none'}}><Users size={22} color="#2563eb"/><b>My Children</b><span className="module-big">{kids.length}</span><span>{kids.map(k=>k.user?.firstName).join(', ')||'None yet'}</span></button>
       <button className="module-box" onClick={()=>setTab('payments')} style={{textAlign:'left',cursor:'pointer',border:'none'}}><Wallet size={22} color="#d97706"/><b>Debt la Fees</b><span className="module-big">{balance.toLocaleString()} TZS</span><span>{bills.length} bili, bonyeza kulipa</span></button>
@@ -58,6 +58,7 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
     {tab==='announcements'&&<List path="/guardian/announcements" empty="No announcements yet."/>}
     {tab==='complaints'&&<Complaints/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
+
 
 
 

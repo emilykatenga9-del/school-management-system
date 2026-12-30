@@ -54,7 +54,7 @@ export default function AcademicReports() {
           <td><b style={{color}}>{label}</b></td>
           <td><div style={{display:'flex',gap:6}}>
             {l.reportStatus !== 'approved' && <button onClick={() => act(l, 'approve')}>Approve</button>}
-            {l.reportStatus !== 'returned' && <button onClick={() => act(l, 'return')}>Rudisha</button>}
+            {l.reportStatus !== 'returned' && <button onClick={() => act(l, 'return')}>Return</button>}
           </div></td>
         </tr>; })}</tbody></table>}
     </div>
@@ -68,6 +68,7 @@ export default function AcademicReports() {
     </div>
   </>);
 }
+
 
 
 

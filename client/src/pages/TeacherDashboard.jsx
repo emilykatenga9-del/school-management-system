@@ -13,11 +13,11 @@ import { LayoutDashboard, ClipboardCheck, FileText, Megaphone, LogOut, Graduatio
 const menu = [
   { key:'home', label:'Home', Icon:LayoutDashboard },
   { key:'darasani', label:'Assignment za Classni', Icon:BookOpen, children:[['forms','Reports & Assignment',ClipboardCheck],['reports','Reports Zangu',FileCheck],['attendance','Attendance',CalendarCheck],['submissions','Assignment Zilizowasilishwa',Inbox]] },
-  { key:'mitihani', label:'Exams & Marks', Icon:Award, children:[['exams','Marks za Subjects Yangu',FileText],['results','Results Form I-VI',FileText]] },
+  { key:'mitihani', label:'Exams & Marks', Icon:Award, children:[['exams','Marks for My Subjects',FileText],['results','Results Form I-VI',FileText]] },
   { key:'events', label:'Matukio', Icon:CalendarDays },
   { key:'announcements', label:'Announcements', Icon:Megaphone },
 ];
-const labels = { home:'Home', forms:'Reports & Assignment', submissions:'Assignment Zilizowasilishwa', exams:'Marks za Subjects Yangu', results:'Results Form I-VI', announcements:'Announcements', reports:'Reports Zangu', attendance:'Attendance', events:'Matukio' };
+const labels = { home:'Home', forms:'Reports & Assignment', submissions:'Assignment Zilizowasilishwa', exams:'Marks for My Subjects', results:'Results Form I-VI', announcements:'Announcements', reports:'Reports Zangu', attendance:'Attendance', events:'Matukio' };
 function Announcements(){
   const [ann,setAnn]=useState([]);
   useEffect(()=>{ api.get('/teacher/announcements').then(r=>setAnn(r.data.data||[])).catch(()=>{}); },[]);
@@ -52,13 +52,13 @@ export default function TeacherDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Reports ya kufundisha, assignment na alama za masomo yako viko hapa.</p></div></section><EventBanner />
+      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your teaching reports, assignments and subject marks are here.</p></div></section><EventBanner />
       {tab==='home' && <>
         <div className="module-grid">
-          <button className="module-box" onClick={()=>go('exams')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><FileText size={22} color="#2563eb"/><b>Exams ya masomo yangu</b><span className="module-big" style={{color:'#fff'}}>{exams.length}</span><span>{bilaMarks} bado hazina alama</span></button>
-          <button className="module-box" onClick={()=>go('forms')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><BookOpen size={22} color="#16a34a"/><b>Classes yangu</b><span className="module-big" style={{color:'#fff'}}>{classes.length}</span><span>{classes.map(c=>c.className).join(', ')||'No class bado'}</span></button>
+          <button className="module-box" onClick={()=>go('exams')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><FileText size={22} color="#2563eb"/><b>Exams for my subjects</b><span className="module-big" style={{color:'#fff'}}>{exams.length}</span><span>{bilaMarks} still have no marks</span></button>
+          <button className="module-box" onClick={()=>go('forms')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><BookOpen size={22} color="#16a34a"/><b>My Classes</b><span className="module-big" style={{color:'#fff'}}>{classes.length}</span><span>{classes.map(c=>c.className).join(', ')||'No class yet'}</span></button>
         </div>
-        <div className="card"><h3 className="card-title">Assignment zinazosubiri</h3>{bilaMarks>0?<p>📌 Exams {bilaMarks} ya masomo yako bado haina alama. Academic anasubiri.</p>:<p className="muted">No kinachosubiri. Assignment safi. ✅</p>}</div>
+        <div className="card"><h3 className="card-title">Pending assignments</h3>{bilaMarks>0?<p>📌 Exams {bilaMarks} ya masomo yako bado haina alama. Academic anasubiri.</p>:<p className="muted">No kinachosubiri. Assignment safi. ✅</p>}</div>
       </>}
       {tab==='forms' && <TeacherForms/>}
       {tab==='submissions' && <TeacherSubmissions/>}
@@ -71,6 +71,7 @@ export default function TeacherDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

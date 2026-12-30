@@ -91,21 +91,21 @@ export default function ExamsPanel({ mode }) {
               {x.paperUrl && <a style={btn} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.paperUrl} target="_blank" rel="noreferrer">View</a>}
               <label style={{...btn, display:'inline-block'}}>{x.markingSchemeUrl ? 'Change Scheme' : 'Pakia Scheme'}<input type="file" accept="application/pdf" hidden onChange={e => uploadFile(x._id, 'marking-scheme', e.target.files[0])} /></label>
               {x.markingSchemeUrl && <a style={btn} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.markingSchemeUrl} target="_blank" rel="noreferrer">Scheme</a>}
-              {x.paperUrl && x.paperStatus !== 'submitted' && <button style={{...btnPrimary, gridColumn:'1 / -1'}} onClick={() => act('/exams/' + x._id + '/submit-paper', 'PATCH')}>Send kwa Academic (Print)</button>}
+              {x.paperUrl && x.paperStatus !== 'submitted' && <button style={{...btnPrimary, gridColumn:'1 / -1'}} onClick={() => act('/exams/' + x._id + '/submit-paper', 'PATCH')}>Send to Academic (Print)</button>}
             </>}
             {mode === 'academic' && <>
               {x.paperUrl ? <a style={{...btnPrimary, textAlign:'center'}} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.paperUrl} target="_blank" rel="noreferrer">Fungua / Print Karatasi</a> : <span style={{...btn, cursor:'default'}}>Karatasi haijapakiwa</span>}
               {x.markingSchemeUrl && <a style={btn} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.markingSchemeUrl} target="_blank" rel="noreferrer">Marking Scheme</a>}
               {x.paperStatus === 'submitted' && <button style={btnPrimary} onClick={() => act('/exams/' + x._id + '/paper-approve', 'PATCH')}>Approve Karatasi</button>}
-              {x.paperStatus === 'submitted' && <button style={btn} onClick={() => { const note = prompt('Reason ya kurudisha:'); if (note !== null) act('/exams/' + x._id + '/paper-return', 'PATCH', { note }); }}>Rudisha</button>}
+              {x.paperStatus === 'submitted' && <button style={btn} onClick={() => { const note = prompt('Reason for returning:'); if (note !== null) act('/exams/' + x._id + '/paper-return', 'PATCH', { note }); }}>Return</button>}
               <select style={{...btn, gridColumn:'1 / -1', textAlign:'left'}} value={x.invigilator?._id || ''} onChange={e => act('/exams/' + x._id, 'PATCH', { invigilator: e.target.value || null })}>
                 <option value="">Msimamizi...</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName}</option>)}
               </select>
             </>}
             {mode === 'teacher' && !['published','submitted'].includes(x.resultStatus) && <button style={{...btnPrimary, gridColumn:'1 / -1'}} onClick={() => open(x)}>Ingiza Marks ({(x.results || []).length})</button>}
             {mode === 'academic' && <span style={{...btn, gridColumn:'1 / -1', cursor:'default'}}>Marks zilizoingia: {(x.results || []).length}</span>}
-            {mode === 'academic' && (x.resultStatus === 'draft' || x.resultStatus === 'returned') && <button style={{...btnPrimary, gridColumn:'1 / -1'}} onClick={() => act('/exams/' + x._id + '/submit', 'PATCH')}>Send kwa Mkuu</button>}
-            {mode === 'admin' && x.resultStatus === 'submitted' && <><button style={btnPrimary} onClick={() => act('/exams/' + x._id + '/publish', 'PATCH')}>Publish</button><button style={btn} onClick={() => act('/exams/' + x._id + '/return', 'PATCH')}>Rudisha</button></>}
+            {mode === 'academic' && (x.resultStatus === 'draft' || x.resultStatus === 'returned') && <button style={{...btnPrimary, gridColumn:'1 / -1'}} onClick={() => act('/exams/' + x._id + '/submit', 'PATCH')}>Send to Head</button>}
+            {mode === 'admin' && x.resultStatus === 'submitted' && <><button style={btnPrimary} onClick={() => act('/exams/' + x._id + '/publish', 'PATCH')}>Publish</button><button style={btn} onClick={() => act('/exams/' + x._id + '/return', 'PATCH')}>Return</button></>}
           </div></td></tr>; })}</tbody></table>}
 
     {sel && mode === 'teacher' && <div style={{ marginTop: 20 }}>
@@ -121,6 +121,7 @@ export default function ExamsPanel({ mode }) {
     </div>}
   </div>);
 }
+
 
 
 

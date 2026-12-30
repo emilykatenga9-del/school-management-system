@@ -85,13 +85,14 @@ export default function ResultsPanel() {
     </form>
 
     {!subjects.length
-      ? <div className="empty"><BarChart3 size={34} /><b>No mtihani students of {examType} kwa {className}</b><small>Exams yote iliyopo: {exams.length}. {exams.length ? 'Change darasa au aina hapo juu.' : 'Unda mtihani kwenye menu ya Exams, ingiza alama, ndipo matokeo yataonekana hapa.'}</small></div>
+      ? <div className="empty"><BarChart3 size={34} /><b>No exam for {examType} for {className}</b><small>All existing exams: {exams.length}. {exams.length ? 'Change class or type above.' : 'Create an exam in the Exams menu, enter marks, then results will appear here.'}</small></div>
       : <div style={{ overflowX: 'auto' }}><table className="data-table"><thead><tr><th>Position</th><th>Student</th>{subjects.map(s => <th key={s}>{s}</th>)}<th>Total</th><th>Wastani</th><th>Division</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.s._id}><td><b>{r.position}</b></td><td><b>{r.s.user?.firstName} {r.s.user?.lastName}</b></td>
           {r.marks.map((m, i) => <td key={i}>{m ? m.pct + ' ' + gradeOf(m.pct) : '-'}</td>)}
           <td><b>{r.total}</b></td><td><b>{r.avg}%</b></td><td><b>{r.division}</b></td></tr>)}</tbody></table></div>}
   </div>);
 }
+
 
 
 

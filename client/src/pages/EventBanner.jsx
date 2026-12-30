@@ -10,7 +10,7 @@ const EID = {
   2030: [['02-06','Eid al-Fitr','🌙'],['04-14','Eid al-Adha','🐑']],
 };
 const FIXED = [
-  ['01-01','New Year','🎆','Heri ya New Year!'],
+  ['01-01','New Year','🎆','Happy New Year!'],
   ['01-12','Zanzibar Revolution','🇹🇿','Revolution Day'],
   ['04-07','Karume Day','🇹🇿','Karume Memorial'],
   ['04-26','Union Day','🇹🇿','Happy Union Day'],
@@ -73,6 +73,7 @@ export default function EventBanner(){
     </section>
   );
 }
+
 
 
 

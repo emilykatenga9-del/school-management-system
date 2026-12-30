@@ -96,7 +96,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
   };
   const saveCombo = async (s, combination) => {
     await fetch(base + '/students/' + s._id + '/results-info', { method:'PATCH', headers: headers(), body: JSON.stringify({ character: s.character || {}, combination }) });
-    setMsg('Combination ya ' + nameOf(s) + ' has been saved.'); load();
+    setMsg('Combination of ' + nameOf(s) + ' has been saved.'); load();
   };
   const divSummary = ['F','M','Total'].map(g => {
     const list = g === 'Total' ? rows : rows.filter(r => (r.s.user?.gender || '').toUpperCase().startsWith(g));
@@ -131,7 +131,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
       + '<p><b>Name:</b> ' + nameOf(r.s) + ' &nbsp; <b>Namba:</b> ' + (r.s.controlNumber || '-') + ' &nbsp; <b>Position:</b> ' + r.position + ' of ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + (r.pts ? ' (Points ' + r.pts + ')' : '') + '</p>'
       + '<table><tr><th class="l">Subject</th><th>Mid Term</th><th>Term/Annual</th><th>Wastani</th><th>Grade</th><th class="l">Maoni</th></tr>'
       + r.cells.map(c => '<tr><td class="l">' + c.sub + '</td><td>' + (c.mid ?? '-') + '</td><td>' + (c.fin ?? '-') + '</td><td><b>' + (c.avg ?? '-') + '</b></td><td><b>' + c.grade + '</b></td><td class="l">' + (c.avg != null ? REMARK[c.grade] : 'Hakufanya') + '</td></tr>').join('')
-      + '</table><table><tr><th class="l">Tabia na Mwenendo</th>' + CHAR.map(c => '<th>' + c[0] + '<br/>' + c[1] + '</th>').join('') + '</tr><tr><td class="l">Grade</td>'
+      + '</table><table><tr><th class="l">Character and Conduct</th>' + CHAR.map(c => '<th>' + c[0] + '<br/>' + c[1] + '</th>').join('') + '</tr><tr><td class="l">Grade</td>'
       + CHAR.map(c => '<td><b>' + ((r.s.character || {})[c[0]] || '-') + '</b></td>').join('') + '</tr></table>'
       + '<div class="sig"><span>Mlezi students of Class: __________________</span><span>Academic: __________________</span><span>Mkuu students of Shule: __________________</span></div></div>'
     ).join('') + '<script>window.onload=()=>window.print()<\/script></body></html>');
@@ -145,7 +145,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
     <tbody>{list.map(r => <tr key={r.s._id}><td><b>{r.position}</b></td><td><b>{nameOf(r.s)}</b></td><td>{(r.s.user?.gender || '-').toString().charAt(0).toUpperCase()}</td><td>{r.total}</td><td><b>{r.avg}%</b></td><td>{r.pts ?? '-'}</td><td><b>{r.division}</b></td></tr>)}</tbody></table></div>
   );
 
-  if (loading) return <div className="card"><p className="muted">Inapakia matokeo...</p></div>;
+  if (loading) return <div className="card"><p className="muted">Loading results...</p></div>;
   return (
     <div className="card">
       <div className="card-head"><h3 className="card-title"><BarChart3 size={20} /> Results Information System - Form I mpaka VI</h3></div>
@@ -156,7 +156,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
           {formClasses.length ? formClasses.map(c => <option key={c._id} value={c._id}>{c.className}</option>) : <option value="">No class la Form {ROMAN[form-1]}</option>}
         </select>
       </div>
-      {!formClasses.length && <div className="empty"><BarChart3 size={34} /><b>No class lililotambuliwa kama Form {ROMAN[form-1]}</b><small>Hakikisha jina la darasa lina Form {ROMAN[form-1]} au grade yake ni {form}.</small></div>}
+      {!formClasses.length && <div className="empty"><BarChart3 size={34} /><b>No class recognised as Form {ROMAN[form-1]}</b><small>Make sure the class name contains Form {ROMAN[form-1]} or its grade is {form}.</small></div>}
       <p className="muted" style={{ margin:'4px 0' }}><b>INPUT</b></p>
       <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>{TABS.slice(0,4).map(([k,l,I]) => <button key={k} style={btn(tab === k)} onClick={() => setTab(k)}><I size={15} />{l}</button>)}</div>
       <p className="muted" style={{ margin:'10px 0 4px' }}><b>OUTPUT</b></p>
@@ -178,7 +178,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
       </>)}
 
       {(tab === 'midterm' || tab === 'final') && (!inputExams.length
-        ? <div className="empty"><PenLine size={34} /><b>No mtihani students of {tab === 'midterm' ? 'Mid Term' : 'Term/Annual'} kwa {cls?.className}</b><small>Unda mtihani kwenye menu ya Exams kwanza, ndipo uingize alama hapa.</small></div>
+        ? <div className="empty"><PenLine size={34} /><b>No exam for {tab === 'midterm' ? 'Mid Term' : 'Term/Annual'} for {cls?.className}</b><small>Create an exam in the Exams menu first, then enter marks here.</small></div>
         : <>
           <div style={{ display:'flex', gap:8, flexWrap:'wrap', marginBottom:12 }}>
             {inputExams.map(x => <button key={x._id} style={btn(exam?._id === x._id)} onClick={() => setExamId(x._id)}>{x.subject}</button>)}
@@ -202,7 +202,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
         <h4>Summary students of Division</h4>
         <table className="data-table"><thead><tr><th></th><th>Number</th><th>Div I</th><th>Div II</th><th>Div III</th><th>Div IV</th><th>Div 0</th></tr></thead>
         <tbody>{divSummary.map(d => <tr key={d.g}><td><b>{d.g}</b></td><td>{d.n}</td>{d.d.map((x,i) => <td key={i}>{x}</td>)}</tr>)}</tbody></table>
-        {!subjects.length && <p className="muted">No masomo yenye mitihani bado kwa darasa hili.</p>}
+        {!subjects.length && <p className="muted">No subjects with exams yet for this class.</p>}
       </>)}
 
       {tab === 'best10' && (<><h4>Best 10</h4>{rankTable(rows.slice(0,10))}<h4>Last 10</h4>{rankTable(rows.slice(-10).reverse())}</>)}
@@ -212,17 +212,18 @@ export default function ResultsSystem({ mode = 'academic' }) {
         <tbody>{analysis.map(a => <tr key={a.sub}><td><b>{a.position}</b></td><td><b>{a.sub}</b></td><td>{a.n}</td>{a.counts.map((x,i) => <td key={i}>{x}</td>)}
           <td><b>{a.avg}%</b></td><td>{a.pass}%</td>
           <td style={{ minWidth:120 }}><div style={{ background:'#e2e8f0', borderRadius:6, height:12 }}><div style={{ width:a.avg + '%', background:'#1e3a5f', height:12, borderRadius:6 }} /></div></td></tr>)}</tbody></table>
-        {!analysis.length && <p className="muted">No data ya kuchambua bado.</p>}</div>
+        {!analysis.length && <p className="muted">No data to analyse yet.</p>}</div>
       )}
 
       {tab === 'report' && (<>
-        <p className="muted">Reports za wanafunzi wote {rows.length} students of {cls?.className}: masomo, Mid Term, Term/Annual, wastani, grade, maoni, division, nafasi na tabia.</p>
+        <p className="muted">Reports for all {rows.length} students of {cls?.className}: subjects, Mid Term, Term/Annual, average, grade, comments, division, position and character.</p>
         <button style={btn(true)} onClick={printReports} disabled={!rows.length || !subjects.length}><Printer size={15} /> Print Report Cards</button>
         <div style={{ marginTop:14 }}>{rankTable(rows)}</div>
       </>)}
     </div>
   );
 }
+
 
 
 

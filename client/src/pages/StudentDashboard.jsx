@@ -92,22 +92,22 @@ export default function StudentDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Assignments, notes, mitihani na malipo yako viko hapa.</p></div></section><EventBanner />
+      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your assignments, notes, exams and payments are here.</p></div></section><EventBanner />
       {tab==='home' && <>
         <div className="module-grid">
-          {box('assignments',ClipboardList,'#dc2626','Assignments zinazosubiri',pending,'kati ya '+asg.length+' zote')}
+          {box('assignments',ClipboardList,'#dc2626','Pending assignments',pending,'of '+asg.length+' total')}
           {box('announcements',Megaphone,'#2563eb','Announcements',ann.length,ann[0]?.title||'No tangazo jipya')}
           {box('attendance',CalendarCheck,'#16a34a','Attendance',attPct+'%',att.length+' siku zilizorekodiwa')}
-          {box('payments',Wallet,'#d97706','Balance ya malipo',balance.toLocaleString()+' TZS',pay.length+' bili')}
+          {box('payments',Wallet,'#d97706','Payment balance',balance.toLocaleString()+' TZS',pay.length+' bili')}
         </div>
-        <div className="card"><h3 className="card-title">Kinachokusubiri</h3>{pending>0?<p>📌 Una assignment {pending} ambazo hujawasilisha bado.</p>:<p className="muted">No kinachokusubiri. Assignment safi. ✅</p>}</div>
+        <div className="card"><h3 className="card-title">Waiting for you</h3>{pending>0?<p>📌 You have {pending} assignments not yet submitted.</p>:<p className="muted">Nothing waiting. All clear. ✅</p>}</div>
       </>}
-      {tab==='lessons' && <List path="/student/lessons" empty="No vipindi vilivyorekodiwa bado."/>}
+      {tab==='lessons' && <List path="/student/lessons" empty="No lessons recorded yet."/>}
       {tab==='resources' && <List path="/student/resources" empty="No notes yet."/>}
-      {tab==='homeworks' && <List path="/student/homeworks" empty="No homework bado."/>}
+      {tab==='homeworks' && <List path="/student/homeworks" empty="No homework yet."/>}
       {tab==='assignments' && <StudentSubmissions/>}
-      {tab==='quizzes' && <List path="/student/quizzes" empty="No quiz bado."/>}
-      {tab==='exams' && <List path="/student/exams" empty="No mitihani bado."/>}
+      {tab==='quizzes' && <List path="/student/quizzes" empty="No quizzes yet."/>}
+      {tab==='exams' && <List path="/student/exams" empty="No exams yet."/>}
       {tab==='attendance' && <List path="/student/attendance" empty="Attendance not recorded yet."/>}
       {tab==='payments' && <PayBills role="student"/>}
       {tab==='events' && <List path="/student/events" empty="No events yet."/>}
@@ -116,6 +116,7 @@ export default function StudentDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

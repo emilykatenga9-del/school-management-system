@@ -28,7 +28,7 @@ export default function StudentSubmissions() {
 
   return (
     <div className="card">
-      <h3>Wasilisha Assignment</h3>
+      <h3>Submit Assignment</h3>
       {msg && <p>{msg}</p>}
       {assignments.map(a => {
         const sub = mine.find(m => (m.assignment?._id || m.assignment) === a._id);
@@ -40,14 +40,15 @@ export default function StudentSubmissions() {
             {sub?.fileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + sub.fileUrl} target="_blank" rel="noreferrer">PDF uliyowasilisha</a></p>}
             <textarea placeholder="Andika jibu lako" defaultValue={sub?.answerText || ''}
               onChange={e => setAnswers({ ...answers, [a._id]: e.target.value })} style={{width:'100%'}} />
-            <label>PDF ya jibu (optional) <input type="file" accept="application/pdf" onChange={e => setFiles({ ...files, [a._id]: e.target.files[0] })} /></label> <button onClick={() => submit(a._id)}>{sub ? 'Send tena' : 'Wasilisha'}</button>
+            <label>Answer PDF (optional) <input type="file" accept="application/pdf" onChange={e => setFiles({ ...files, [a._id]: e.target.files[0] })} /></label> <button onClick={() => submit(a._id)}>{sub ? 'Send again' : 'Submit'}</button>
           </div>
         );
       })}
-      {assignments.length === 0 && <p>No assignment bado.</p>}
+      {assignments.length === 0 && <p>No assignments yet.</p>}
     </div>
   );
 }
+
 
 
 

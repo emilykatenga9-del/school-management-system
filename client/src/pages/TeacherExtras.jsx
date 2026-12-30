@@ -10,14 +10,14 @@ export function MyReports() {
   const [rows, setRows] = useState([]);
   useEffect(() => { api.get('/teacher/lessons').then(r => setRows(r.data.data || [])).catch(() => {}); }, []);
   return <div className="card"><h3 className="card-title">Reports Zangu za Kufundisha ({rows.length})</h3>
-    {rows.length===0 ? <p className="muted">Bado hujatuma ripoti. Nenda Reports & Assignment.</p> :
+    {rows.length===0 ? <p className="muted">You have not sent a report yet. Go to Reports & Assignments.</p> :
       rows.map(x => <div key={x._id} style={{borderBottom:'1px solid #334155',padding:'12px 0'}}>
         <div style={{display:'flex',justifyContent:'space-between',gap:10,flexWrap:'wrap'}}>
           <b>{x.subject} — {x.title}</b><span style={badge(x.reportStatus||'submitted')}>{statusLabel[x.reportStatus||'submitted']}</span>
         </div>
         <small className="muted">{x.class?.className || ''} • {new Date(x.scheduledAt).toLocaleString('en-GB')} • dakika {x.durationMinutes}</small>
         {x.teacherNotes && <p style={{margin:'6px 0'}}>{x.teacherNotes}</p>}
-        {x.reportStatus==='returned' && x.reviewNote && <p style={{color:'#fca5a5',margin:'6px 0'}}>Reason ya kurudishwa: {x.reviewNote}</p>}
+        {x.reportStatus==='returned' && x.reviewNote && <p style={{color:'#fca5a5',margin:'6px 0'}}>Reason for return: {x.reviewNote}</p>}
       </div>)}
   </div>;
 }
@@ -36,10 +36,10 @@ export function Attendance() {
     try {
       const records = list.map(s => ({ student: s._id, status: marks[s._id] || 'present' }));
       const r = await api.post('/teacher/attendance/bulk', { classId, date, records });
-      setMsg('✅ Attendance yamehifadhiwa: ' + records.length + ' wanafunzi.');
+      setMsg('✅ Attendance saved: ' + records.length + ' students.');
     } catch (e) { setMsg('Error: ' + (e.response?.data?.message || e.message)); }
   };
-  return <div className="card"><h3 className="card-title">Attendance ya Class</h3>
+  return <div className="card"><h3 className="card-title">Class Attendance</h3>
     {msg && <p><b>{msg}</b></p>}
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14,margin:'14px 0'}}>
       <div><label style={{display:'block',fontSize:13,fontWeight:600,marginBottom:6}}>Class</label>
@@ -50,7 +50,7 @@ export function Attendance() {
       <div><label style={{display:'block',fontSize:13,fontWeight:600,marginBottom:6}}>Date</label>
         <input type="date" value={date} onChange={e=>setDate(e.target.value)} style={{width:'100%',boxSizing:'border-box'}} /></div>
     </div>
-    {classId && list.length===0 && <p className="muted">No students kwenye darasa hili bado.</p>}
+    {classId && list.length===0 && <p className="muted">No students in this class yet.</p>}
     {list.map(s => <div key={s._id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10,borderBottom:'1px solid #334155',padding:'10px 0'}}>
       <span>{s.user?.firstName} {s.user?.lastName}</span>
       <select value={marks[s._id] || 'present'} onChange={e=>setMarks(m=>({...m,[s._id]:e.target.value}))}>
@@ -65,7 +65,7 @@ export function Attendance() {
 export function Events() {
   const [rows, setRows] = useState([]);
   useEffect(() => { api.get('/teacher/events').then(r => setRows(r.data.data || [])).catch(() => {}); }, []);
-  return <div className="card"><h3 className="card-title">Matukio ya Shule</h3>
+  return <div className="card"><h3 className="card-title">School Events</h3>
     {rows.length===0 ? <p className="muted">No events yet.</p> :
       rows.map(x => <div key={x._id} style={{borderBottom:'1px solid #334155',padding:'10px 0'}}>
         <b>{x.title}</b><p style={{margin:'4px 0'}}>{x.description}</p>
@@ -73,6 +73,7 @@ export function Events() {
       </div>)}
   </div>;
 }
+
 
 
 

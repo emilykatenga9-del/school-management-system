@@ -315,7 +315,7 @@ function TimetablePanel({ lists }) {
           <td><b style={{color}}>{label}</b></td>
           <td><div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
             {l.reportStatus !== 'approved' && <button onClick={() => act(l, 'approve')}>Approve</button>}
-            {l.reportStatus !== 'returned' && <button onClick={() => act(l, 'return')}>Rudisha</button>}
+            {l.reportStatus !== 'returned' && <button onClick={() => act(l, 'return')}>Return</button>}
             <button onClick={() => act(l, 'delete')}>Delete</button>
           </div></td>
         </tr>; })}</tbody></table>}
@@ -344,6 +344,7 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
     </div>
   );
 }
+
 
 
 

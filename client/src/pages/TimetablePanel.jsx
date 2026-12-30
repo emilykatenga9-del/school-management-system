@@ -43,7 +43,7 @@ export default function TimetablePanel() {
   };
   const copyTerm = async () => {
     const to = term === 1 ? 2 : 1;
-    if (!window.confirm('Copy ratiba ya Term ' + term + ' kwenda Term ' + to + '? Vipindi vya Term ' + to + ' vitafutwa kwanza.')) return;
+    if (!window.confirm('Copy timetable of Term ' + term + ' to Term ' + to + '? Periods of Term ' + to + ' will be deleted first.')) return;
     const r = await fetch(base + '/timetable/copy', { method: 'POST', headers: headers(), body: JSON.stringify({ fromTerm: term, toTerm: to, academicYear: '2027' }) });
     const d = await r.json(); setMsg(d.message); if (r.ok) { setTerm(to); load(to); }
   };
@@ -62,9 +62,9 @@ export default function TimetablePanel() {
     }).join('')).join('');
     const w = window.open('', '_blank');
     w.document.write('<html><head><title>Master Timetable</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial}h2{text-align:center;margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:4px;text-align:center;font-size:11px}th{background:#1e3a5f;color:#fff}</style></head><body>'
-      + '<h2>ST. NEWMAN SECONDARY SCHOOL</h2><h3 style="text-align:center;margin:0 0 10px">RATIBA KUU YA MASOMO</h3>'
+      + '<h2>ST. NEWMAN SECONDARY SCHOOL</h2><h3 style="text-align:center;margin:0 0 10px">MASTER LESSON TIMETABLE</h3>'
       + '<table><tr><th>Siku</th><th>Muda</th>' + classes.map(c => '<th>' + c.className + '</th>').join('') + '</tr>' + body + '</table>'
-      + '<p style="margin-top:14px;font-size:12px">Imetengenezwa na: Academic Office &nbsp;|&nbsp; Imepitishwa na Mkuu students of Shule: __________________</p>'
+      + '<p style="margin-top:14px;font-size:12px">Prepared by: Academic Office &nbsp;|&nbsp; Approved by Head of School: __________________</p>'
       + '<script>window.onload=()=>window.print()<\\/script></body></html>');
     w.document.close();
   };
@@ -72,16 +72,16 @@ export default function TimetablePanel() {
   return (<div className="card">
     <div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Master Timetable</h3>
       <button style={btn} onClick={printPdf}><Printer size={16} /> Print PDF</button></div>
-    <p className="muted">Mtiririko students of madarasa yote, Form One hadi Form Six. Kwenye kisanduku: somo na vifupi vya mwalimu. Mfumo unazuia mwalimu au darasa kupangwa mara mbili muda mmoja.</p>
+    <p className="muted">Flow of all classes, Form One to Form Six. In each box: subject and teacher initials. The system prevents a teacher or class being scheduled twice at the same time.</p>
     {msg && <p className="muted" style={{ marginTop: 8 }}><b>{msg}</b></p>}
 
-    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Copy kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
+    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Copy to Term {term === 1 ? 2 : 1}</button><span className="muted">Tap a box to change a period, or an empty box to add.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
       <div><label style={lbl}>Class</label><select value={f.classId} onChange={e => setF({ ...f, classId: e.target.value })}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
       <div><label style={lbl}>Siku</label><select value={f.day} onChange={e => setF({ ...f, day: e.target.value })}>{[1,2,3,4,5,6].map(d => <option key={d} value={d}>{DAYS[d]}</option>)}</select></div>
       <div><label style={lbl}>Kuanza</label><input type="time" value={f.startTime} onChange={e => setF({ ...f, startTime: e.target.value })} /></div>
       <div><label style={lbl}>Kumaliza</label><input type="time" value={f.endTime} onChange={e => setF({ ...f, endTime: e.target.value })} /></div>
       <div><label style={lbl}>Subject (kifupi)</label><input required placeholder="Mf. MATH" value={f.subject || ''} onChange={e => setF({ ...f, subject: e.target.value.toUpperCase() })} /></div>
-      <div><label style={lbl}>Teacher</label><select value={f.teacher || ''} onChange={e => setF({ ...f, teacher: e.target.value })}><option value="">Bila mwalimu</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName} ({initials(t)})</option>)}</select></div>
+      <div><label style={lbl}>Teacher</label><select value={f.teacher || ''} onChange={e => setF({ ...f, teacher: e.target.value })}><option value="">No teacher</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName} ({initials(t)})</option>)}</select></div>
       <div style={{ alignSelf: 'end' }}><button style={{ width: '100%', padding: '10px 12px' }}>{editId ? 'Save Mabadiliko' : 'Add Kipindi'}</button>{editId && <button type="button" style={{ width: '100%', marginTop: 6 }} onClick={() => setEditId(null)}>Ghairi</button>}</div>
     </form>
 
@@ -105,9 +105,10 @@ export default function TimetablePanel() {
               </td>; })}</tr>)}</tbody></table></div>
       </div>;
     })}
-    {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Classes yaliyopo ni {classes.length} tu. Form zinazokosekana ziongezwe kwenye Admin, Classes, ndipo zitaonekana hapa kwa mtiririko.</p>}
+    {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Existing classes are only {classes.length}. Missing Forms should be added in Admin, Classes, then they will appear here in flow.</p>}
   </div>);
 }
+
 
 
 

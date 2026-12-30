@@ -24,7 +24,7 @@ export default function TeacherForms() {
         if (f[path+'_file']) fd.append('file', f[path+'_file']);
         await api.post('/teacher/'+path, fd);
       } else await api.post('/teacher/'+path, body);
-      setMsg(path==='lessons' ? '✅ Reports has been sent kwa Academic na Mkuu students of Shule. Asante.' : '✅ '+path+' has been added.');
+      setMsg(path==='lessons' ? '✅ Report sent to Academic and the Head of School. Thank you.' : '✅ '+path+' has been added.');
       e.target.reset();
     } catch (err) { setMsg('Error: ' + (err.response?.data?.message || err.message)); }
   };
@@ -35,7 +35,7 @@ export default function TeacherForms() {
         <option value="" disabled>Select class</option>
         {classes.map(c => <option key={c._id} value={c._id} style={{color:'#0f172a',background:'#fff'}}>{c.className}{c.stream ? ' '+c.stream : ''}</option>)}
       </select>
-      {classes.length===0 && <small style={{color:'#f87171'}}>Huna darasa ulilopangiwa bado. Mwambie Academic akupangie.</small>}
+      {classes.length===0 && <small style={{color:'#f87171'}}>You have no class assigned yet. Ask Academic to assign you.</small>}
     </div>
   );
   const field = (label, node, wide) => <div style={wide?full:undefined}><label style={lbl}>{label}</label>{node}</div>;
@@ -45,14 +45,14 @@ export default function TeacherForms() {
     <style>{".admin-form input,.admin-form select{width:100%;box-sizing:border-box;min-width:0}.admin-form>div{min-width:0}"}</style>
     {msg && <div className="card"><p><b>{msg}</b></p></div>}
 
-    <div className="card"><h3 className="card-title">Reports ya Kufundisha</h3>
-      <p className="muted">Andika ulichofundisha leo. Reports inaenda kwa Academic na Mkuu students of Shule.</p>
+    <div className="card"><h3 className="card-title">Teaching Report</h3>
+      <p className="muted">Write what you taught today. The report goes to Academic and the Head of School.</p>
       <form className="admin-form" style={grid} onSubmit={e=>create(e,'lessons',['title','subject','classId','scheduledAt','durationMinutes','teacherNotes'])}>
         {field('Subject', inp({required:true, placeholder:'Mfano: Hisabati', list:'masomo', onChange:e=>set('lessons_subject',e.target.value)}))}
         <datalist id="masomo"><option value="Hisabati"/><option value="Kiswahili"/><option value="English"/><option value="Sayansi"/><option value="Jiografia"/><option value="Historia"/><option value="Biolojia"/><option value="Kemia"/><option value="Fizikia"/><option value="Uraia"/></datalist>
-        {field('Topic uliyofundisha', inp({required:true, placeholder:'Mfano: Sehemu na asilimia', onChange:e=>set('lessons_title',e.target.value)}))}
+        {field('Topic taught', inp({required:true, placeholder:'Example: Fractions and percentages', onChange:e=>set('lessons_title',e.target.value)}))}
         {classSelect('lessons')}
-        {field('Date na saa uliyofundisha', inp({required:true, type:'datetime-local', defaultValue:f.lessons_scheduledAt, onChange:e=>set('lessons_scheduledAt',e.target.value)}))}
+        {field('Date and time taught', inp({required:true, type:'datetime-local', defaultValue:f.lessons_scheduledAt, onChange:e=>set('lessons_scheduledAt',e.target.value)}))}
         {field('Muda students of kipindi', <select required defaultValue="40" onChange={e=>set('lessons_durationMinutes',e.target.value)} style={{width:'100%',boxSizing:'border-box'}}><option value="40">Kipindi 1 (dakika 40)</option><option value="80">Vipindi 2 (dakika 80)</option><option value="120">Vipindi 3 (dakika 120)</option></select>)}
         {field('Description (optional)', inp({placeholder:'Students wameelewa? Changamoto gani?', onChange:e=>set('lessons_teacherNotes',e.target.value)}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Send Reports</button>
@@ -61,11 +61,11 @@ export default function TeacherForms() {
 
     <div className="card"><h3 className="card-title">Enter Assignment</h3>
       <form className="admin-form" style={grid} onSubmit={e=>create(e,'assignments',['assignmentName','assignmentDescription','assignmentType','assignmentScore','classId','dueDate'])}>
-        {field('Name la assignment', inp({required:true, placeholder:'Mfano: Mazoezi ya sura ya 3', onChange:e=>set('assignments_assignmentName',e.target.value)}))}
+        {field('Assignment name', inp({required:true, placeholder:'Example: Chapter 3 exercises', onChange:e=>set('assignments_assignmentName',e.target.value)}))}
         {field('Aina', <select required defaultValue="Assignment" onChange={e=>set('assignments_assignmentType',e.target.value)} style={{width:'100%',boxSizing:'border-box'}}><option>Assignment</option><option>Quiz</option><option>Exam</option><option>Other</option></select>)}
         {field('Marks za jumla', inp({required:true, type:'number', min:'0', placeholder:'Mfano: 20', onChange:e=>set('assignments_assignmentScore',e.target.value)}))}
         {classSelect('assignments')}
-        {field('Date ya mwisho', inp({required:true, type:'date', onChange:e=>set('assignments_dueDate',e.target.value)}))}
+        {field('Due date', inp({required:true, type:'date', onChange:e=>set('assignments_dueDate',e.target.value)}))}
         {field('Description', inp({required:true, placeholder:'Students wafanye nini?', onChange:e=>set('assignments_assignmentDescription',e.target.value)}), true)}
         {field('Assignment PDF (optional)', inp({type:'file', accept:'application/pdf', onChange:e=>set('assignments_file',e.target.files[0])}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Enter Assignment</button>
@@ -74,10 +74,10 @@ export default function TeacherForms() {
 
     <div className="card"><h3 className="card-title">Enter Homework</h3>
       <form className="admin-form" style={grid} onSubmit={e=>create(e,'homeworks',['title','subject','classId','dueDate','instructions'])}>
-        {field('Name', inp({required:true, placeholder:'Mfano: Homework ya Hisabati', onChange:e=>set('homeworks_title',e.target.value)}))}
+        {field('Name', inp({required:true, placeholder:'Example: Mathematics homework', onChange:e=>set('homeworks_title',e.target.value)}))}
         {field('Subject', inp({required:true, placeholder:'Mfano: Hisabati', onChange:e=>set('homeworks_subject',e.target.value)}))}
         {classSelect('homeworks')}
-        {field('Date ya mwisho', inp({required:true, type:'date', onChange:e=>set('homeworks_dueDate',e.target.value)}))}
+        {field('Due date', inp({required:true, type:'date', onChange:e=>set('homeworks_dueDate',e.target.value)}))}
         {field('Maelekezo', inp({required:true, placeholder:'Wafanye kurasa gani?', onChange:e=>set('homeworks_instructions',e.target.value)}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Enter Homework</button>
       </form>
@@ -94,6 +94,7 @@ export default function TeacherForms() {
     </div>
   </>);
 }
+
 
 
 

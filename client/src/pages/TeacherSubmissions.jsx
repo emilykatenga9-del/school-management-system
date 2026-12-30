@@ -45,8 +45,8 @@ export default function TeacherSubmissions() {
       {subs.map(s => (
         <div key={s._id} style={{borderTop:'1px solid #ddd', padding:'10px 0'}}>
           <b>{s.student?.user?.firstName} {s.student?.user?.lastName}</b> - {s.status}
-          <p>{s.answerText || '(hakuna jibu la maandishi)'}</p>
-          {s.fileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + s.fileUrl} target="_blank" rel="noreferrer">Fungua PDF ya student</a></p>}
+          <p>{s.answerText || '(no written answer)'}</p>
+          {s.fileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + s.fileUrl} target="_blank" rel="noreferrer">Open student PDF</a></p>}
           <input type="number" min="0" max="100" placeholder="score" defaultValue={s.score ?? ''}
             onChange={e => setGrades({ ...grades, [s._id + '_score']: e.target.value })} />
           <input placeholder="feedback" defaultValue={s.feedback || ''}
@@ -57,6 +57,7 @@ export default function TeacherSubmissions() {
     </div>
   );
 }
+
 
 
 
