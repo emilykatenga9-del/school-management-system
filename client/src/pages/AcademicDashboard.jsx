@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import EventBanner from './EventBanner.jsx';
 import ExamsPanel from './ExamsPanel.jsx';
 import TimetablePanel from './TimetablePanel.jsx';
@@ -28,6 +28,7 @@ export default function AcademicDashboard() {
   const [tab, setTab] = useState('home');
   const [sheet, setSheet] = useState(false);
   const go = (k) => { setTab(k); setSheet(false); window.scrollTo(0,0); document.querySelector('.admin-main')?.scrollTo(0,0); };
+  useEffect(()=>{ document.querySelector('.admin-main')?.scrollTo(0,0); window.scrollTo(0,0); },[tab]);
   const inMore = more.some(m => m[0] === tab);
   return (
     <div className="admin-shell acad">
@@ -81,5 +82,6 @@ export default function AcademicDashboard() {
     </div>
   );
 }
+
 
 
