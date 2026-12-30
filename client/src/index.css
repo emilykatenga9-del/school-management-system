@@ -898,3 +898,18 @@ input,select,textarea{font-size:14px}
 @media(min-width:821px){
   .login-content{box-shadow:0 18px 50px rgba(11,42,91,.16);border-radius:24px;overflow:hidden;margin:24px 0;min-height:calc(100dvh - 48px)}
 }
+
+/* Login: fit skrini moja, hakuna scroll */
+.login-page{position:fixed;inset:0;height:100dvh;overflow:hidden}
+.login-content{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.login-top{flex:none;padding-top:clamp(10px,2dvh,24px);padding-bottom:clamp(10px,2dvh,24px)}
+.login-crest{width:clamp(54px,9dvh,80px);height:clamp(54px,9dvh,80px)}
+.login-bottom{flex:1;min-height:0;padding-top:clamp(10px,2dvh,20px);padding-bottom:14px;display:flex;flex-direction:column}
+.login-label{margin:clamp(6px,1.4dvh,12px) 0 5px}
+.login-input{height:clamp(44px,6.5dvh,52px)}
+.login-row{margin-top:clamp(8px,1.6dvh,14px);align-items:center}
+.login-row label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.login-row input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}
+.login-btn{margin-top:clamp(10px,2dvh,18px);height:clamp(46px,7dvh,54px)}
+.login-register{margin-top:clamp(8px,1.8dvh,16px)}
+.login-divider2{margin-top:auto;padding-top:10px}
