@@ -19,7 +19,7 @@ export function AcademicHome({ go }) {
   const absent = attendance.filter(a => a.status === 'absent').length;
   const cards = [
     [ClipboardCheck, 'Reports today', reported + ' / ' + teachers.length + ' teachers', pending + ' waiting for review', 'reports', '#2563eb'],
-    [CalendarCheck, 'Attendance ya leo', attendance.length + ' wamechukuliwa', absent + ' hawapo', 'reports', '#16a34a'],
+    [CalendarCheck, 'Attendance today', attendance.length + ' recorded', absent + ' absent', 'reports', '#16a34a'],
     [Users, 'Teachers', teachers.length, 'View their subjects', 'teachers', '#7c3aed'],
     [Megaphone, 'Announcements', ann.length, ann[0]?.title || 'No announcement', 'announcements', '#ea580c'],
   ];
@@ -31,7 +31,7 @@ export function AcademicHome({ go }) {
         </button>)}
     </div>
     <div className="card"><h3 className="card-title">Assignment za leo</h3>
-      {pending > 0 && <p>?? Reports {pending} za teachers zinasubiri ukaguzi wako.</p>}
+      {pending > 0 && <p>?? Reports {pending} teacher reports are waiting for your review.</p>}
       {reported < teachers.length && <p>?? Teachers {teachers.length - reported} have not reported yet today.</p>}
       {absent > 0 && <p>?? Students {absent} are absent today.</p>}
       {pending === 0 && reported >= teachers.length && absent === 0 && <p className="muted">Nothing pending. Clean work. ?</p>}
@@ -68,7 +68,7 @@ export function AcademicAnnouncements() {
   };
   return <div className="card"><h3 className="card-title">Academic Announcements</h3>
     <form onSubmit={submit}>
-      <input required placeholder="Kichwa cha tangazo" style={inp} value={form.title} onChange={e=>setForm({...form,title:e.target.value})} />
+      <input required placeholder="Announcement title" style={inp} value={form.title} onChange={e=>setForm({...form,title:e.target.value})} />
       <textarea required placeholder="Description..." rows={3} style={inp} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} />
       <select style={inp} value={form.targetAudience} onChange={e=>setForm({...form,targetAudience:e.target.value})}>
         <option value="teachers">Teachers</option><option value="students">Students</option>
@@ -85,6 +85,7 @@ export function AcademicAnnouncements() {
       </div>)}
   </div>;
 }
+
 
 
 

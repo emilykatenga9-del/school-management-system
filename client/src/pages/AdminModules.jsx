@@ -3,13 +3,13 @@ import { Users, School, ClipboardCheck, FileText, CalendarDays, Wallet, BookOpen
 
 export const MODULES = {
   students: ['Students', Users, 'List, profiles, class and guardians of all students.', ['Student list','Profiles and photos','Transfer class','Student ID cards']],
-  teachers: ['Teachers', Users, 'Teachers, masomo wanayofundisha na majukumu yao.', ['Teacher list','Subjects and classes','Responsibilities (class teacher)','Teaching evaluation']],
-  classes: ['Classes', School, 'Classes, mikondo (streams) na walimu wa madarasa.', ['Classes na streams','Number of students','Class teacher','Class timetable']],
-  attendance: ['Attendance', ClipboardCheck, 'Attendance ya wanafunzi na walimu kila siku.', ['Attendance ya leo','Absent / late','Reports ya wiki na mwezi','SMS to parent']],
+  teachers: ['Teachers', Users, 'Teachers, the subjects they teach and their responsibilities.', ['Teacher list','Subjects and classes','Responsibilities (class teacher)','Teaching evaluation']],
+  classes: ['Classes', School, 'Classes, streams and class teachers.', ['Classes and streams','Number of students','Class teacher','Class timetable']],
+  attendance: ['Attendance', ClipboardCheck, 'Daily attendance of students and teachers.', ['Attendance today','Absent / late','Weekly and monthly reports','SMS to parent']],
   exams: ['Exams & Results', FileText, 'Exams, marks, positions and result reports.', ['Exam timetable','Enter marks','Class position','Report cards']],
-  timetable: ['Timetable', CalendarDays, 'Timetable ya masomo kwa kila darasa na mwalimu.', ['Class timetable','Timetable ya mwalimu','Periods and breaks','Timetable changes']],
+  timetable: ['Timetable', CalendarDays, 'Lesson timetable for every class and teacher.', ['Class timetable','Teacher timetable','Periods and breaks','Timetable changes']],
   fees: ['Fees & Payments', Wallet, 'Fees, payments, debts and receipts.', ['Fees by class','Payments made','With debts','Receipts']],
-  library: ['Library', BookOpen, 'Vitabu, kukopa na kurudisha.', ['List ya vitabu','Kukopa / kurudisha','Vitabu vilivyochelewa','Faini']],
+  library: ['Library', BookOpen, 'Books, borrowing and returning.', ['Book list','Borrow / return','Overdue books','Fines']],
   transport: ['Transport', Bus, 'Buses, routes and students who use them.', ['Buses and drivers','Routes and stops','Students kwa basi','Transport fee']],
   hostel: ['Hostel', BedDouble, 'Dormitories, rooms and boarding students.', ['Dormitories and rooms','Students wa bweni','Remaining spaces','Boarding fee']],
   health: ['Health', HeartPulse, 'School clinic, illnesses and medical leave.', ['Sick today','Health history','Hospital leave permits','Vaccination']],
@@ -134,7 +134,7 @@ function AttendancePanel({ lists }) {
     if (!classId) return setMsg('Select darasa kwanza.');
     if (!teacher) return setMsg('Select mwalimu aliyechukua mahudhurio.');
     if (!students.length) return setMsg('Class hili halina wanafunzi.');
-    setMsg('Inahifadhi...');
+    setMsg('Saving...');
     try {
       const records = students.map(st => ({ student: st._id, status: marks[st._id] || 'present' }));
       const res = await fetch(ATT_BASE + '/attendance/bulk', { method: 'POST', headers: attHeaders(), body: JSON.stringify({ classId, teacher, date, records }) });
@@ -277,7 +277,7 @@ function TimetablePanel({ lists }) {
     setMsg(res.ok ? (d.message || 'Imefanyika') : 'Error: ' + (d.message || res.status));
     load();
   };
-  const STATUS = { submitted: ['Inasubiri', '#d97706'], approved: ['Imekubaliwa', '#16a34a'], returned: ['Imerudishwa', '#dc2626'] };
+  const STATUS = { submitted: ['Pending', '#d97706'], approved: ['Approved', '#16a34a'], returned: ['Returned', '#dc2626'] };
   const fmt = (d) => new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   return (
     <div className="card">
@@ -299,8 +299,8 @@ function TimetablePanel({ lists }) {
       </form>
       <div style={{display:'flex',gap:10,flexWrap:'wrap',margin:'12px 0'}}>
         <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#16a34a'}}>Wamereporti: {reportedIds.length}/{lists.teachers.length}</span>
-        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#d97706'}}>Zinasubiri: {lessons.filter(l => (l.reportStatus || 'submitted') === 'submitted').length}</span>
-        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#dc2626'}}>Hawajareporti: {notReported.length}</span>
+        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#d97706'}}>Pending: {lessons.filter(l => (l.reportStatus || 'submitted') === 'submitted').length}</span>
+        <span style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:'#dc2626'}}>Not reported: {notReported.length}</span>
       </div>
       {notReported.length > 0 && <p><b>Hawajareporti leo:</b> {notReported.map(t => (t.user?.firstName || '') + ' ' + (t.user?.lastName || '')).join(', ')}</p>}
       {msg && <p style={{fontWeight:600}}>{msg}</p>}
@@ -314,7 +314,7 @@ function TimetablePanel({ lists }) {
           <td>{l.class?.className || '-'}</td><td>{l.durationMinutes}</td>
           <td><b style={{color}}>{label}</b></td>
           <td><div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
-            {l.reportStatus !== 'approved' && <button onClick={() => act(l, 'approve')}>Kubali</button>}
+            {l.reportStatus !== 'approved' && <button onClick={() => act(l, 'approve')}>Approve</button>}
             {l.reportStatus !== 'returned' && <button onClick={() => act(l, 'return')}>Rudisha</button>}
             <button onClick={() => act(l, 'delete')}>Delete</button>
           </div></td>
@@ -344,5 +344,6 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
     </div>
   );
 }
+
 
 

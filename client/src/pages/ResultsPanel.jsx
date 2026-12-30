@@ -62,7 +62,7 @@ export default function ResultsPanel() {
     w.document.write(head('Report Cards ' + className, false) + rows.map(r =>
       '<div class="card"><h2>RIPOTI YA MAENDELEO YA MWANAFUNZI</h2><h3>' + examType.toUpperCase() + '</h3>'
       + '<p><b>Name:</b> ' + r.s.user?.firstName + ' ' + r.s.user?.lastName + ' &nbsp; <b>Class:</b> ' + className
-      + ' &nbsp; <b>Position:</b> ' + r.position + ' kati ya ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + '</p>'
+      + ' &nbsp; <b>Position:</b> ' + r.position + ' of ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + '</p>'
       + '<table><tr><th class="left">Subject</th><th>Marks (%)</th><th>Grade</th><th class="left">Maoni</th></tr>'
       + classExams.map((x, i) => { const m = r.marks[i]; const g = m ? gradeOf(m.pct) : '-';
           return '<tr><td class="left">' + x.subject + '</td><td>' + (m ? m.pct : '-') + '</td><td><b>' + g + '</b></td><td class="left">' + (m ? remark[g] : 'Hakufanya') + '</td></tr>'; }).join('')
@@ -81,7 +81,7 @@ export default function ResultsPanel() {
 
     <form className="admin-form" onSubmit={e => e.preventDefault()} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 14 }}>
       <div><label style={lbl}>Class</label><select value={classId} onChange={e => setClassId(e.target.value)}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
-      <div><label style={lbl}>Aina ya Mtihani</label><select value={examType} onChange={e => setExamType(e.target.value)}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Nyingine</option></select></div>
+      <div><label style={lbl}>Aina ya Mtihani</label><select value={examType} onChange={e => setExamType(e.target.value)}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Other</option></select></div>
     </form>
 
     {!subjects.length
@@ -92,6 +92,7 @@ export default function ResultsPanel() {
           <td><b>{r.total}</b></td><td><b>{r.avg}%</b></td><td><b>{r.division}</b></td></tr>)}</tbody></table></div>}
   </div>);
 }
+
 
 
 

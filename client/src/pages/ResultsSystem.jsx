@@ -128,7 +128,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
     const w = window.open('', '_blank');
     w.document.write(head('Report Cards', false) + rows.map(r =>
       '<div class="card"><h2>RIPOTI YA MAENDELEO YA MWANAFUNZI</h2><h3>FORM ' + ROMAN[form-1] + ' - ' + (cls?.className || '') + (r.s.combination ? ' - ' + r.s.combination : '') + '</h3>'
-      + '<p><b>Name:</b> ' + nameOf(r.s) + ' &nbsp; <b>Namba:</b> ' + (r.s.controlNumber || '-') + ' &nbsp; <b>Position:</b> ' + r.position + ' kati ya ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + (r.pts ? ' (Points ' + r.pts + ')' : '') + '</p>'
+      + '<p><b>Name:</b> ' + nameOf(r.s) + ' &nbsp; <b>Namba:</b> ' + (r.s.controlNumber || '-') + ' &nbsp; <b>Position:</b> ' + r.position + ' of ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + (r.pts ? ' (Points ' + r.pts + ')' : '') + '</p>'
       + '<table><tr><th class="l">Subject</th><th>Mid Term</th><th>Term/Annual</th><th>Wastani</th><th>Grade</th><th class="l">Maoni</th></tr>'
       + r.cells.map(c => '<tr><td class="l">' + c.sub + '</td><td>' + (c.mid ?? '-') + '</td><td>' + (c.fin ?? '-') + '</td><td><b>' + (c.avg ?? '-') + '</b></td><td><b>' + c.grade + '</b></td><td class="l">' + (c.avg != null ? REMARK[c.grade] : 'Hakufanya') + '</td></tr>').join('')
       + '</table><table><tr><th class="l">Tabia na Mwenendo</th>' + CHAR.map(c => '<th>' + c[0] + '<br/>' + c[1] + '</th>').join('') + '</tr><tr><td class="l">Grade</td>'
@@ -223,6 +223,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
     </div>
   );
 }
+
 
 
 

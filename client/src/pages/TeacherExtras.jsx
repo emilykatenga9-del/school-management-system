@@ -4,7 +4,7 @@ import api from '../lib/api.js';
 const badge = (s) => ({ padding:'3px 10px', borderRadius:999, fontSize:12, fontWeight:700,
   background: s==='approved'?'#dcfce7':s==='returned'?'#fee2e2':'#fef9c3',
   color: s==='approved'?'#166534':s==='returned'?'#991b1b':'#854d0e' });
-const statusLabel = { approved:'Imekubaliwa ✅', returned:'Imerudishwa ↩️', submitted:'Inasubiri ukaguzi ⏳' };
+const statusLabel = { approved:'Approved ✅', returned:'Returned ↩️', submitted:'Pending ukaguzi ⏳' };
 
 export function MyReports() {
   const [rows, setRows] = useState([]);
@@ -73,5 +73,6 @@ export function Events() {
       </div>)}
   </div>;
 }
+
 
 

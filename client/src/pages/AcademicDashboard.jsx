@@ -35,7 +35,7 @@ export default function AcademicDashboard() {
       <aside className="admin-side">
         <div className="admin-logo"><img src="/icon-192.png" alt="St. Newman" className="logo-img" />
           <div><b>St. Newman</b><small>Academic Office</small></div></div>
-        <p className="side-label">MENU YA TAALUMA</p>
+        <p className="side-label">ACADEMIC MENU</p>
         {[...main, ...more].map(([k, l, I]) => (
           <button key={k} className={tab === k ? 'active' : ''} onClick={() => go(k)}><I size={19} />{l}</button>
         ))}
@@ -82,6 +82,7 @@ export default function AcademicDashboard() {
     </div>
   );
 }
+
 
 
 

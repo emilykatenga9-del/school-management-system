@@ -51,7 +51,7 @@ function Complaints(){
         {['Academic','Discipline','Facilities','Hostel','Transport','Finance','Staff','IT','Health','Other'].map(c=><option key={c} value={c}>{c}</option>)}
       </select>
       <select value={f.severity} onChange={e=>setF({...f,severity:e.target.value})}>
-        <option value="Low">Kawaida</option><option value="Medium">Muhimu</option><option value="High">Muhimu sana</option>
+        <option value="Low">General</option><option value="Medium">Muhimu</option><option value="High">Muhimu sana</option>
       </select>
       <button>Send</button>
     </form>
@@ -116,6 +116,7 @@ export default function StudentDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

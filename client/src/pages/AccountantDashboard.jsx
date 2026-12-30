@@ -15,12 +15,12 @@ const menu = [
     ['payments', 'Fees & Payments', Receipt],
     ['transactions', 'Payments Yaliyoingia', Banknote],
     ['control', 'Control Number', Receipt],
-    ['debts', 'Madeni', TrendingUp],
+    ['debts', 'Debts', TrendingUp],
     ['payroll', 'Payroll', Banknote],
   ]},
   { key: 'announcements', label: 'Announcements', Icon: Megaphone },
 ];
-const labels = { home: 'Home', payments: 'Fees & Payments', transactions: 'Payments Yaliyoingia', control: 'Control Number za Students', debts: 'Madeni', payroll: 'Payroll', announcements: 'Announcements' };
+const labels = { home: 'Home', payments: 'Fees & Payments', transactions: 'Payments Yaliyoingia', control: 'Control Number za Students', debts: 'Debts', payroll: 'Payroll', announcements: 'Announcements' };
 
 function Announcements() {
   const [ann, setAnn] = useState([]);
@@ -49,7 +49,7 @@ export default function AccountantDashboard() {
       <aside className="admin-side">
         <div className="admin-logo"><span className="logo-badge"><GraduationCap size={26} /></span>
           <div><b>Accountant Office</b><small>{user?.firstName} {user?.lastName}</small></div></div>
-        <p className="side-label">MENU YA FEDHA</p>
+        <p className="side-label">FINANCE MENU</p>
         {menu.map(({ key, label, Icon, children }) => !children ? (
           <button key={key} className={tab === key ? 'active' : ''} onClick={() => go(key)}>
             <Icon size={19} />{label}<ChevronRight size={16} className="side-arrow" />
@@ -76,14 +76,14 @@ export default function AccountantDashboard() {
           <p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
         <section className="hero"><div>
           <h1>Welcome, {user?.firstName}</h1>
-          <p>Wewe ndiye unajaza malipo. Mkuu anaona ripoti tu.</p>
+          <p>You record the payments. The Head only views reports.</p>
         </div></section><EventBanner />
         {tab === 'home' && <>
           <div className="module-grid">
-            {[[Wallet,'Fees & Payments','Kujaza na kubadili malipo','payments','#2563eb'],
-              [TrendingUp,'Madeni','Students wenye madeni ya ada','debts','#ea580c'],
-              [Banknote,'Payroll','Teachers na wafanyakazi','payroll','#16a34a'],
-              [Megaphone,'Announcements','Kutoka kwa Mkuu','announcements','#7c3aed']]
+            {[[Wallet,'Fees & Payments','Record and edit payments','payments','#2563eb'],
+              [TrendingUp,'Debts','Students with fee debts','debts','#ea580c'],
+              [Banknote,'Payroll','Teachers and staff','payroll','#16a34a'],
+              [Megaphone,'Announcements','From the Head','announcements','#7c3aed']]
               .map(([Icon,t,d,k,color]) =>
               <button key={k} className="module-box" onClick={() => go(k)} style={{textAlign:'left',cursor:'pointer',border:'none'}}>
                 <Icon size={22} color={color} /><b>{t}</b><span>{d}</span>
@@ -96,12 +96,13 @@ export default function AccountantDashboard() {
         {tab === 'control' && <ControlNumbersPanel mode="accountant" />}
         {(tab === 'debts' || tab === 'payroll') &&
           <div className="card"><h3 className="card-title">{labels[tab]}</h3>
-            <p className="muted">Sehemu hii bado haijaunganishwa. Kwa sasa tumia Fees & Payments.</p></div>}
+            <p className="muted">This section is not connected yet. For now use Fees & Payments.</p></div>}
         {tab === 'announcements' && <Announcements />}
       </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
     </div>
   );
 }
+
 
 
 

@@ -22,7 +22,7 @@ export default function AdminDashboard() {
     setLists(out); };
   useEffect(() => { load(); fetch(BASE + '/me', { headers: headers() }).then(r=>r.json()).then(d=>setMe(d.admin||null)).catch(()=>{}); }, []);
   useEffect(() => { localStorage.setItem('adminTheme', dark ? 'dark' : 'light'); }, [dark]);
-  const uploadPhoto = async (e) => { const file = e.target.files[0]; if (!file) return; setMsg('Inapakia picha...'); const fd = new FormData(); fd.append('photo', file); const res = await fetch(BASE + '/me/photo', { method: 'PATCH', headers: { Authorization: 'Bearer ' + localStorage.getItem('adminToken') }, body: fd }); const data = await res.json(); if (!res.ok) return setMsg('Error: ' + (data.message || res.status)); setMe(data.admin); setMsg('Profile picture imewekwa'); };
+  const uploadPhoto = async (e) => { const file = e.target.files[0]; if (!file) return; setMsg('Uploading photo...'); const fd = new FormData(); fd.append('photo', file); const res = await fetch(BASE + '/me/photo', { method: 'PATCH', headers: { Authorization: 'Bearer ' + localStorage.getItem('adminToken') }, body: fd }); const data = await res.json(); if (!res.ok) return setMsg('Error: ' + (data.message || res.status)); setMe(data.admin); setMsg('Profile picture set'); };
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const editClass = async (c) => { const className = window.prompt('Class name:', c.className); if (!className) return; const classCode = window.prompt('Class code:', c.classCode || ''); if (!classCode) return; const res = await fetch(BASE + '/classes/' + c._id, { method: 'PATCH', headers: headers(), body: JSON.stringify({ className, classCode }) }); const data = await res.json().catch(() => ({})); if (!res.ok) return setMsg('Error: ' + (data.message || res.status)); setMsg(className + ' has been updated'); load(); };
   const editPerson = async (path, p, extra) => { const firstName = window.prompt('First name:', p.user?.firstName || ''); if (!firstName) return; const lastName = window.prompt('Last name:', p.user?.lastName || ''); if (!lastName) return; const email = window.prompt('Email:', p.user?.email || ''); if (!email) return; const phone = window.prompt('Phone:', p.user?.phone || p.user?.contactInfo?.phone || ''); const body = { firstName, lastName, email, phone, gender: p.user?.gender, dateOfBirth: p.user?.dateOfBirth, ...extra }; const res = await fetch(BASE + '/' + path + '/' + p._id, { method: 'PATCH', headers: headers(), body: JSON.stringify(body) }); const data = await res.json().catch(() => ({})); if (!res.ok) return setMsg('Error: ' + (data.message || res.status)); setMsg(firstName + ' has been updated'); load(); };
@@ -56,7 +56,7 @@ export default function AdminDashboard() {
     [GraduationCap,'Total Students',lists.students.length,'Registered students','#2563eb'],
     [Users,'Total Teachers',lists.teachers.length,'Registered teachers','#7c3aed'],
     [School,'Total Classes',lists.classes.length,'Active classes','#059669'],
-    [Wallet,'Revenue Collected',money(collected),pct+'% ya bili zote','#ea580c']];
+    [Wallet,'Revenue Collected',money(collected),pct+'% of all bills','#ea580c']];
   const menu = [['overview','Dashboard',LayoutDashboard],['register','Registration',UserPlus],['students','Students',Users],['teachers','Teachers',Users],['classes','Classes',School],['attendance','Attendance',ClipboardCheck],['exams','Exams & Results',FileText],['timetable','Teachers Report',CalendarDays],['fees','Fees & Payments',Wallet],['control','Control Number',Wallet],['extras','Extras',Wrench],['library','Library',BookOpen],['transport','Transport',Bus],['hostel','Hostel',BedDouble],['health','Health',HeartPulse],['payroll','Payroll',Banknote],['reports','Reports',BarChart3],['users','Users & Permissions',ShieldCheck],['settings','Settings',Settings]];
   const recentPays = lists.payments.slice(-6).reverse().filter(p=>JSON.stringify(p).toLowerCase().includes(q.toLowerCase()));
   return (
@@ -65,7 +65,7 @@ export default function AdminDashboard() {
         <div className="admin-logo"><span className="logo-badge"><GraduationCap size={26} /></span><div><b>School Admin</b><small>Management System</small></div></div>
         <p className="side-label">MAIN MENU</p>
         {menu.map(([k,label,Icon])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}><Icon size={19} />{label}<ChevronRight size={16} className="side-arrow" /></button>)}
-        <div className="side-card"><TrendingUp size={22} /><b>Collection {pct}%</b><small>{money(collected)} kati ya {money(billed)}</small>
+        <div className="side-card"><TrendingUp size={22} /><b>Collection {pct}%</b><small>{money(collected)} of {money(billed)}</small>
           <div className="progress light"><div style={{width:pct+'%'}}></div></div></div>
         <button className="logout" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login'); }}><LogOut size={18} /> Logout</button>
       </aside>
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
                   </div></div></div>
               <div className="card"><div className="card-head"><div><h3>Recent Payments</h3><small>Recent payments</small></div>
                 <button className="link-btn" onClick={()=>setTab('extras')}>View All</button></div>
-                {recentPays.length===0 ? <div className="empty"><CreditCard size={34} /><b>No payments bado</b><small>Bili zikiwekwa zitaonekana hapa.</small></div> :
+                {recentPays.length===0 ? <div className="empty"><CreditCard size={34} /><b>No payments yet</b><small>Bills will appear here once added.</small></div> :
                 <table className="data-table"><thead><tr><th>Student</th><th>Title</th><th>Amount</th><th>Paid</th><th>Status</th></tr></thead>
                   <tbody>{recentPays.map(p=><tr key={p._id}><td><b>{p.student?.user?.firstName} {p.student?.user?.lastName}</b></td><td>{p.title}</td><td>{money(p.amount)}</td><td>{money(p.amountPaid)}</td><td><span className={'status '+p.status}>{p.status}</span></td></tr>)}</tbody></table>}
               </div>
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
             <div className="right-col">
               <div className="card"><div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Upcoming Events</h3></div>
                 {lists.events.slice(-4).reverse().map(e=><div className="event-row" key={e._id}><span><CalendarDays size={18} /></span><div><b>{e.title||e.name}</b><small><Clock3 size={13} /> {String(e.date||e.eventDate||'Date haijawekwa').slice(0,10)}</small></div></div>)}
-                {lists.events.length===0 && <p className="muted">No events bado.</p>}</div>
+                {lists.events.length===0 && <p className="muted">No events yet.</p>}</div>
               <div className="card"><div className="card-head"><h3 className="card-title"><Megaphone size={20} /> Announcements</h3></div>
                 {lists.announcements.slice(-3).reverse().map(a=><div className="ann-row" key={a._id}><b>{a.title}</b><p>{a.content||a.message||''}</p></div>)}
                 {lists.announcements.length===0 && <p className="muted">No announcements yet.</p>}</div>
@@ -121,27 +121,28 @@ export default function AdminDashboard() {
             <form className="admin-form" onSubmit={(e)=>create(e,'classes',['className','classCode'])}>
               <input required placeholder="className mf. Form One A" onChange={(e)=>set('classes_className',e.target.value)} />
               <input required placeholder="classCode mf. F1A" onChange={(e)=>set('classes_classCode',e.target.value)} /><button>Register</button></form>
-            <p className="muted">Total classes: <b>{lists.classes.length}</b>. Kuyaona, kuyarekebisha au kuyafuta, nenda menu ya Classes.</p></div>
+            <p className="muted">Total classes: <b>{lists.classes.length}</b>. To view, edit or delete them, go to the Classes menu.</p></div>
           <div className="card"><h3>Register Guardian</h3>
             {person('guardians', [{ name:'idType', el:(<select key="id" required defaultValue="" onChange={(e)=>set('guardians_idType',e.target.value)}><option value="" disabled>idType</option><option>National ID</option><option>Passport</option><option>Other</option></select>)}])}
-            <p className="muted">Total guardians: <b>{lists.guardians.length}</b>. Guardian anaonekana pembeni ya mwanafunzi wake kwenye Students na Fees & Payments.</p></div>
+            <p className="muted">Total guardians: <b>{lists.guardians.length}</b>. A guardian appears next to their student under Students and Fees & Payments.</p></div>
           <div className="card"><h3>Register Teacher</h3>
             {person('teachers', [{ name:'classes', el: classSelect('teachers') },
               { name:'qualificationTitle', el:<input key="qt" required placeholder="qualificationTitle" onChange={(e)=>set('teachers_qualificationTitle',e.target.value)} /> },
               { name:'qualificationDocument', el:<input key="qd" required placeholder="qualificationDocument" onChange={(e)=>set('teachers_qualificationDocument',e.target.value)} /> }])}
-            <p className="muted">Total teachers: <b>{lists.teachers.length}</b>. Kuwaona, kuwarekebisha au kuwafuta, nenda menu ya Teachers.</p></div>
+            <p className="muted">Total teachers: <b>{lists.teachers.length}</b>. To view, edit or delete them, go to the Teachers menu.</p></div>
           <div className="card"><h3>Register Student</h3>
             {person('students', [{ name:'classId', el: classSelect('students') },
               { name:'guardian', el:(<select key="g" required defaultValue="" onChange={(e)=>set('students_guardian',e.target.value)}><option value="" disabled>Select guardian</option>{lists.guardians.map(g=><option key={g._id} value={g._id}>{g.user?.firstName} {g.user?.lastName}</option>)}</select>) },
               { name:'emergencyContact', el:<input key="ec" required placeholder="emergencyContact" onChange={(e)=>set('students_emergencyContact',e.target.value)} /> },
               { name:'idType', el:(<select key="id" required defaultValue="" onChange={(e)=>set('students_idType',e.target.value)}><option value="" disabled>idType</option><option>National ID</option><option>Passport</option><option>Other</option></select>) }])}
-            <p className="muted">Total students: <b>{lists.students.length}</b>. Kuwaona pamoja na guardian wao, kuwarekebisha au kuwafuta, nenda menu ya Students.</p></div>
+            <p className="muted">Total students: <b>{lists.students.length}</b>. To view them with their guardian, edit or delete them, go to the Students menu.</p></div>
           <div className="card"><h3>Register Mfanyakazi (Academic / Accountant / Registrar)</h3>
             {person('staff', [{ name:'role', el:(<select key="r" required defaultValue="" onChange={(e)=>set('staff_role',e.target.value)}><option value="" disabled>Select role</option><option value="academic">Academic Head</option><option value="accountant">Accountant</option><option value="registrar">Registrar</option></select>)}])}
             <p className="muted">Staff sign in with the email and password you set.</p></div>
         </>}
       </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>);
 }
+
 
 
 

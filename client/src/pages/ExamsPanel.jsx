@@ -5,7 +5,7 @@ const STATUS = {
   draft:     ['Rasimu', '#f59e0b'],
   submitted: ['Imetumwa kwa Mkuu', '#3b82f6'],
   published: ['Imepublishwa', '#22c55e'],
-  returned:  ['Imerudishwa', '#ef4444'],
+  returned:  ['Returned', '#ef4444'],
 };
 const btn = { padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', color: '#1e293b', cursor: 'pointer', fontSize: 12.5, fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap', textDecoration: 'none', boxSizing: 'border-box' };
 const actions = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, minWidth: 230 };
@@ -65,7 +65,7 @@ export default function ExamsPanel({ mode }) {
     {mode === 'academic' && <form className="admin-form" onSubmit={create} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14 }}>
       <div><label style={lbl}>Name la Mtihani</label><input required placeholder="Mf. Midterm Hisabati" onChange={e => setF({ ...f, title: e.target.value })} /></div>
       <div><label style={lbl}>Subject</label><input required placeholder="Mf. Mathematics" onChange={e => setF({ ...f, subject: e.target.value })} /></div>
-      <div><label style={lbl}>Aina</label><select onChange={e => setF({ ...f, examType: e.target.value })}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Nyingine</option></select></div>
+      <div><label style={lbl}>Aina</label><select onChange={e => setF({ ...f, examType: e.target.value })}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Other</option></select></div>
       <div><label style={lbl}>Class</label><select required defaultValue="" onChange={e => setF({ ...f, classId: e.target.value })}><option value="" disabled>Select darasa</option>{classes.map(x => <option key={x._id} value={x._id}>{x.className}</option>)}</select></div>
       <div><label style={lbl}>Teacher</label><select required defaultValue="" onChange={e => setF({ ...f, teacher: e.target.value })}><option value="" disabled>Select mwalimu</option>{teachers.map(x => <option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select></div>
       <div><label style={lbl}>Date</label><input required type="date" onChange={e => setF({ ...f, examDate: e.target.value })} /></div>
@@ -96,7 +96,7 @@ export default function ExamsPanel({ mode }) {
             {mode === 'academic' && <>
               {x.paperUrl ? <a style={{...btnPrimary, textAlign:'center'}} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.paperUrl} target="_blank" rel="noreferrer">Fungua / Print Karatasi</a> : <span style={{...btn, cursor:'default'}}>Karatasi haijapakiwa</span>}
               {x.markingSchemeUrl && <a style={btn} href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.markingSchemeUrl} target="_blank" rel="noreferrer">Marking Scheme</a>}
-              {x.paperStatus === 'submitted' && <button style={btnPrimary} onClick={() => act('/exams/' + x._id + '/paper-approve', 'PATCH')}>Kubali Karatasi</button>}
+              {x.paperStatus === 'submitted' && <button style={btnPrimary} onClick={() => act('/exams/' + x._id + '/paper-approve', 'PATCH')}>Approve Karatasi</button>}
               {x.paperStatus === 'submitted' && <button style={btn} onClick={() => { const note = prompt('Reason ya kurudisha:'); if (note !== null) act('/exams/' + x._id + '/paper-return', 'PATCH', { note }); }}>Rudisha</button>}
               <select style={{...btn, gridColumn:'1 / -1', textAlign:'left'}} value={x.invigilator?._id || ''} onChange={e => act('/exams/' + x._id, 'PATCH', { invigilator: e.target.value || null })}>
                 <option value="">Msimamizi...</option>{teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName}</option>)}
@@ -121,6 +121,7 @@ export default function ExamsPanel({ mode }) {
     </div>}
   </div>);
 }
+
 
 
 

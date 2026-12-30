@@ -48,3 +48,4 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
 
 
+

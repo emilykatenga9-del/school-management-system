@@ -31,7 +31,7 @@ export default function AdminLogin() {
   const run = async (fn) => {
     setError(''); setLoading(true);
     try { await fn(); }
-    catch (err) { setError(err.message || 'API haifikiwi. Hakikisha server inawaka.'); }
+    catch (err) { setError(err.message || 'API unreachable. Make sure the server is running.'); }
     finally { setLoading(false); }
   };
 
@@ -49,7 +49,7 @@ export default function AdminLogin() {
 
   const verifyCode = (e) => { e.preventDefault(); run(async () => {
     const data = await post('/verify-reset-code', { email: email.trim(), code: code.trim() });
-    setResetToken(data.resetToken); setNotice('Msimbo umekubaliwa. Enter password mpya.'); setStep('reset');
+    setResetToken(data.resetToken); setNotice('Code accepted. Enter a new password.'); setStep('reset');
   }); };
 
   const savePassword = (e) => { e.preventDefault(); run(async () => {
@@ -77,7 +77,7 @@ export default function AdminLogin() {
             <label>Password</label>
             <div className="admin-password-box">
               <input type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-              <button type="button" aria-label="Onyesha au ficha password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+              <button type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>
             <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inaingia...' : 'Sign In'}</button>
             <button type="button" className="admin-forgot" onClick={() => { setStep('forgot'); setError(''); setNotice(''); }}>Forgot password?</button>
@@ -86,8 +86,8 @@ export default function AdminLogin() {
 
         {step === 'forgot' && (
           <form onSubmit={sendCode}>
-            <h1>Umesahau password?</h1>
-            <p className="admin-login-sub">Enter email ya admin. Tutakutumia msimbo wa tarakimu 6 kuthibitisha ni wewe.</p>
+            <h1>Forgot password?</h1>
+            <p className="admin-login-sub">Enter the admin email. We will send you a 6-digit code to verify it is you.</p>
             {error && <p className="admin-login-error">{error}</p>}
             <label>Email</label>
             <input type="email" autoFocus required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -99,12 +99,12 @@ export default function AdminLogin() {
         {step === 'code' && (
           <form onSubmit={verifyCode}>
             <h1>Ingiza msimbo</h1>
-            <p className="admin-login-sub">{notice} View email ya <b>{email}</b>. Msimbo unatumika kwa dakika 10.</p>
+            <p className="admin-login-sub">{notice} Check the email of <b>{email}</b>. The code is valid for 10 minutes.</p>
             {error && <p className="admin-login-error">{error}</p>}
-            <label>Msimbo wa tarakimu 6</label>
+            <label>6-digit code</label>
             <input className="admin-code-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
-            <button className="admin-signin-btn" disabled={loading || code.length !== 6}>{loading ? 'Inahakiki...' : 'Hakiki msimbo'}</button>
-            <button type="button" className="admin-forgot" onClick={() => setStep('forgot')}>Hukuupata? Send tena</button>
+            <button className="admin-signin-btn" disabled={loading || code.length !== 6}>{loading ? 'Verifying...' : 'Verify code'}</button>
+            <button type="button" className="admin-forgot" onClick={() => setStep('forgot')}>Did not get it? Send again</button>
           </form>
         )}
 
@@ -116,17 +116,18 @@ export default function AdminLogin() {
             <label>Password mpya</label>
             <div className="admin-password-box">
               <input type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} autoFocus required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-              <button type="button" aria-label="Onyesha au ficha password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+              <button type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>
             <label>Rudia password mpya</label>
             <input type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inahifadhi...' : 'Change password'}</button>
+            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Saving...' : 'Change password'}</button>
           </form>
         )}
       </div>
     </main>
   );
 }
+
 
 
 

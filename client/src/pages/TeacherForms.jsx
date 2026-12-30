@@ -24,7 +24,7 @@ export default function TeacherForms() {
         if (f[path+'_file']) fd.append('file', f[path+'_file']);
         await api.post('/teacher/'+path, fd);
       } else await api.post('/teacher/'+path, body);
-      setMsg(path==='lessons' ? '✅ Reports has been sent kwa Academic na Mkuu wa Shule. Asante.' : '✅ '+path+' imeongezwa.');
+      setMsg(path==='lessons' ? '✅ Reports has been sent kwa Academic na Mkuu wa Shule. Asante.' : '✅ '+path+' has been added.');
       e.target.reset();
     } catch (err) { setMsg('Error: ' + (err.response?.data?.message || err.message)); }
   };
@@ -54,7 +54,7 @@ export default function TeacherForms() {
         {classSelect('lessons')}
         {field('Date na saa uliyofundisha', inp({required:true, type:'datetime-local', defaultValue:f.lessons_scheduledAt, onChange:e=>set('lessons_scheduledAt',e.target.value)}))}
         {field('Muda wa kipindi', <select required defaultValue="40" onChange={e=>set('lessons_durationMinutes',e.target.value)} style={{width:'100%',boxSizing:'border-box'}}><option value="40">Kipindi 1 (dakika 40)</option><option value="80">Vipindi 2 (dakika 80)</option><option value="120">Vipindi 3 (dakika 120)</option></select>)}
-        {field('Description (hiari)', inp({placeholder:'Students wameelewa? Changamoto gani?', onChange:e=>set('lessons_teacherNotes',e.target.value)}), true)}
+        {field('Description (optional)', inp({placeholder:'Students wameelewa? Changamoto gani?', onChange:e=>set('lessons_teacherNotes',e.target.value)}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Send Reports</button>
       </form>
     </div>
@@ -67,7 +67,7 @@ export default function TeacherForms() {
         {classSelect('assignments')}
         {field('Date ya mwisho', inp({required:true, type:'date', onChange:e=>set('assignments_dueDate',e.target.value)}))}
         {field('Description', inp({required:true, placeholder:'Students wafanye nini?', onChange:e=>set('assignments_assignmentDescription',e.target.value)}), true)}
-        {field('PDF ya assignment (hiari)', inp({type:'file', accept:'application/pdf', onChange:e=>set('assignments_file',e.target.files[0])}), true)}
+        {field('PDF ya assignment (optional)', inp({type:'file', accept:'application/pdf', onChange:e=>set('assignments_file',e.target.files[0])}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Enter Assignment</button>
       </form>
     </div>
@@ -87,12 +87,13 @@ export default function TeacherForms() {
       <form className="admin-form" style={grid} onSubmit={e=>create(e,'resources',['resourceName','resourceDescription','classId'])}>
         {field('Name la notes', inp({required:true, placeholder:'Mfano: Notes za Sehemu', onChange:e=>set('resources_resourceName',e.target.value)}))}
         {classSelect('resources')}
-        {field('Description (hiari)', inp({placeholder:'Notes hizi ni za nini?', onChange:e=>set('resources_resourceDescription',e.target.value)}), true)}
+        {field('Description (optional)', inp({placeholder:'Notes hizi ni za nini?', onChange:e=>set('resources_resourceDescription',e.target.value)}), true)}
         {field('PDF', inp({required:true, type:'file', accept:'application/pdf', onChange:e=>set('resources_file',e.target.files[0])}), true)}
         <button style={{...full, padding:'12px', fontSize:15}}>Enter Resource</button>
       </form>
     </div>
   </>);
 }
+
 
 
