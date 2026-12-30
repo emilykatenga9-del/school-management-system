@@ -224,7 +224,7 @@ function AttendancePanel({ lists }) {
             <table className="data-table"><thead><tr><th>Student</th><th>Parent</th><th>Mawasiliano</th><th>Reason aliyosema mzazi</th><th></th></tr></thead>
             <tbody>{students.filter(st => marks[st._id] === 'absent').map(st => {
               const g = guardianInfo(st);
-              const students of = g.phone.replace(/\D/g, '').replace(/^0/, '255');
+              const wa = g.phone.replace(/\D/g, '').replace(/^0/, '255');
               const rec = savedRecords.find(a => (a.student?._id || a.student) === st._id);
               return <tr key={st._id}>
                 <td><b>{st.user?.firstName} {st.user?.lastName}</b></td>
@@ -344,6 +344,7 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
     </div>
   );
 }
+
 
 
 
