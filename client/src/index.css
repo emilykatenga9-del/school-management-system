@@ -917,3 +917,11 @@ input,select,textarea{font-size:14px}
 /* Login ipande juu kidogo */
 .login-page{align-items:flex-start!important;padding-top:10px;padding-bottom:10px}
 .login-content{margin-top:0;max-height:calc(100dvh - 20px)}
+
+/* Simu: login ijae skrini nzima */
+html{zoom:1!important}
+@media(max-width:820px){
+.login-page{padding:0!important;align-items:stretch!important}
+.login-content{width:100%!important;max-width:none!important;height:100dvh;max-height:100dvh;border-radius:0}
+.login-bottom{flex:1;min-height:0}
+}
