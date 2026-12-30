@@ -928,3 +928,6 @@ html{zoom:1!important}
 
 /* Blue ya juu iwe curve */
 .login-top{border-radius:0 0 50% 50% / 0 0 38px 38px;overflow:hidden}
+
+/* Curve ndogo safi, haikati kitu */
+.login-top{border-radius:0 0 28px 28px;overflow:visible;padding-bottom:clamp(18px,3dvh,30px)}
