@@ -2910,11 +2910,11 @@ html, body {
   .login-footer { font-size: 8px !important; }
 }
 
-/* ===== SCROLL ONLY FIX (hakuna kubadilisha nav/layout) ===== */
+/* ===== SCROLL FIX FOR ALL PAGES EXCEPT LOGIN ===== */
 html:not(:has(.login-page)),
 body:not(:has(.login-page)) {
-  overflow-y: auto !important;
   overflow-x: hidden !important;
+  overflow-y: auto !important;
   height: auto !important;
   min-height: 100% !important;
 }
@@ -2925,28 +2925,57 @@ html, body {
   text-size-adjust: 100% !important;
 }
 
-/* Ruhusu scroll kwenye containers za app pekee (bila kubadilisha nav) */
+/* App containers: ruhusu scroll kwenye page zote */
 .admin-shell,
 .admin-shell.dark,
 .admin-main,
 .dashboard,
 .acad,
-main {
+main,
+section,
+.page,
+.content,
+.wrapper {
   overflow-y: auto !important;
+  overflow-x: hidden !important;
   height: auto !important;
   max-height: none !important;
   min-height: 100dvh !important;
 }
 
-/* Login pekee: hakuna scroll */
+/* Ruhusu scroll kwenye table/card/list ndefu */
+.card,
+.data-table,
+.table-wrap {
+  overflow-y: visible !important;
+  max-height: none !important;
+}
+
+/* Padding ya chini ili content isikatike */
+.admin-main {
+  padding-bottom: 32px !important;
+}
+
+/* Mobile: bottom nav inaweza kufunika content */
+@media (max-width: 1100px) {
+  .admin-main {
+    padding-bottom: 96px !important;
+  }
+}
+
+/* Login pekee: hakuna scroll ya page */
 .login-page {
   overflow: hidden !important;
   height: 100dvh !important;
   min-height: 100dvh !important;
+  position: fixed !important;
+  inset: 0 !important;
 }
 .login-content {
   overflow: hidden !important;
+  height: 100% !important;
 }
 .login-bottom {
   overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
 }
