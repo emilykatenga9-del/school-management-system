@@ -2065,3 +2065,41 @@ html, body {
   margin: 0 !important;
   text-align: center !important;
 }
+
+/* ===== FIX OVERLAP AND PLACEHOLDER ===== */
+.login-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  flex-wrap: nowrap !important;
+  margin-top: 8px !important;
+  font-size: 10px !important;
+}
+.login-remember {
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.login-forgot2 {
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  flex: none !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 45% !important;
+}
+.login-field input::placeholder {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.login-label {
+  font-size: 11px !important;
+  margin: 5px 0 3px !important;
+}

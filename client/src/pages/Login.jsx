@@ -19,7 +19,7 @@ export default function Login() {
       const user = await login(email, password);
       navigate('/' + user.role);
     } catch (err) {
-      setError(err.response?.data?.message || 'Imeshindikana kuIngia kwenye Mfumo. Jaribu tena.');
+      setError(err.response?.data?.message || 'Imeshindikana kuIngia. Jaribu tena.');
     } finally {
       setLoading(false);
     }
@@ -36,26 +36,26 @@ export default function Login() {
           <p className="login-diocese">Jimbo Katoliki Kigoma</p>
         </div>
         <div className="login-bottom">
-          <h2 className="login-welcome">Karibu Shule ya Newman</h2>
-          <p className="login-sub">Ingia kwenye Mfumo kwenye mfumo wa shule kwa usalama</p>
+          <h2 className="login-welcome">Karibu</h2>
+          <p className="login-sub">Ingia wa shule kwa usalama</p>
           <form className="login-form" onSubmit={handleSubmit}>
             {error && <div className="error">{error}</div>}
-            <label className="login-label">Barua pepe ya shule</label>
+            <label className="login-label">Barua pepe</label>
             <div className="login-field"><span className="login-icon">&#9993;</span>
-              <input type="email" placeholder="Weka Barua pepe ya shule yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <input type="email" placeholder="Weka Barua pepe yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
-            <label className="login-label">Nenosiri la akaunti</label>
+            <label className="login-label">Nenosiri</label>
             <div className="login-field"><span className="login-icon">&#128274;</span>
-              <input type={showPassword ? 'text' : 'password'} placeholder="Weka Nenosiri la akaunti lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
-              <button type="button" className="login-eye" aria-label="Onyesha Nenosiri la akaunti" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
+              <input type={showPassword ? 'text' : 'password'} placeholder="Weka Nenosiri lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <button type="button" className="login-eye" aria-label="Onyesha Nenosiri" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
             </div>
             <div className="login-row">
-              <label className="login-remember"><input type="checkbox" /> Nikumbuke</label>
-              <span className="login-forgot2">Umesahau Nenosiri la akaunti?</span>
+              <label className="login-remember"><input type="checkbox" /> Kumbuka mimi</label>
+              <span className="login-forgot2">Umesahau Nenosiri?</span>
             </div>
-            <button className="login-btn" disabled={loading}>{loading ? 'InaIngia kwenye Mfumo...' : <>Ingia kwenye Mfumo <span className="login-arrow">&#8594;</span></>}</button>
+            <button className="login-btn" disabled={loading}>{loading ? 'InaIngia...' : <>Ingia <span className="login-arrow">&#8594;</span></>}</button>
           </form>
-          <p className="login-register">Huna akaunti? <b>Omba Uanachama</b></p>
+          <p className="login-register">Huna akaunti? <b>Jisajili</b></p>
           <div className="login-divider login-divider2"><span></span><i></i><span></span></div>
           <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI</p>
         </div>
@@ -63,4 +63,5 @@ export default function Login() {
     </div>
   );
 }
+
 
