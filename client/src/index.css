@@ -913,3 +913,7 @@ input,select,textarea{font-size:14px}
 .login-btn{margin-top:clamp(10px,2dvh,18px);height:clamp(46px,7dvh,54px)}
 .login-register{margin-top:clamp(8px,1.8dvh,16px)}
 .login-divider2{margin-top:auto;padding-top:10px}
+
+/* Login ipande juu kidogo */
+.login-page{align-items:flex-start!important;padding-top:10px;padding-bottom:10px}
+.login-content{margin-top:0;max-height:calc(100dvh - 20px)}
