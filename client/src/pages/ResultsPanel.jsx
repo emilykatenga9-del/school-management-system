@@ -52,7 +52,7 @@ export default function ResultsPanel() {
       + rows.map(r => '<tr><td>' + r.position + '</td><td class="left"><b>' + r.s.user?.firstName + ' ' + r.s.user?.lastName + '</b></td>'
         + r.marks.map(m => '<td>' + (m ? m.pct + ' ' + gradeOf(m.pct) : '-') + '</td>').join('')
         + '<td><b>' + r.total + '</b></td><td><b>' + r.avg + '%</b></td><td><b>' + r.division + '</b></td></tr>').join('')
-      + '</table><div class="sig"><span>Academic: __________________</span><span>Mkuu wa Shule: __________________</span></div>'
+      + '</table><div class="sig"><span>Academic: __________________</span><span>Mkuu students of Shule: __________________</span></div>'
       + '<script>window.onload=()=>window.print()<\/script></body></html>');
     w.document.close();
   };
@@ -66,7 +66,7 @@ export default function ResultsPanel() {
       + '<table><tr><th class="left">Subject</th><th>Marks (%)</th><th>Grade</th><th class="left">Maoni</th></tr>'
       + classExams.map((x, i) => { const m = r.marks[i]; const g = m ? gradeOf(m.pct) : '-';
           return '<tr><td class="left">' + x.subject + '</td><td>' + (m ? m.pct : '-') + '</td><td><b>' + g + '</b></td><td class="left">' + (m ? remark[g] : 'Hakufanya') + '</td></tr>'; }).join('')
-      + '</table><div class="sig"><span>Mlezi wa Class: __________________</span><span>Academic: __________________</span><span>Mkuu wa Shule: __________________</span></div></div>'
+      + '</table><div class="sig"><span>Mlezi students of Class: __________________</span><span>Academic: __________________</span><span>Mkuu students of Shule: __________________</span></div></div>'
     ).join('') + '<script>window.onload=()=>window.print()<\/script></body></html>');
     w.document.close();
   };
@@ -77,7 +77,7 @@ export default function ResultsPanel() {
         <button style={btn} onClick={printBroadsheet} disabled={!rows.length || !subjects.length}><Printer size={16} /> Broadsheet PDF</button>
         <button style={btn} onClick={printReports} disabled={!rows.length || !subjects.length}><FileText size={16} /> Report Cards PDF</button>
       </div></div>
-    <p className="muted">Select darasa na aina ya mtihani. Subjects yenye alama yatajipanga yenyewe, na nafasi, wastani na division vitahesabiwa.</p>
+    <p className="muted">Select class na aina ya mtihani. Subjects yenye alama yatajipanga yenyewe, na nafasi, wastani na division vitahesabiwa.</p>
 
     <form className="admin-form" onSubmit={e => e.preventDefault()} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 14 }}>
       <div><label style={lbl}>Class</label><select value={classId} onChange={e => setClassId(e.target.value)}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
@@ -85,13 +85,14 @@ export default function ResultsPanel() {
     </form>
 
     {!subjects.length
-      ? <div className="empty"><BarChart3 size={34} /><b>No mtihani wa {examType} kwa {className}</b><small>Exams yote iliyopo: {exams.length}. {exams.length ? 'Change darasa au aina hapo juu.' : 'Unda mtihani kwenye menu ya Exams, ingiza alama, ndipo matokeo yataonekana hapa.'}</small></div>
+      ? <div className="empty"><BarChart3 size={34} /><b>No mtihani students of {examType} kwa {className}</b><small>Exams yote iliyopo: {exams.length}. {exams.length ? 'Change darasa au aina hapo juu.' : 'Unda mtihani kwenye menu ya Exams, ingiza alama, ndipo matokeo yataonekana hapa.'}</small></div>
       : <div style={{ overflowX: 'auto' }}><table className="data-table"><thead><tr><th>Position</th><th>Student</th>{subjects.map(s => <th key={s}>{s}</th>)}<th>Total</th><th>Wastani</th><th>Division</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.s._id}><td><b>{r.position}</b></td><td><b>{r.s.user?.firstName} {r.s.user?.lastName}</b></td>
           {r.marks.map((m, i) => <td key={i}>{m ? m.pct + ' ' + gradeOf(m.pct) : '-'}</td>)}
           <td><b>{r.total}</b></td><td><b>{r.avg}%</b></td><td><b>{r.division}</b></td></tr>)}</tbody></table></div>}
   </div>);
 }
+
 
 
 

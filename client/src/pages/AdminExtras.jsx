@@ -109,7 +109,7 @@ export default function AdminExtras() {
         <select required defaultValue="" onChange={(e)=>set('assignments_classId',e.target.value)}><option value="" disabled>class</option>{classes.map(x=><option key={x._id} value={x._id}>{x.className}</option>)}</select>
         <select required defaultValue="" onChange={(e)=>set('assignments_teacher',e.target.value)}><option value="" disabled>teacher</option>{teachers.map(x=><option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select>
         <input required type="date" onChange={(e)=>set('assignments_dueDate',e.target.value)} />
-        <label>PDF ya assignment (optional) <input type="file" accept="application/pdf" onChange={(e)=>set('assignments_file',e.target.files[0])} /></label>
+        <label>Assignment PDF (optional) <input type="file" accept="application/pdf" onChange={(e)=>set('assignments_file',e.target.files[0])} /></label>
         <button>Enter Assignment</button>
       </form>
       <ul>{asg.map(a=><li key={a._id}>{a.assignmentName} - {a.class?.className}{a.assignmentFileUrl && <> - <a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + a.assignmentFileUrl} target="_blank" rel="noreferrer">PDF</a></>} <button onClick={()=>viewSubs(a._id)}>Submissions</button></li>)}</ul>
@@ -119,14 +119,15 @@ export default function AdminExtras() {
       <form className="admin-form" onSubmit={createResource}>
         <input required placeholder="resourceName" onChange={(e)=>set('resources_resourceName',e.target.value)} />
         <input placeholder="resourceDescription" onChange={(e)=>set('resources_resourceDescription',e.target.value)} />
-        <select defaultValue="" onChange={(e)=>set('resources_classId',e.target.value)}><option value="">class (wote)</option>{classes.map(x=><option key={x._id} value={x._id}>{x.className}</option>)}</select>
+        <select defaultValue="" onChange={(e)=>set('resources_classId',e.target.value)}><option value="">Class (all)</option>{classes.map(x=><option key={x._id} value={x._id}>{x.className}</option>)}</select>
         <label>PDF <input required type="file" accept="application/pdf" onChange={(e)=>set('resources_file',e.target.files[0])} /></label>
         <button>Enter Resource</button>
       </form>
-      <ul>{res.map(x=><li key={x._id}>{x.resourceName} - {x.class?.className || 'wote'} - <a href={x.resourceUrl?.startsWith('/') ? (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.resourceUrl : x.resourceUrl} target="_blank" rel="noreferrer">PDF</a></li>)}</ul>
+      <ul>{res.map(x=><li key={x._id}>{x.resourceName} - {x.class?.className || 'all'} - <a href={x.resourceUrl?.startsWith('/') ? (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + x.resourceUrl : x.resourceUrl} target="_blank" rel="noreferrer">PDF</a></li>)}</ul>
     </div>
   </>);
 }
+
 
 
 

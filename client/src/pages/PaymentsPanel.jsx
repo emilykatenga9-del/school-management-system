@@ -23,10 +23,10 @@ export default function PaymentsPanel({ mode }) {
     if (r.ok) { e.target.reset(); setF({ purpose: 'tuition' }); load(); }
   };
   const requestControl = async (x) => {
-    const cn = prompt('Control number mpya\nYa sasa: ' + (x.controlNumber || 'hakuna')); if (!cn) return;
+    const cn = prompt('Control number mpya\nCurrent: ' + (x.controlNumber || 'hakuna')); if (!cn) return;
     const reason = prompt('Reason ya kubadilisha'); if (!reason) return;
     const r = await fetch(base + '/payments/' + x._id + '/control-request', { method: 'PATCH', headers: headers(), body: JSON.stringify({ controlNumber: cn, reason }) });
-    const d = await r.json(); setMsg(r.ok ? 'Ombi lhas been sent kwa Mkuu, subiri upitishaji' : 'Error: ' + (d.message || r.status)); load();
+    const d = await r.json(); setMsg(r.ok ? 'Request sent to the Head, subiri upitishaji' : 'Error: ' + (d.message || r.status)); load();
   };
   const reviewControl = async (x, approve) => {
     const r = await fetch(base + '/payments/' + x._id + '/control-review', { method: 'PATCH', headers: headers(), body: JSON.stringify({ approve }) });
@@ -103,7 +103,7 @@ export default function PaymentsPanel({ mode }) {
         {[['all','All'],['paid','Waliolipa Kabisa'],['partial','Waliolipa Kidogo'],['pending','Hawajalipa'],['nobill','Hawana Bili']].map(([k,label]) =>
           <button key={k} onClick={() => setTab(k)} style={{padding:'9px 16px',borderRadius:99,border:'1px solid rgba(127,127,127,.3)',cursor:'pointer',fontWeight:600,background: tab === k ? '#059669' : 'transparent',color: tab === k ? '#fff' : 'inherit'}}>{label} ({groups[k].length})</button>)}
       </div>
-      {rows.length === 0 ? <p className="muted">No mwanafunzi kwenye kundi hili.</p> :
+      {rows.length === 0 ? <p className="muted">No student kwenye kundi hili.</p> :
       <table className="data-table"><thead><tr><th>#</th><th>Student</th><th>Guardian</th><th>Class</th><th>Bili</th><th>Amelipa</th><th>Debt</th><th>Status</th><th></th></tr></thead>
         <tbody>{pageRows.map((r,i) => <>
           <tr key={r.s._id}><td>{(page - 1) * PAGE + i + 1}</td>
@@ -126,6 +126,7 @@ export default function PaymentsPanel({ mode }) {
     </div>
   </>);
 }
+
 
 
 

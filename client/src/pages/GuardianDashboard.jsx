@@ -47,7 +47,7 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
       <button className="module-box" onClick={()=>setTab('announcements')} style={{textAlign:'left',cursor:'pointer',border:'none'}}><Megaphone size={22} color="#7c3aed"/><b>Announcements</b><span className="module-big">{ann.length}</span><span>{ann[0]?.title||'No tangazo jipya'}</span></button>
     </div></>}
     {tab==='students'&&<div className="card"><h3 className="card-title">Watoto Wangu ({kids.length})</h3>
-      {kids.length===0?<p className="muted">No mwanafunzi aliyeunganishwa nawe bado. Wasiliana na Registrar.</p>:
+      {kids.length===0?<p className="muted">No student aliyeunganishwa nawe bado. Wasiliana na Registrar.</p>:
       kids.map(k=><div key={k._id} style={{borderBottom:'1px solid #e2e8f0',padding:'10px 0'}}><b>{k.user?.firstName} {k.user?.lastName}</b><p style={{margin:'3px 0'}} className="muted">{k.class?.className||'Hana darasa'} | {k.user?.email}</p></div>)}</div>}
     {tab==='payments'&&<PayBills role="guardian"/>}
     {tab==='attendance'&&<List path="/guardian/attendance" empty="Attendance hayajarekodiwa bado."/>}
@@ -58,6 +58,7 @@ export default function GuardianDashboard(){ const {user,logout}=useAuth(); cons
     {tab==='announcements'&&<List path="/guardian/announcements" empty="No announcements yet."/>}
     {tab==='complaints'&&<Complaints/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
+
 
 
 

@@ -44,13 +44,13 @@ export function Attendance() {
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14,margin:'14px 0'}}>
       <div><label style={{display:'block',fontSize:13,fontWeight:600,marginBottom:6}}>Class</label>
         <select value={classId} onChange={e=>setClassId(e.target.value)} style={{width:'100%',boxSizing:'border-box'}}>
-          <option value="">Select darasa</option>
+          <option value="">Select class</option>
           {classes.map(c => <option key={c._id} value={c._id} style={{color:'#0f172a',background:'#fff'}}>{c.className}</option>)}
         </select></div>
       <div><label style={{display:'block',fontSize:13,fontWeight:600,marginBottom:6}}>Date</label>
         <input type="date" value={date} onChange={e=>setDate(e.target.value)} style={{width:'100%',boxSizing:'border-box'}} /></div>
     </div>
-    {classId && list.length===0 && <p className="muted">No wanafunzi kwenye darasa hili bado.</p>}
+    {classId && list.length===0 && <p className="muted">No students kwenye darasa hili bado.</p>}
     {list.map(s => <div key={s._id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10,borderBottom:'1px solid #334155',padding:'10px 0'}}>
       <span>{s.user?.firstName} {s.user?.lastName}</span>
       <select value={marks[s._id] || 'present'} onChange={e=>setMarks(m=>({...m,[s._id]:e.target.value}))}>
@@ -73,6 +73,7 @@ export function Events() {
       </div>)}
   </div>;
 }
+
 
 
 

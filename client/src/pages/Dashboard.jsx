@@ -74,7 +74,7 @@ export default function Dashboard() {
         <div className="card" key={s}>
           <h3>{s} ({data[s]?.length ?? 0})</h3>
           {errors[s] && <p style={{color:'red'}}>{errors[s]}</p>}
-          {!errors[s] && data[s]?.length === 0 && <p>No data bado.</p>}
+          {!errors[s] && data[s]?.length === 0 && <p>No data yet.</p>}
           {s === 'payments' && data[s]?.length > 0 && <p><b>{paySummary(data[s])}</b></p>}
           {s === 'attendance' && data[s]?.length > 0 && <p><b>{attSummary(data[s])}</b></p>}
           <ul>
@@ -87,6 +87,7 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
 
 

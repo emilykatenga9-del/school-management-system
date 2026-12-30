@@ -2,8 +2,8 @@
 const EID=['2026-03-20','2026-05-27','2027-03-10','2027-05-17','2028-02-28','2028-05-06','2029-02-17','2029-04-25','2030-02-06','2030-04-14'];
 function season(){
   const n=new Date(), m=n.getMonth()+1, d=n.getDate();
-  if((m===12&&d>=29)||(m===1&&d===1)) return ['fireworks','🎆 Heri ya Year New!'];
-  if(m===12&&d>=20&&d<=26) return ['snow','🎄 Heri ya Christmas!'];
+  if((m===12&&d>=29)||(m===1&&d===1)) return ['fireworks','🎆 Heri ya New Year!'];
+  if(m===12&&d>=20&&d<=26) return ['snow','🎄 Merry Christmas!'];
   const near=EID.some(s=>Math.abs(new Date(s+'T00:00:00')-new Date(n.toDateString()))<=86400000);
   if(near) return ['stars','🌙 Eid Mubarak!'];
   return null;
@@ -49,6 +49,7 @@ export default function SeasonFX(){
   if(!s) return null;
   return (<><canvas ref={ref} className="season-fx"/><div className="season-tag">{s[1]}</div></>);
 }
+
 
 
 

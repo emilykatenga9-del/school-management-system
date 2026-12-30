@@ -110,15 +110,15 @@ export default function AdminLogin() {
 
         {step === 'reset' && (
           <form onSubmit={savePassword}>
-            <h1>Password mpya</h1>
+            <h1>New password</h1>
             <p className="admin-login-sub">{notice}</p>
             {error && <p className="admin-login-error">{error}</p>}
-            <label>Password mpya</label>
+            <label>New password</label>
             <div className="admin-password-box">
               <input type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} autoFocus required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
               <button type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>
-            <label>Rudia password mpya</label>
+            <label>Repeat new password</label>
             <input type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             <button className="admin-signin-btn" disabled={loading}>{loading ? 'Saving...' : 'Change password'}</button>
           </form>
@@ -127,6 +127,7 @@ export default function AdminLogin() {
     </main>
   );
 }
+
 
 
 

@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react';
 import { ChevronDown, ChevronUp, PartyPopper } from 'lucide-react';
 
-// Eid hutegemea kuonekana kwa mwezi, tarehe hizi ni za kukadiria
+// Eid hutegemea kuonekana kwa mwezi, date hizi ni za kukadiria
 const EID = {
   2026: [['03-20','Eid al-Fitr','🌙'],['05-27','Eid al-Adha','🐑']],
   2027: [['03-10','Eid al-Fitr','🌙'],['05-17','Eid al-Adha','🐑']],
@@ -10,23 +10,23 @@ const EID = {
   2030: [['02-06','Eid al-Fitr','🌙'],['04-14','Eid al-Adha','🐑']],
 };
 const FIXED = [
-  ['01-01','Year New','🎆','Heri ya Year New!'],
-  ['01-12','Mapinduzi Zanzibar','🇹🇿','Sikukuu ya Mapinduzi'],
-  ['04-07','Karume Day','🇹🇿','Kumbukumbu ya Karume'],
-  ['04-26','Siku ya Muungano','🇹🇿','Heri ya Muungano'],
-  ['05-01','Siku ya Wafanyakazi','🛠️','Heri ya Mei Mosi'],
-  ['07-07','Saba Saba','🇹🇿','Heri ya Saba Saba'],
-  ['08-08','Nane Nane','🌾','Heri ya Nane Nane'],
-  ['10-14','Nyerere Day','🕯️','Kumbukumbu ya Teacher Nyerere'],
-  ['12-09','Siku ya Uhuru','🇹🇿','Heri ya Uhuru'],
-  ['12-25','Christmas','🎄','Heri ya Christmas!'],
+  ['01-01','New Year','🎆','Heri ya New Year!'],
+  ['01-12','Zanzibar Revolution','🇹🇿','Revolution Day'],
+  ['04-07','Karume Day','🇹🇿','Karume Memorial'],
+  ['04-26','Union Day','🇹🇿','Happy Union Day'],
+  ['05-01','Workers Day','🛠️','Happy May Day'],
+  ['07-07','Saba Saba','🇹🇿','Happy Saba Saba'],
+  ['08-08','Nane Nane','🌾','Happy Nane Nane'],
+  ['10-14','Nyerere Day','🕯️','Mwalimu Nyerere Memorial'],
+  ['12-09','Independence Day','🇹🇿','Happy Independence Day'],
+  ['12-25','Christmas','🎄','Merry Christmas!'],
   ['12-26','Boxing Day','🎁','Heri ya Boxing Day'],
 ];
 const PREP = {
   'Christmas': ['Kupamba mti na madarasa','Kuandaa nyimbo za Christmas (carols)','Kupanga misa/ibada ya shule','Zawadi za wanafunzi na walimu','Timetable ya likizo na kufunga shule','Kadi za salamu kwa wazazi'],
   'Eid al-Fitr': ['Kuthibitisha tarehe ya mwezi','Swala ya Eid na dua','Sadaka ya Fitr kwa wahitaji','Mavazi mapya na chakula cha sherehe','Salamu kwa wazazi na walimu','Timetable ya likizo'],
   'Eid al-Adha': ['Kuthibitisha tarehe ya mwezi','Swala ya Eid','Maandalizi ya kuchinja na kugawa nyama','Sadaka kwa wahitaji','Salamu kwa wazazi na walimu','Timetable ya likizo'],
-  'Year New': ['Kushukuru kwa mwaka uliopita','Malengo ya mwaka mpya','Kalenda ya shule ya mwaka mzima','Timetable ya kufungua shule','Salamu kwa wazazi'],
+  'New Year': ['Kushukuru kwa mwaka uliopita','Malengo ya mwaka mpya','Kalenda ya shule ya mwaka mzima','Timetable ya kufungua shule','Salamu kwa wazazi'],
   'Pasaka': ['Ibada ya Pasaka','Nyimbo za ufufuo','Mapambo ya madarasa','Timetable ya likizo'],
 };
 const DEFAULT_PREP = ['Announcement kwa wazazi na wanafunzi','Timetable ya siku hiyo','Mapambo ya shule','Shughuli za wanafunzi'];
@@ -73,6 +73,7 @@ export default function EventBanner(){
     </section>
   );
 }
+
 
 
 

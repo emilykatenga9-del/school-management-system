@@ -36,7 +36,7 @@ export default function StudentSubmissions() {
           <div key={a._id} style={{borderTop:'1px solid #ddd', padding:'10px 0'}}>
             <b>{a.assignmentName}</b> - {a.assignmentDescription}
             <p>Due: {a.dueDate?.slice(0,10)} {sub && '| Status: ' + sub.status + (sub.score != null ? ' | Score: ' + sub.score : '') + (sub.feedback ? ' | ' + sub.feedback : '')}</p>
-            {a.assignmentFileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + a.assignmentFileUrl} target="_blank" rel="noreferrer">Download PDF ya assignment</a></p>}
+            {a.assignmentFileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + a.assignmentFileUrl} target="_blank" rel="noreferrer">Download Assignment PDF</a></p>}
             {sub?.fileUrl && <p><a href={(import.meta.env.VITE_API_URL || 'http://localhost:5000') + '' + sub.fileUrl} target="_blank" rel="noreferrer">PDF uliyowasilisha</a></p>}
             <textarea placeholder="Andika jibu lako" defaultValue={sub?.answerText || ''}
               onChange={e => setAnswers({ ...answers, [a._id]: e.target.value })} style={{width:'100%'}} />
@@ -48,6 +48,7 @@ export default function StudentSubmissions() {
     </div>
   );
 }
+
 
 
 

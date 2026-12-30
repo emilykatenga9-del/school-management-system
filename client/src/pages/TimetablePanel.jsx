@@ -64,7 +64,7 @@ export default function TimetablePanel() {
     w.document.write('<html><head><title>Master Timetable</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial}h2{text-align:center;margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:4px;text-align:center;font-size:11px}th{background:#1e3a5f;color:#fff}</style></head><body>'
       + '<h2>ST. NEWMAN SECONDARY SCHOOL</h2><h3 style="text-align:center;margin:0 0 10px">RATIBA KUU YA MASOMO</h3>'
       + '<table><tr><th>Siku</th><th>Muda</th>' + classes.map(c => '<th>' + c.className + '</th>').join('') + '</tr>' + body + '</table>'
-      + '<p style="margin-top:14px;font-size:12px">Imetengenezwa na: Academic Office &nbsp;|&nbsp; Imepitishwa na Mkuu wa Shule: __________________</p>'
+      + '<p style="margin-top:14px;font-size:12px">Imetengenezwa na: Academic Office &nbsp;|&nbsp; Imepitishwa na Mkuu students of Shule: __________________</p>'
       + '<script>window.onload=()=>window.print()<\\/script></body></html>');
     w.document.close();
   };
@@ -72,7 +72,7 @@ export default function TimetablePanel() {
   return (<div className="card">
     <div className="card-head"><h3 className="card-title"><CalendarDays size={20} /> Master Timetable</h3>
       <button style={btn} onClick={printPdf}><Printer size={16} /> Print PDF</button></div>
-    <p className="muted">Mtiririko wa madarasa yote, Form One hadi Form Six. Kwenye kisanduku: somo na vifupi vya mwalimu. Mfumo unazuia mwalimu au darasa kupangwa mara mbili muda mmoja.</p>
+    <p className="muted">Mtiririko students of madarasa yote, Form One hadi Form Six. Kwenye kisanduku: somo na vifupi vya mwalimu. Mfumo unazuia mwalimu au darasa kupangwa mara mbili muda mmoja.</p>
     {msg && <p className="muted" style={{ marginTop: 8 }}><b>{msg}</b></p>}
 
     <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Nakili kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
@@ -108,6 +108,7 @@ export default function TimetablePanel() {
     {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Classes yaliyopo ni {classes.length} tu. Form zinazokosekana ziongezwe kwenye Admin, Classes, ndipo zitaonekana hapa kwa mtiririko.</p>}
   </div>);
 }
+
 
 
 

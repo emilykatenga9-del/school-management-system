@@ -13,7 +13,7 @@ const subOf=(x)=>[x.class?.className||x.classCode,x.guardian?.user?('Parent: '+x
 function List({path,empty,reset}){ const [items,setItems]=useState([]); const [q,setQ]=useState('');
   useEffect(()=>{api.get(path).then(r=>setItems(r.data.data||[])).catch(()=>{});},[path]);
   const shown=items.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
-  const doReset=async(x)=>{ const pw=window.prompt('Password mpya ya '+nameOf(x)+':','1234'); if(pw===null) return;
+  const doReset=async(x)=>{ const pw=window.prompt('New password ya '+nameOf(x)+':','1234'); if(pw===null) return;
     try{ const r=await api.patch(path+'/'+x._id+'/reset-password',{password:pw}); alert(r.data.message+'\nMwambie mwanafunzi aingie nayo.'); }
     catch(e){ alert(e.response?.data?.message||'Imeshindikana, jaribu tena'); } };
   return <div className="card"><h3 className="card-title">Total: {items.length}</h3>
@@ -34,7 +34,7 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Udahili, kumbukumbu za wanafunzi na wazazi, na orodha za madarasa viko chini yako.</p></div></section><EventBanner />
     {tab==='home'&&<div className="module-grid">{[['students','Students'],['guardians','Parents'],['classes','Classes'],['teachers','Teachers']].map(([k,l])=>
       <button key={k} className="module-box" onClick={()=>setTab(k)} style={{textAlign:'left',cursor:'pointer',border:'none'}}><b>{l}</b><span className="module-big">{counts[k]??'...'}</span><span>Bonyeza kuona orodha</span></button>)}</div>}
-    {tab==='students'&&<List path="/registrar/students" empty="No wanafunzi bado." reset/>}
+    {tab==='students'&&<List path="/registrar/students" empty="No students bado." reset/>}
     {tab==='guardians'&&<List path="/registrar/guardians" empty="No wazazi bado."/>}
     {tab==='classes'&&<List path="/registrar/classes" empty="No madarasa bado."/>}
     {tab==='teachers'&&<List path="/registrar/teachers" empty="No walimu bado."/>}
@@ -46,6 +46,7 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     {tab==='staff'&&<List path="/registrar/staff" empty="No wafanyakazi bado."/>}
     {tab==='announcements'&&<List path="/registrar/announcements" empty="No announcements yet."/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
+
 
 
 
