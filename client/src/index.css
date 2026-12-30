@@ -883,3 +883,18 @@ input,select,textarea{font-size:14px}
 /* Mawimbi yaonekane */
 .login-page::before{left:-38%;bottom:-16%;width:88%;height:34%;background:linear-gradient(135deg,#b9cfee,#dbe6f5);box-shadow:0 0 0 2px rgba(201,162,39,.55),0 0 0 12px rgba(201,162,39,.18)}
 .login-page::after{right:-40%;bottom:-18%;width:92%;height:36%;background:linear-gradient(225deg,#e8cf8a,#f5e7bd);box-shadow:0 0 0 2px rgba(11,42,91,.30),0 0 0 12px rgba(11,42,91,.10)}
+
+/* Login A: navy juu, nyeupe chini, font haiguswi */
+.login-page{background:#fff!important}
+.login-page::before,.login-page::after{display:none}
+.login-content{padding:0!important;width:min(460px,100%)}
+.login-top{background:linear-gradient(165deg,#123a75,#0b2a5b 70%);border-bottom:3px solid #c9a227;border-radius:0 0 50% 50%/0 0 36px 36px;padding:clamp(20px,4dvh,36px) 24px clamp(26px,4dvh,40px);text-align:center}
+.login-top .login-title{color:#fff}
+.login-top .login-school{color:#e8eef7}
+.login-top .login-diocese{color:#c3d0e4}
+.login-top .login-crest{background:#fff;border:3px solid #c9a227;padding:6px;box-sizing:border-box}
+.login-bottom{flex:1;display:flex;flex-direction:column;padding:clamp(18px,3dvh,28px) clamp(20px,6vw,30px) 20px;text-align:center}
+.login-bottom .login-welcome{margin-top:0}
+@media(min-width:821px){
+  .login-content{box-shadow:0 18px 50px rgba(11,42,91,.16);border-radius:24px;overflow:hidden;margin:24px 0;min-height:calc(100dvh - 48px)}
+}
