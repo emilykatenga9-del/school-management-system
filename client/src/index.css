@@ -2103,3 +2103,183 @@ html, body {
   font-size: 11px !important;
   margin: 5px 0 3px !important;
 }
+
+/* ===== LOGIN FINAL RESPONSIVE (WhatsApp font) ===== */
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  zoom: 1 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  color: #111b21;
+}
+
+.login-page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f2f5 !important;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.login-content {
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.login-top {
+  background: linear-gradient(180deg, #0b2a5b 0%, #123a75 100%) !important;
+  color: #fff;
+  text-align: center;
+  padding: 18px 20px 16px;
+  border-bottom: 3px solid #c9a227;
+  border-radius: 0 !important;
+  flex: none;
+}
+.login-crest {
+  width: 56px; height: 56px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #c9a227;
+  padding: 4px;
+  object-fit: contain;
+  display: block;
+}
+.login-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px; font-weight: 700;
+  letter-spacing: 2px; margin: 0; line-height: 1.1;
+  color: #fff;
+}
+.login-divider { display: flex; align-items: center; gap: 8px; width: 140px; margin: 6px auto; }
+.login-divider span { flex: 1; height: 1px; background: rgba(201,162,39,.8); }
+.login-divider i { width: 6px; height: 6px; background: #c9a227; transform: rotate(45deg); }
+.login-school { font-size: 12px; font-weight: 600; margin: 0; color: #e8eef7; line-height: 1.25; }
+.login-diocese { font-size: 11px; margin: 2px 0 0; color: #c3d0e4; line-height: 1.2; }
+
+/* BODY */
+.login-bottom {
+  padding: 16px 18px 14px;
+  display: flex; flex-direction: column;
+  flex: 1; min-height: 0;
+  background: #fff;
+}
+.login-welcome {
+  color: #0b2a5b; font-size: 19px; font-weight: 700;
+  text-align: left; margin: 0 0 2px; line-height: 1.2;
+}
+.login-sub {
+  color: #667781; font-size: 12px; text-align: left;
+  margin: 0 0 12px; line-height: 1.35;
+}
+.login-form { display: flex; flex-direction: column; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.login-label { color: #0b2a5b; font-size: 12px; font-weight: 600; text-align: left; margin: 8px 0 4px; }
+.login-label:first-of-type { margin-top: 0; }
+
+/* FIELDS */
+.login-field {
+  display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 10px 0 6px;
+  background: #f8fafc; border: 1.5px solid #dbe2ea;
+  border-radius: 12px; box-sizing: border-box; width: 100%;
+}
+.login-field:focus-within { background: #fff; border-color: #0b2a5b; box-shadow: 0 0 0 3px rgba(11,42,91,.08); }
+.login-icon {
+  flex: none; width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 50%; background: #eef2f9;
+  color: #0b2a5b; font-size: 13px;
+}
+.login-field input {
+  flex: 1; min-width: 0; height: 36px;
+  border: 0; outline: 0; background: transparent;
+  color: #12284b; font-size: 13px; padding: 0;
+}
+.login-field input::placeholder { color: #94a3b8; font-size: 12px; }
+.login-eye {
+  flex: none; background: transparent; border: 0;
+  padding: 4px; font-size: 16px; color: #667781; cursor: pointer;
+}
+
+/* ROW */
+.login-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: nowrap; margin-top: 10px;
+  font-size: 11px; color: #24344d;
+}
+.login-remember {
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; font-size: 11px; flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.login-remember input[type=checkbox] {
+  width: 15px; height: 15px; margin: 0; flex: none; accent-color: #0b2a5b;
+}
+.login-forgot2 {
+  color: #0b2a5b; font-size: 11px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; flex: none;
+  max-width: 50%; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* BUTTON */
+.login-btn {
+  width: 100%; height: 46px; margin-top: 12px;
+  border: 0; border-radius: 12px;
+  background: linear-gradient(90deg, #0b2a5b, #123a75);
+  color: #fff; font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  cursor: pointer; box-shadow: 0 4px 12px rgba(11,42,91,.2);
+}
+.login-btn:active { transform: scale(.98); }
+.login-btn:disabled { opacity: .6; }
+.login-arrow {
+  width: 22px; height: 22px; border: 1.5px solid #c9a227;
+  border-radius: 50%; display: grid; place-items: center; font-size: 12px;
+}
+.login-register { color: #667781; font-size: 11px; margin: 10px 0 0; text-align: center; }
+.login-register b { color: #0b2a5b; }
+.login-divider2 { width: 160px; margin: 12px auto 0; }
+.login-footer { color: #0b2a5b; font-size: 9px; letter-spacing: 2px; font-weight: 700; margin: 0; text-align: center; }
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .login-page { align-items: flex-start; padding: 0; background: #fff !important; }
+  .login-content {
+    width: 100%; max-width: none; min-height: 100dvh;
+    border-radius: 0; box-shadow: none;
+  }
+  .login-top { padding: 14px 16px 12px; }
+  .login-crest { width: 48px; height: 48px; }
+  .login-title { font-size: 20px; letter-spacing: 1.5px; }
+  .login-school { font-size: 11px; }
+  .login-diocese { font-size: 10px; }
+  .login-bottom { padding: 14px 16px 12px; }
+  .login-welcome { font-size: 18px; }
+  .login-sub { font-size: 11px; margin-bottom: 10px; }
+  .login-label { font-size: 11px; margin: 6px 0 3px; }
+  .login-field { height: 42px; }
+  .login-field input { font-size: 13px; }
+  .login-field input::placeholder { font-size: 11px; }
+  .login-btn { height: 44px; font-size: 13px; }
+  .login-row { font-size: 10px; gap: 6px; }
+  .login-remember, .login-forgot2 { font-size: 10px; }
+  .login-register { font-size: 10px; }
+  .login-footer { font-size: 8px; }
+}
