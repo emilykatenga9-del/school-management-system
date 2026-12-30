@@ -2987,3 +2987,7 @@ html:has(.admin-shell),body:has(.admin-shell){height:100dvh!important;overflow:h
 .admin-side{position:relative!important;height:100dvh!important;overflow-y:auto!important}
 .admin-main{height:100dvh!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
 }
+
+/* Hero si page nzima */
+.admin-main section{min-height:0!important;height:auto!important;overflow:visible!important}
+.admin-main .hero{min-height:0!important}
