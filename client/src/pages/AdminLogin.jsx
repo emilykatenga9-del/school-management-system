@@ -91,7 +91,7 @@ export default function AdminLogin() {
             {error && <p className="admin-login-error">{error}</p>}
             <label>Email</label>
             <input type="email" autoFocus required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Inatuma...' : 'Send msimbo'}</button>
+            <button className="admin-signin-btn" disabled={loading}>{loading ? 'Sending...' : 'Send msimbo'}</button>
             <button type="button" className="admin-forgot" onClick={backToLogin}><ArrowLeft size={14} /> Rudi kwenye sign in</button>
           </form>
         )}
@@ -127,6 +127,7 @@ export default function AdminLogin() {
     </main>
   );
 }
+
 
 
 

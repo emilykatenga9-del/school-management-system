@@ -8,13 +8,13 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Users, UserCheck, School, CalendarCheck, Wallet, Megaphone, MessageSquareWarning, CalendarDays, LogOut, GraduationCap, ChevronRight, KeyRound } from 'lucide-react';
 const menu=[['home','Home',LayoutDashboard],['students','Students',Users],['guardians','Parents',UserCheck],['classes','Classes',School],['teachers','Teachers',Users],['register','Registration New',Users],['staff','Wafanyakazi',Users],['attendance','Attendance',CalendarCheck],['transactions','Payments Yaliyoingia',Wallet],['complaints','Malalamiko',MessageSquareWarning],['events','Matukio',CalendarDays],['announcements','Announcements',Megaphone]];
-const nameOf=(x)=>x.user?x.user.firstName+' '+x.user.lastName:(x.firstName?x.firstName+' '+x.lastName:(x.className||x.title||x.subject||'Bila jina'));
+const nameOf=(x)=>x.user?x.user.firstName+' '+x.user.lastName:(x.firstName?x.firstName+' '+x.lastName:(x.className||x.title||x.subject||'No name'));
 const subOf=(x)=>[x.class?.className||x.classCode,x.guardian?.user?('Parent: '+x.guardian.user.firstName+' '+x.guardian.user.lastName):null,x.user?.email||x.email,x.phone||x.user?.phone,x.status,x.content,x.date?new Date(x.date).toLocaleDateString():null].filter(Boolean).join(' | ');
 function List({path,empty,reset}){ const [items,setItems]=useState([]); const [q,setQ]=useState('');
   useEffect(()=>{api.get(path).then(r=>setItems(r.data.data||[])).catch(()=>{});},[path]);
   const shown=items.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
-  const doReset=async(x)=>{ const pw=window.prompt('New password ya '+nameOf(x)+':','1234'); if(pw===null) return;
-    try{ const r=await api.patch(path+'/'+x._id+'/reset-password',{password:pw}); alert(r.data.message+'\nMwambie mwanafunzi aingie nayo.'); }
+  const doReset=async(x)=>{ const pw=window.prompt('New password for '+nameOf(x)+':','1234'); if(pw===null) return;
+    try{ const r=await api.patch(path+'/'+x._id+'/reset-password',{password:pw}); alert(r.data.message+'\nTell the student to sign in with it.'); }
     catch(e){ alert(e.response?.data?.message||'Imeshindikana, jaribu tena'); } };
   return <div className="card"><h3 className="card-title">Total: {items.length}</h3>
     <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search..." style={{padding:10,borderRadius:8,border:'1px solid #cbd5e1',marginBottom:12,minWidth:240}}/>
@@ -27,25 +27,26 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
   useEffect(()=>{['students','guardians','classes','teachers'].forEach(k=>api.get('/registrar/'+k).then(r=>setCounts(c=>({...c,[k]:(r.data.data||[]).length}))).catch(()=>{}));},[]);
   return <div className="admin-shell"><aside className="admin-side">
     <div className="admin-logo"><span className="logo-badge"><GraduationCap size={26}/></span><div><b>Registrar Office</b><small>Registration & Kumbukumbu</small></div></div>
-    <p className="side-label">MENU YA USAJILI</p>
+    <p className="side-label">REGISTRATION MENU</p>
     {menu.map(([k,l,Icon])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}><Icon size={19}/>{l}<ChevronRight size={16} className="side-arrow"/></button>)}
     <button className="logout" onClick={()=>{logout();navigate('/login');}}><LogOut size={18}/> Logout</button></aside>
     <main className="admin-main"><div className="topbar"><div><h3 style={{color:'#fff'}}>{menu.find(m=>m[0]===tab)?.[1]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-    <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Udahili, kumbukumbu za wanafunzi na wazazi, na orodha za madarasa viko chini yako.</p></div></section><EventBanner />
+    <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Admissions, student and parent records, and class lists are under you.</p></div></section><EventBanner />
     {tab==='home'&&<div className="module-grid">{[['students','Students'],['guardians','Parents'],['classes','Classes'],['teachers','Teachers']].map(([k,l])=>
       <button key={k} className="module-box" onClick={()=>setTab(k)} style={{textAlign:'left',cursor:'pointer',border:'none'}}><b>{l}</b><span className="module-big">{counts[k]??'...'}</span><span>Bonyeza kuona orodha</span></button>)}</div>}
-    {tab==='students'&&<List path="/registrar/students" empty="No students bado." reset/>}
-    {tab==='guardians'&&<List path="/registrar/guardians" empty="No wazazi bado."/>}
-    {tab==='classes'&&<List path="/registrar/classes" empty="No madarasa bado."/>}
-    {tab==='teachers'&&<List path="/registrar/teachers" empty="No walimu bado."/>}
-    {tab==='attendance'&&<List path="/registrar/attendance" empty="Attendance hayajarekodiwa bado."/>}
+    {tab==='students'&&<List path="/registrar/students" empty="No students yet." reset/>}
+    {tab==='guardians'&&<List path="/registrar/guardians" empty="No parents yet."/>}
+    {tab==='classes'&&<List path="/registrar/classes" empty="No classes yet."/>}
+    {tab==='teachers'&&<List path="/registrar/teachers" empty="No teachers yet."/>}
+    {tab==='attendance'&&<List path="/registrar/attendance" empty="Attendance not recorded yet."/>}
     {tab==='transactions'&&<TransactionsPanel role="registrar"/>}
     {tab==='complaints'&&<List path="/registrar/complaints" empty="No malalamiko."/>}
-    {tab==='events'&&<List path="/registrar/events" empty="No matukio bado."/>}
+    {tab==='events'&&<List path="/registrar/events" empty="No events yet."/>}
     {tab==='register'&&<RegisterPanel role="registrar"/>}
-    {tab==='staff'&&<List path="/registrar/staff" empty="No wafanyakazi bado."/>}
+    {tab==='staff'&&<List path="/registrar/staff" empty="No staff yet."/>}
     {tab==='announcements'&&<List path="/registrar/announcements" empty="No announcements yet."/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
+
 
 
 

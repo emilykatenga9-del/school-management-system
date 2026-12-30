@@ -23,8 +23,8 @@ export default function PaymentsPanel({ mode }) {
     if (r.ok) { e.target.reset(); setF({ purpose: 'tuition' }); load(); }
   };
   const requestControl = async (x) => {
-    const cn = prompt('Control number mpya\nCurrent: ' + (x.controlNumber || 'hakuna')); if (!cn) return;
-    const reason = prompt('Reason ya kubadilisha'); if (!reason) return;
+    const cn = prompt('New control number\nCurrent: ' + (x.controlNumber || 'none')); if (!cn) return;
+    const reason = prompt('Reason for changing'); if (!reason) return;
     const r = await fetch(base + '/payments/' + x._id + '/control-request', { method: 'PATCH', headers: headers(), body: JSON.stringify({ controlNumber: cn, reason }) });
     const d = await r.json(); setMsg(r.ok ? 'Request sent to the Head, subiri upitishaji' : 'Error: ' + (d.message || r.status)); load();
   };
@@ -72,24 +72,24 @@ export default function PaymentsPanel({ mode }) {
   return (<>
     <div className="card">
       <div className="card-head"><div><h3 className="card-title">Fees & Payments</h3>
-      <small className="muted">Student mmoja, row moja, pamoja na guardian wake{isAdmin ? ' | Mkuu: kuona tu' : ' | Accountant'}</small></div>
+      <small className="muted">One student, one row, with their guardian{isAdmin ? ' | Head: view only' : ' | Accountant'}</small></div>
       <span className="badge">{pct}% Imekusanywa</span></div>
       {msg && <p>{msg}</p>}
       <div style={{display:'flex',gap:14,flexWrap:'wrap',margin:'16px 0'}}>
-        {kpi('Bili All', money(total), students.length + ' wanafunzi', '#2563eb')}
+        {kpi('All Bills', money(total), students.length + ' students', '#2563eb')}
         {kpi('Imekusanywa', money(collected), groups.paid.length + ' wamelipa kabisa', '#16a34a')}
-        {kpi('Debt Lililobaki', money(total - collected), groups.partial.length + ' wamelipa kidogo', '#d97706')}
-        {kpi('Hawajalipa', groups.pending.length, groups.nobill.length + ' hawana bili', '#dc2626')}
+        {kpi('Remaining Debt', money(total - collected), groups.partial.length + ' wamelipa kidogo', '#d97706')}
+        {kpi('Not Paid', groups.pending.length, groups.nobill.length + ' have no bill', '#dc2626')}
       </div>
       <div style={{height:10,borderRadius:99,background:'rgba(127,127,127,.2)',overflow:'hidden'}}>
         <div style={{height:'100%',width:pct + '%',background:'linear-gradient(90deg,#059669,#34d399)'}}></div></div>
       <form className="admin-form" onSubmit={e => e.preventDefault()} style={{marginTop:16}}>
-        <input placeholder="Search mwanafunzi au guardian..." value={q} onChange={e => setQ(e.target.value)} />
+        <input placeholder="Search student or guardian..." value={q} onChange={e => setQ(e.target.value)} />
         <select value={cls} onChange={e => setCls(e.target.value)}><option value="">Classes yote</option>{classNames.map(c => <option key={c}>{c}</option>)}</select>
         <select value={term} onChange={e => setTerm(e.target.value)}><option value="">Term zote</option>{terms.map(t => <option key={t}>{t}</option>)}</select>
       </form>
       {!isAdmin && <form className="admin-form" onSubmit={create} style={{marginTop:14}}>
-        <select required defaultValue="" onChange={e => setF({ ...f, student: e.target.value })}><option value="" disabled>mwanafunzi</option>{students.map(x => <option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select>
+        <select required defaultValue="" onChange={e => setF({ ...f, student: e.target.value })}><option value="" disabled>Student</option>{students.map(x => <option key={x._id} value={x._id}>{x.user?.firstName} {x.user?.lastName}</option>)}</select>
         <input required placeholder="title mf. Fees Term 1" onChange={e => setF({ ...f, title: e.target.value })} />
         <select value={f.purpose} onChange={e => setF({ ...f, purpose: e.target.value })}>{['tuition','exam_fee','transport','uniform','books','hostel','activity','library','other'].map(p => <option key={p}>{p}</option>)}</select>
         <input required type="number" min="0" placeholder="amount TZS" onChange={e => setF({ ...f, amount: Number(e.target.value) })} />
@@ -100,7 +100,7 @@ export default function PaymentsPanel({ mode }) {
     </div>
     <div className="card">
       <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:16}}>
-        {[['all','All'],['paid','Waliolipa Kabisa'],['partial','Waliolipa Kidogo'],['pending','Hawajalipa'],['nobill','Hawana Bili']].map(([k,label]) =>
+        {[['all','All'],['paid','Fully Paid'],['partial','Partly Paid'],['pending','Not Paid'],['nobill','No Bill']].map(([k,label]) =>
           <button key={k} onClick={() => setTab(k)} style={{padding:'9px 16px',borderRadius:99,border:'1px solid rgba(127,127,127,.3)',cursor:'pointer',fontWeight:600,background: tab === k ? '#059669' : 'transparent',color: tab === k ? '#fff' : 'inherit'}}>{label} ({groups[k].length})</button>)}
       </div>
       {rows.length === 0 ? <p className="muted">No student kwenye kundi hili.</p> :
@@ -126,6 +126,7 @@ export default function PaymentsPanel({ mode }) {
     </div>
   </>);
 }
+
 
 
 

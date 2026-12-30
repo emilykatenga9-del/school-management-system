@@ -11,9 +11,9 @@ export default function TransactionsPanel({ role }) {
   const sum=(list)=>list.reduce((s,t)=>s+t.amount,0);
   return <div>
     <div className="module-grid">
-      <div className="module-box"><b>Today</b><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns.filter(t=>new Date(t.paidAt).toDateString()===today)))} TZS</span><span>{txns.filter(t=>new Date(t.paidAt).toDateString()===today).length} malipo</span></div>
-      <div className="module-box"><b>Total Yote</b><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns))} TZS</span><span>{txns.length} malipo</span></div>
-      {PROVIDERS.map(p=><div key={p.key} className="module-box"><span style={{background:p.color,color:'#fff',borderRadius:6,padding:'2px 8px',fontWeight:800}}>{p.short}</span><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns.filter(t=>t.provider===p.key)))}</span><span>{txns.filter(t=>t.provider===p.key).length} malipo</span></div>)}
+      <div className="module-box"><b>Today</b><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns.filter(t=>new Date(t.paidAt).toDateString()===today)))} TZS</span><span>{txns.filter(t=>new Date(t.paidAt).toDateString()===today).length} payments</span></div>
+      <div className="module-box"><b>Total Yote</b><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns))} TZS</span><span>{txns.length} payments</span></div>
+      {PROVIDERS.map(p=><div key={p.key} className="module-box"><span style={{background:p.color,color:'#fff',borderRadius:6,padding:'2px 8px',fontWeight:800}}>{p.short}</span><span className="module-big" style={{color:'#fff'}}>{fmt(sum(txns.filter(t=>t.provider===p.key)))}</span><span>{txns.filter(t=>t.provider===p.key).length} payments</span></div>)}
     </div>
     <div className="card"><h3 className="card-title">Payments Yaliyoingia ({shown.length})</h3>
       <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:12}}>
@@ -31,6 +31,7 @@ export default function TransactionsPanel({ role }) {
     </div>
   </div>;
 }
+
 
 
 

@@ -19,7 +19,7 @@ const menu = [
   { key:'complaints', label:'Malalamiko', Icon:MessageSquareWarning },
 ];
 const labels = { home:'Home', lessons:'Vipindi Vilivyofundishwa', resources:'Notes & Resources', homeworks:'Homework', assignments:'Assignments', quizzes:'Quizzes', exams:'Exams', attendance:'Attendance Yangu', payments:'Payments Yangu', events:'Matukio', announcements:'Announcements', complaints:'Malalamiko' };
-const titleOf = (x) => x.title || x.assignmentName || x.resourceName || x.subject || x.name || 'Bila jina';
+const titleOf = (x) => x.title || x.assignmentName || x.resourceName || x.subject || x.name || 'No name';
 const subOf = (x) => [x.subject && x.title ? x.subject : null, x.description || x.resourceDescription || x.instructions || x.teacherNotes || x.content, x.location, x.status].filter(Boolean).join(' | ');
 const dateOf = (x) => { const d = x.dueDate || x.startDate || x.examDate || x.date || x.createdAt; return d ? new Date(d).toLocaleDateString('en-GB') : ''; };
 function List({ path, empty }) {
@@ -103,19 +103,20 @@ export default function StudentDashboard(){
         <div className="card"><h3 className="card-title">Kinachokusubiri</h3>{pending>0?<p>📌 Una assignment {pending} ambazo hujawasilisha bado.</p>:<p className="muted">No kinachokusubiri. Assignment safi. ✅</p>}</div>
       </>}
       {tab==='lessons' && <List path="/student/lessons" empty="No vipindi vilivyorekodiwa bado."/>}
-      {tab==='resources' && <List path="/student/resources" empty="No notes bado."/>}
+      {tab==='resources' && <List path="/student/resources" empty="No notes yet."/>}
       {tab==='homeworks' && <List path="/student/homeworks" empty="No homework bado."/>}
       {tab==='assignments' && <StudentSubmissions/>}
       {tab==='quizzes' && <List path="/student/quizzes" empty="No quiz bado."/>}
       {tab==='exams' && <List path="/student/exams" empty="No mitihani bado."/>}
-      {tab==='attendance' && <List path="/student/attendance" empty="Attendance hayajarekodiwa bado."/>}
+      {tab==='attendance' && <List path="/student/attendance" empty="Attendance not recorded yet."/>}
       {tab==='payments' && <PayBills role="student"/>}
-      {tab==='events' && <List path="/student/events" empty="No matukio bado."/>}
+      {tab==='events' && <List path="/student/events" empty="No events yet."/>}
       {tab==='announcements' && <List path="/student/announcements" empty="No announcements yet."/>}
       {tab==='complaints' && <Complaints/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
 import api from '../lib/api.js';
-const TYPES=[['students','🎓 Student'],['guardians','👨‍👩‍👧 Parent / Mlezi'],['teachers','👩‍🏫 Teacher'],['staff','🧑‍💼 Mfanyakazi']];
+const TYPES=[['students','🎓 Student'],['guardians','👨‍👩‍👧 Parent / Guardian'],['teachers','👩‍🏫 Teacher'],['staff','🧑‍💼 Mfanyakazi']];
 const inp={padding:10,borderRadius:8,border:'1px solid #cbd5e1',width:'100%'};
 export default function RegisterPanel({ role }) {
   const [type,setType]=useState('students'); const [msg,setMsg]=useState(''); const [busy,setBusy]=useState(false);
@@ -24,19 +24,19 @@ export default function RegisterPanel({ role }) {
       <F name="firstName" label="First name *" required/>
       <F name="lastName" label="Last name *" required/>
       <F name="email" label="Email *" type="email" required placeholder="mf. juma@school.ac.tz"/>
-      <F name="password" label="Password ya awali * (herufi 8+)" required minLength={8} placeholder="mf. Juma@123"/>
+      <F name="password" label="Initial password * (8+ characters)" required minLength={8} placeholder="e.g. Juma@123"/>
       <label>Jinsia<select name="gender" style={inp}><option value="">Select</option><option value="male">Kiume</option><option value="female">Kike</option></select></label>
-      <F name="phone" label="Namba ya simu" placeholder="07..."/>
-      <F name="dateOfBirth" label="Date ya kuzaliwa" type="date"/>
+      <F name="phone" label="Phone number" placeholder="07..."/>
+      <F name="dateOfBirth" label="Date of birth" type="date"/>
       {type==='students'&&<>
         <label>Class<select name="classId" style={inp}><option value="">Bila darasa</option>{classes.map(c=><option key={c._id} value={c._id}>{c.className}</option>)}</select></label>
-        <label>Parent / Mlezi<select name="guardian" style={inp} onChange={e=>setNewG(e.target.value==='new')}><option value="">Bila mzazi</option><option value="new">➕ Register mzazi mpya hapa hapa</option>{guardians.map(g=><option key={g._id} value={g._id}>{g.user?.firstName} {g.user?.lastName}</option>)}</select></label>
-        <F name="emergencyContact" label="Namba ya dharura *" required placeholder="07..."/>
+        <label>Parent / Guardian<select name="guardian" style={inp} onChange={e=>setNewG(e.target.value==='new')}><option value="">No parent</option><option value="new">➕ Register a new parent here</option>{guardians.map(g=><option key={g._id} value={g._id}>{g.user?.firstName} {g.user?.lastName}</option>)}</select></label>
+        <F name="emergencyContact" label="Emergency number *" required placeholder="07..."/>
         {newG&&<><F name="g_firstName" label="Parent: First name *" required/><F name="g_lastName" label="Parent: Last name *" required/><F name="g_email" label="Parent: Email *" type="email" required/><F name="g_password" label="Parent: Password * (8+)" required minLength={8}/><F name="g_phone" label="Parent: Phone"/></>}
       </>}
       {type==='teachers'&&<>
         <F name="qualificationTitle" label="Sifa / Shahada" placeholder="mf. BEd, Diploma"/>
-        <F name="qualificationDocument" label="Namba/jina la cheti *" required placeholder="mf. Cheti cha Ualimu 2020"/>
+        <F name="qualificationDocument" label="Certificate number/name *" required placeholder="e.g. Teaching Certificate 2020"/>
       </>}
       {type==='staff'&&<label>Assignment *<select name="role" style={inp} required>
         <option value="academic">Academic Head (Academic)</option>
@@ -45,9 +45,10 @@ export default function RegisterPanel({ role }) {
       <div style={{alignSelf:'end'}}><button className="btn" disabled={busy} style={{width:'100%'}}>{busy?'Inasajili...':'✅ Register'}</button></div>
     </form>
     {msg&&<p style={{marginTop:14}}>{msg}</p>}
-    <p className="muted">Mtu aliyesajiliwa anaingia kwa email na password uliyoweka hapa.</p>
+    <p className="muted">The registered person signs in with the email and password you set here.</p>
   </div>;
 }
+
 
 
 

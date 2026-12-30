@@ -42,7 +42,7 @@ export default function Login() {
             {error && <div className="error">{error}</div>}
             <label className="login-label">Email</label>
             <div className="login-field"><span className="login-icon">&#9993;</span>
-              <input type="email" placeholder="Enter Email yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <input type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <label className="login-label">Password</label>
             <div className="login-field"><span className="login-icon">&#128274;</span>
@@ -63,6 +63,7 @@ export default function Login() {
     </div>
   );
 }
+
 
 
 

@@ -29,7 +29,7 @@ const PREP = {
   'New Year': ['Kushukuru kwa mwaka uliopita','Malengo ya mwaka mpya','Kalenda ya shule ya mwaka mzima','Timetable ya kufungua shule','Salamu kwa wazazi'],
   'Pasaka': ['Ibada ya Pasaka','Nyimbo za ufufuo','Mapambo ya madarasa','Timetable ya likizo'],
 };
-const DEFAULT_PREP = ['Announcement kwa wazazi na wanafunzi','Timetable ya siku hiyo','Mapambo ya shule','Shughuli za wanafunzi'];
+const DEFAULT_PREP = ['Announcement kwa wazazi na students','Timetable ya siku hiyo','Mapambo ya shule','Shughuli za students'];
 
 function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
 
@@ -73,6 +73,7 @@ export default function EventBanner(){
     </section>
   );
 }
+
 
 
 

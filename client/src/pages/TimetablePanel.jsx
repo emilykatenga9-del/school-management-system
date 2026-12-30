@@ -43,7 +43,7 @@ export default function TimetablePanel() {
   };
   const copyTerm = async () => {
     const to = term === 1 ? 2 : 1;
-    if (!window.confirm('Nakili ratiba ya Term ' + term + ' kwenda Term ' + to + '? Vipindi vya Term ' + to + ' vitafutwa kwanza.')) return;
+    if (!window.confirm('Copy ratiba ya Term ' + term + ' kwenda Term ' + to + '? Vipindi vya Term ' + to + ' vitafutwa kwanza.')) return;
     const r = await fetch(base + '/timetable/copy', { method: 'POST', headers: headers(), body: JSON.stringify({ fromTerm: term, toTerm: to, academicYear: '2027' }) });
     const d = await r.json(); setMsg(d.message); if (r.ok) { setTerm(to); load(to); }
   };
@@ -75,7 +75,7 @@ export default function TimetablePanel() {
     <p className="muted">Mtiririko students of madarasa yote, Form One hadi Form Six. Kwenye kisanduku: somo na vifupi vya mwalimu. Mfumo unazuia mwalimu au darasa kupangwa mara mbili muda mmoja.</p>
     {msg && <p className="muted" style={{ marginTop: 8 }}><b>{msg}</b></p>}
 
-    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Nakili kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
+    <div style={{ display: 'flex', gap: 10, margin: '14px 0 0', alignItems: 'center', flexWrap: 'wrap' }}><b>Term:</b>{[1,2].map(tm => <button key={tm} style={{ ...btn, ...(term === tm ? { background: '#1e3a5f', color: '#fff' } : {}) }} onClick={() => { setTerm(tm); setEditId(null); load(tm); }}>Term {tm}</button>)}<button style={btn} onClick={copyTerm}>Copy kwenda Term {term === 1 ? 2 : 1}</button><span className="muted">Bonyeza kisanduku kubadili kipindi, au kisanduku wazi kuongeza.</span></div>`n    <form className="admin-form" onSubmit={add} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 14 }}>
       <div><label style={lbl}>Class</label><select value={f.classId} onChange={e => setF({ ...f, classId: e.target.value })}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
       <div><label style={lbl}>Siku</label><select value={f.day} onChange={e => setF({ ...f, day: e.target.value })}>{[1,2,3,4,5,6].map(d => <option key={d} value={d}>{DAYS[d]}</option>)}</select></div>
       <div><label style={lbl}>Kuanza</label><input type="time" value={f.startTime} onChange={e => setF({ ...f, startTime: e.target.value })} /></div>
@@ -108,6 +108,7 @@ export default function TimetablePanel() {
     {classes.length < 6 && <p className="muted" style={{ marginTop: 10 }}>Classes yaliyopo ni {classes.length} tu. Form zinazokosekana ziongezwe kwenye Admin, Classes, ndipo zitaonekana hapa kwa mtiririko.</p>}
   </div>);
 }
+
 
 
 

@@ -47,7 +47,7 @@ export default function ResultsPanel() {
   const printBroadsheet = () => {
     const w = window.open('', '_blank');
     w.document.write(head('Broadsheet ' + className, true)
-      + '<h2>BROADSHEET YA MATOKEO</h2><h3>' + className + ' â€¢ ' + examType.toUpperCase() + '</h3>'
+      + '<h2>RESULTS BROADSHEET</h2><h3>' + className + ' â€¢ ' + examType.toUpperCase() + '</h3>'
       + '<table><tr><th>Position</th><th class="left">Student</th>' + subjects.map(s => '<th>' + s + '</th>').join('') + '<th>Total</th><th>Wastani</th><th>Division</th></tr>'
       + rows.map(r => '<tr><td>' + r.position + '</td><td class="left"><b>' + r.s.user?.firstName + ' ' + r.s.user?.lastName + '</b></td>'
         + r.marks.map(m => '<td>' + (m ? m.pct + ' ' + gradeOf(m.pct) : '-') + '</td>').join('')
@@ -60,7 +60,7 @@ export default function ResultsPanel() {
   const printReports = () => {
     const w = window.open('', '_blank');
     w.document.write(head('Report Cards ' + className, false) + rows.map(r =>
-      '<div class="card"><h2>RIPOTI YA MAENDELEO YA MWANAFUNZI</h2><h3>' + examType.toUpperCase() + '</h3>'
+      '<div class="card"><h2>STUDENT PROGRESS REPORT</h2><h3>' + examType.toUpperCase() + '</h3>'
       + '<p><b>Name:</b> ' + r.s.user?.firstName + ' ' + r.s.user?.lastName + ' &nbsp; <b>Class:</b> ' + className
       + ' &nbsp; <b>Position:</b> ' + r.position + ' of ' + rows.length + ' &nbsp; <b>Wastani:</b> ' + r.avg + '% &nbsp; <b>Division:</b> ' + r.division + '</p>'
       + '<table><tr><th class="left">Subject</th><th>Marks (%)</th><th>Grade</th><th class="left">Maoni</th></tr>'
@@ -77,11 +77,11 @@ export default function ResultsPanel() {
         <button style={btn} onClick={printBroadsheet} disabled={!rows.length || !subjects.length}><Printer size={16} /> Broadsheet PDF</button>
         <button style={btn} onClick={printReports} disabled={!rows.length || !subjects.length}><FileText size={16} /> Report Cards PDF</button>
       </div></div>
-    <p className="muted">Select class na aina ya mtihani. Subjects yenye alama yatajipanga yenyewe, na nafasi, wastani na division vitahesabiwa.</p>
+    <p className="muted">Select class and exam type. Subjects with marks will arrange themselves, and position, average and division will be calculated.</p>
 
     <form className="admin-form" onSubmit={e => e.preventDefault()} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 14 }}>
       <div><label style={lbl}>Class</label><select value={classId} onChange={e => setClassId(e.target.value)}>{classes.map(c => <option key={c._id} value={c._id}>{c.className}</option>)}</select></div>
-      <div><label style={lbl}>Aina ya Mtihani</label><select value={examType} onChange={e => setExamType(e.target.value)}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Other</option></select></div>
+      <div><label style={lbl}>Exam Type</label><select value={examType} onChange={e => setExamType(e.target.value)}><option value="midterm">Midterm</option><option value="final">Final</option><option value="quiz">Quiz</option><option value="unit_test">Unit Test</option><option value="other">Other</option></select></div>
     </form>
 
     {!subjects.length
@@ -92,6 +92,7 @@ export default function ResultsPanel() {
           <td><b>{r.total}</b></td><td><b>{r.avg}%</b></td><td><b>{r.division}</b></td></tr>)}</tbody></table></div>}
   </div>);
 }
+
 
 
 

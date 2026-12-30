@@ -66,13 +66,14 @@ export function Events() {
   const [rows, setRows] = useState([]);
   useEffect(() => { api.get('/teacher/events').then(r => setRows(r.data.data || [])).catch(() => {}); }, []);
   return <div className="card"><h3 className="card-title">Matukio ya Shule</h3>
-    {rows.length===0 ? <p className="muted">No matukio bado.</p> :
+    {rows.length===0 ? <p className="muted">No events yet.</p> :
       rows.map(x => <div key={x._id} style={{borderBottom:'1px solid #334155',padding:'10px 0'}}>
         <b>{x.title}</b><p style={{margin:'4px 0'}}>{x.description}</p>
         <small className="muted">{x.startDate ? new Date(x.startDate).toLocaleDateString('en-GB') : ''}{x.venue ? ' • '+x.venue : ''}</small>
       </div>)}
   </div>;
 }
+
 
 
 
