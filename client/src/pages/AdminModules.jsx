@@ -345,3 +345,4 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
   );
 }
 
+

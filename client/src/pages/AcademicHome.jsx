@@ -18,7 +18,7 @@ export function AcademicHome({ go }) {
   const pending = lessons.filter(l => (l.reportStatus || 'submitted') === 'submitted').length;
   const absent = attendance.filter(a => a.status === 'absent').length;
   const cards = [
-    [ClipboardCheck, 'Today's reports', reported + ' / ' + teachers.length + ' teachers', pending + ' waiting for review', 'reports', '#2563eb'],
+    [ClipboardCheck, 'Reports today', reported + ' / ' + teachers.length + ' teachers', pending + ' waiting for review', 'reports', '#2563eb'],
     [CalendarCheck, 'Attendance ya leo', attendance.length + ' wamechukuliwa', absent + ' hawapo', 'reports', '#16a34a'],
     [Users, 'Teachers', teachers.length, 'View their subjects', 'teachers', '#7c3aed'],
     [Megaphone, 'Announcements', ann.length, ann[0]?.title || 'No announcement', 'announcements', '#ea580c'],
@@ -85,5 +85,6 @@ export function AcademicAnnouncements() {
       </div>)}
   </div>;
 }
+
 
 

@@ -50,3 +50,4 @@ export default function SeasonFX(){
   return (<><canvas ref={ref} className="season-fx"/><div className="season-tag">{s[1]}</div></>);
 }
 
+

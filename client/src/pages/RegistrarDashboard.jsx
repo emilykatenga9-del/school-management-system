@@ -47,3 +47,4 @@ export default function RegistrarDashboard(){ const {user,logout}=useAuth(); con
     {tab==='announcements'&&<List path="/registrar/announcements" empty="No announcements yet."/>}
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>; }
 
+
