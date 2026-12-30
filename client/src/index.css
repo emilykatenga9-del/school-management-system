@@ -958,3 +958,16 @@ body:has(.login-page) .install-card{display:none!important}
 .login-divider2{margin-top:auto!important;padding-top:14px!important;width:260px!important}
 .login-footer{margin:0!important;font-size:11px!important}
 @media(max-width:820px){.login-content{max-width:none!important}}
+
+/* Punguza urefu, kila kitu kiingie */
+.login-top{padding:12px 24px 16px!important}
+.login-crest{width:54px!important;height:54px!important;margin-bottom:4px!important}
+.login-title{font-size:26px!important}
+.login-divider{margin:6px auto 8px!important}
+.login-bottom{padding:14px 24px 12px!important}
+.login-sub{margin-bottom:10px!important}
+.login-label{margin:8px 0 5px!important}
+.login-field{height:48px!important}
+.login-row{margin-top:10px!important}
+.login-btn{margin-top:12px!important;height:48px!important}
+.login-register{margin-top:12px!important}
