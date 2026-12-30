@@ -27,7 +27,7 @@ export default function AcademicDashboard() {
   const navigate = useNavigate();
   const [tab, setTab] = useState('home');
   const [sheet, setSheet] = useState(false);
-  const go = (k) => { setTab(k); setSheet(false); window.scrollTo(0,0); };
+  const go = (k) => { setTab(k); setSheet(false); window.scrollTo(0,0); document.querySelector('.admin-main')?.scrollTo(0,0); };
   const inMore = more.some(m => m[0] === tab);
   return (
     <div className="admin-shell acad">
@@ -81,4 +81,5 @@ export default function AcademicDashboard() {
     </div>
   );
 }
+
 
