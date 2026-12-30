@@ -10,17 +10,17 @@ import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, CalendarDays, ClipboardCheck, FileText, BarChart3, Users, Megaphone, LogOut, MoreHorizontal, X } from 'lucide-react';
 
 const main = [
-  ['home', 'Nyumbani', LayoutDashboard],
-  ['timetable', 'Ratiba', CalendarDays],
-  ['results', 'Matokeo', BarChart3],
-  ['teachers', 'Walimu', Users],
+  ['home', 'Home', LayoutDashboard],
+  ['timetable', 'Timetable', CalendarDays],
+  ['results', 'Results', BarChart3],
+  ['teachers', 'Teachers', Users],
 ];
 const more = [
-  ['reports', 'Ripoti za Walimu', ClipboardCheck],
-  ['exams', 'Mitihani', FileText],
-  ['announcements', 'Matangazo', Megaphone],
+  ['reports', 'Teacher Reports', ClipboardCheck],
+  ['exams', 'Exams', FileText],
+  ['announcements', 'Announcements', Megaphone],
 ];
-const labels = { home:'Nyumbani', timetable:'Ratiba Kuu', results:'Matokeo Form I-VI', teachers:'Walimu & Masomo', reports:'Ripoti za Walimu', exams:'Mitihani', announcements:'Matangazo' };
+const labels = { home:'Home', timetable:'Master Timetable', results:'Results Form I-VI', teachers:'Teachers & Subjects', reports:'Teacher Reports', exams:'Exams', announcements:'Announcements' };
 
 export default function AcademicDashboard() {
   const { user, logout } = useAuth();
@@ -39,18 +39,18 @@ export default function AcademicDashboard() {
         {[...main, ...more].map(([k, l, I]) => (
           <button key={k} className={tab === k ? 'active' : ''} onClick={() => go(k)}><I size={19} />{l}</button>
         ))}
-        <button className="logout" onClick={() => { logout(); navigate('/login'); }}><LogOut size={18} /> Toka</button>
+        <button className="logout" onClick={() => { logout(); navigate('/login'); }}><LogOut size={18} /> Logout</button>
       </aside>
       <main className="admin-main">
         <div className="topbar acad-top">
           <img src="/icon-192.png" alt="" className="logo-img small" />
-          <div className="acad-title"><h3>{labels[tab]}</h3><p>{user?.firstName} {user?.lastName} · Mwalimu wa Taaluma</p></div>
+          <div className="acad-title"><h3>{labels[tab]}</h3><p>{user?.firstName} {user?.lastName} · Academic Teacher</p></div>
           <span className="avatar">{user?.firstName?.[0]}{user?.lastName?.[0]}</span>
         </div>
         {tab === 'home' && (
           <section className="hero"><small>ST. JOHN HENRY NEWMAN</small>
-            <h1>Karibu, {user?.firstName}</h1>
-            <p>Ratiba kuu, ripoti za walimu, mitihani na matokeo viko chini yako.</p>
+            <h1>Welcome, {user?.firstName}</h1>
+            <p>Master timetable, teacher reports, exams and results are under you.</p>
           </section>
         )}
         {tab === 'home' && <EventBanner />}
@@ -75,13 +75,14 @@ export default function AcademicDashboard() {
             {more.map(([k, l, I]) => (
               <button key={k} className="sheet-item" onClick={() => go(k)}><I size={20} />{l}</button>
             ))}
-            <button className="sheet-item danger" onClick={() => { logout(); navigate('/login'); }}><LogOut size={20} />Toka</button>
+            <button className="sheet-item danger" onClick={() => { logout(); navigate('/login'); }}><LogOut size={20} />Logout</button>
           </div>
         </div>
       )}
     </div>
   );
 }
+
 
 
 
