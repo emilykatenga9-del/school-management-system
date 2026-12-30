@@ -925,3 +925,6 @@ html{zoom:1!important}
 .login-content{width:100%!important;max-width:none!important;height:100dvh;max-height:100dvh;border-radius:0}
 .login-bottom{flex:1;min-height:0}
 }
+
+/* Blue ya juu iwe curve */
+.login-top{border-radius:0 0 50% 50% / 0 0 38px 38px;overflow:hidden}
