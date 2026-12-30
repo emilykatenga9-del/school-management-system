@@ -231,7 +231,7 @@ function AttendancePanel({ lists }) {
                 <td>{g.name}</td>
                 <td>{g.phone ? <div style={{display:'flex',gap:6}}>
                   <a href={'tel:' + g.phone}><button>Kupiga</button></a>
-                  <a target="_blank" rel="noreferrer" href={'https://wa.me/' + students of + '?text=' + encodeURIComponent('Hello ' + g.name + ', your child ' + st.user?.firstName + ' ' + st.user?.lastName + ' was not seen at school today ' + date + '. Please let us know the reason. Thank you.')}><button>WhatsApp</button></a>
+                  <a target="_blank" rel="noreferrer" href={'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello ' + g.name + ', your child ' + st.user?.firstName + ' ' + st.user?.lastName + ' was not seen at school today ' + date + '. Please let us know the reason. Thank you.')}><button>WhatsApp</button></a>
                 </div> : <small className="muted">No phone</small>}</td>
                 <td><input placeholder="Mfano: anaumwa, atarudi kesho" value={reasons[st._id] || ''} onChange={e => setReasons(r => ({ ...r, [st._id]: e.target.value }))} /></td>
                 <td><button disabled={!rec} onClick={async () => {
@@ -344,6 +344,7 @@ export default function AdminModules({ tab, lists, onDelete, onEditClass, onEdit
     </div>
   );
 }
+
 
 
 
