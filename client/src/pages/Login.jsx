@@ -33,36 +33,37 @@ export default function Login() {
           <h1 className="login-title">NEWMAN</h1>
           <div className="login-divider"><span></span><i></i><span></span></div>
           <p className="login-school">Saint John Henry Newman School,</p>
-          <p className="login-diocese">Jimbo Katoliki Kigoma</p>
+          <p className="login-diocese">Catholic Diocese of Kigoma</p>
         </div>
         <div className="login-bottom">
-          <h2 className="login-welcome">Karibu</h2>
-          <p className="login-sub">Ingia wa shule kwa usalama</p>
+          <h2 className="login-welcome">Welcome</h2>
+          
           <form className="login-form" onSubmit={handleSubmit}>
             {error && <div className="error">{error}</div>}
-            <label className="login-label">Barua pepe</label>
+            <label className="login-label">Email</label>
             <div className="login-field"><span className="login-icon">&#9993;</span>
-              <input type="email" placeholder="Weka Barua pepe yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <input type="email" placeholder="Weka Email yako" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
-            <label className="login-label">Nenosiri</label>
+            <label className="login-label">Password</label>
             <div className="login-field"><span className="login-icon">&#128274;</span>
-              <input type={showPassword ? 'text' : 'password'} placeholder="Weka Nenosiri lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
-              <button type="button" className="login-eye" aria-label="Onyesha Nenosiri" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
+              <input type={showPassword ? 'text' : 'password'} placeholder="Weka Password lako" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <button type="button" className="login-eye" aria-label="Onyesha Password" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
             </div>
             <div className="login-row">
-              <label className="login-remember"><input type="checkbox" /> Kumbuka mimi</label>
-              <span className="login-forgot2">Umesahau Nenosiri?</span>
+              <label className="login-remember"><input type="checkbox" /> Remember me</label>
+              <span className="login-forgot2">Forgot Password?</span>
             </div>
-            <button className="login-btn" disabled={loading}>{loading ? 'InaIngia...' : <>Ingia <span className="login-arrow">&#8594;</span></>}</button>
+            <button className="login-btn" disabled={loading}>{loading ? 'Signing in...' : <>Sign In <span className="login-arrow">&#8594;</span></>}</button>
           </form>
-          <p className="login-register">Huna akaunti? <b>Jisajili</b></p>
+          <p className="login-register">Don't have an account? <b>Register</b></p>
           <div className="login-divider login-divider2"><span></span><i></i><span></span></div>
-          <p className="login-footer">IMANI &bull; ELIMU &bull; UTUMISHI</p>
+          <p className="login-footer">FAITH &bull; EDUCATION &bull; SERVICE</p>
         </div>
       </div>
     </div>
   );
 }
+
 
 
 
