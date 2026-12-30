@@ -879,3 +879,7 @@ input,select,textarea{font-size:14px}
 .login-page::before{content:'';position:absolute;left:-46%;bottom:-24%;width:92%;height:38%;border-radius:50%;background:linear-gradient(135deg,#d7e3f4,#eef2f9);box-shadow:0 0 0 2px rgba(201,162,39,.35),0 0 0 14px rgba(201,162,39,.12)}
 .login-page::after{content:'';position:absolute;right:-48%;bottom:-27%;width:96%;height:40%;border-radius:50%;background:linear-gradient(225deg,#f0dfae,#faf3dd);box-shadow:0 0 0 2px rgba(11,42,91,.18),0 0 0 14px rgba(11,42,91,.06)}
 .login-content{position:relative;z-index:1}
+
+/* Mawimbi yaonekane */
+.login-page::before{left:-38%;bottom:-16%;width:88%;height:34%;background:linear-gradient(135deg,#b9cfee,#dbe6f5);box-shadow:0 0 0 2px rgba(201,162,39,.55),0 0 0 12px rgba(201,162,39,.18)}
+.login-page::after{right:-40%;bottom:-18%;width:92%;height:36%;background:linear-gradient(225deg,#e8cf8a,#f5e7bd);box-shadow:0 0 0 2px rgba(11,42,91,.30),0 0 0 12px rgba(11,42,91,.10)}
