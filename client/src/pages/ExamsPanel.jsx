@@ -2,8 +2,8 @@
 import { FileText } from 'lucide-react';
 
 const STATUS = {
-  draft:     ['Rasimu', '#f59e0b'],
-  submitted: ['Imetumwa kwa Mkuu', '#3b82f6'],
+  draft:     ['Draft', '#f59e0b'],
+  submitted: ['Sent to Head', '#3b82f6'],
   published: ['Imepublishwa', '#22c55e'],
   returned:  ['Returned', '#ef4444'],
 };
@@ -49,7 +49,7 @@ export default function ExamsPanel({ mode }) {
       '<tr><td>' + new Date(x.examDate).toLocaleDateString('en-GB') + '</td><td>' + x.startTime + ' - ' + x.endTime + '</td><td class="left"><b>' + x.subject + '</b><br><small>' + x.title + '</small></td><td>' + (x.class?.className || '-') + '</td><td>' + (x.venue || '-') + '</td><td>' + (x.invigilator?.user ? x.invigilator.user.firstName + ' ' + x.invigilator.user.lastName : '-') + '</td></tr>').join('');
     const w = window.open('', '_blank');
     w.document.write('<html><head><title>Exam Timetable</title><style>@page{size:A4 portrait;margin:12mm}body{font-family:Arial}h2{text-align:center;margin:0}h3{text-align:center;color:#555;margin:4px 0 14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:7px;text-align:center;font-size:12px}th{background:#1e3a5f;color:#fff}.left{text-align:left}</style></head><body>'
-      + '<h2>RATIBA YA MITIHANI</h2><h3>Na wasimamizi students of mitihani (Invigilators)</h3>'
+      + '<h2>EXAM TIMETABLE</h2><h3>And exam invigilators</h3>'
       + '<table><tr><th>Date</th><th>Muda</th><th class="left">Subject</th><th>Class</th><th>Ukumbi</th><th>Msimamizi</th></tr>' + rows + '</table>'
       + '<p style="margin-top:20px;font-size:12px">Academic: __________________ &nbsp;&nbsp; Mkuu students of Shule: __________________</p>'
       + '<script>window.onload=()=>window.print()<\/script></body></html>');
@@ -59,7 +59,7 @@ export default function ExamsPanel({ mode }) {
 
   return (<div className="card"><style>{".admin-form input,.admin-form select{width:100%;box-sizing:border-box}.admin-form>div{min-width:0}"}</style>
     <div className="card-head"><h3 className="card-title"><FileText size={20} /> Exams & Results</h3><div style={{display:'flex',gap:8,alignItems:'center'}}><span className="badge">{exams.length}</span>{mode === 'academic' && <button style={btn} onClick={printExamTimetable} disabled={!exams.length}>Exam Timetable PDF</button>}</div></div>
-    <p className="muted">{mode === 'admin' ? 'Kuona na kupublish tu. Marks huingizwa na walimu students of masomo.' : mode === 'teacher' ? 'Exams ya masomo yako. Ingiza alama za wanafunzi, Academic atazikusanya kwa darasa.' : 'Unda mtihani, mchague mwalimu students of somo, fuatilia alama zinavyoingia, kisha tuma kwa Mkuu apitishe.'}</p>
+    <p className="muted">{mode === 'admin' ? 'View and publish only. Marks are entered by subject teachers.' : mode === 'teacher' ? 'Exams for your subjects. Enter student marks, Academic will compile them by class.' : 'Create an exam, choose the subject teacher, follow marks as they come in, then send to the Head for approval.'}</p>
     {msg && <p className="muted" style={{ marginTop: 8 }}><b>{msg}</b></p>}
 
     {mode === 'academic' && <form className="admin-form" onSubmit={create} style={{ margin: '16px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14 }}>
@@ -78,7 +78,7 @@ export default function ExamsPanel({ mode }) {
     </form>}
 
     {exams.length === 0
-      ? <div className="empty"><FileText size={34} /><b>No mtihani bado</b><small>{mode === 'admin' ? 'Academic akituma matokeo, yataonekana hapa.' : 'Tengeneza mtihani students of kwanza kwa form iliyo juu.'}</small></div>
+      ? <div className="empty"><FileText size={34} /><b>No exams yet</b><small>{mode === 'admin' ? 'When Academic sends results, they will appear here.' : 'Create the first exam using the form above.'}</small></div>
       : <table className="data-table"><thead><tr><th>Mtihani</th><th>Subject</th><th>Class</th><th>Date</th><th>Status</th><th>Vitendo</th></tr></thead>
         <tbody>{exams.map(x => { const st = STATUS[x.resultStatus] || STATUS.draft; return <tr key={x._id}>
           <td><b>{x.title}</b></td><td>{x.subject}</td><td>{x.class?.className || '-'}</td>
@@ -121,6 +121,7 @@ export default function ExamsPanel({ mode }) {
     </div>}
   </div>);
 }
+
 
 
 

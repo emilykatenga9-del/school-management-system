@@ -20,16 +20,16 @@ const FIXED = [
   ['10-14','Nyerere Day','🕯️','Mwalimu Nyerere Memorial'],
   ['12-09','Independence Day','🇹🇿','Happy Independence Day'],
   ['12-25','Christmas','🎄','Merry Christmas!'],
-  ['12-26','Boxing Day','🎁','Heri ya Boxing Day'],
+  ['12-26','Boxing Day','🎁','Happy Boxing Day'],
 ];
 const PREP = {
-  'Christmas': ['Kupamba mti na madarasa','Kuandaa nyimbo za Christmas (carols)','Kupanga misa/ibada ya shule','Zawadi za wanafunzi na walimu','Timetable ya likizo na kufunga shule','Kadi za salamu kwa wazazi'],
-  'Eid al-Fitr': ['Kuthibitisha tarehe ya mwezi','Swala ya Eid na dua','Sadaka ya Fitr kwa wahitaji','Mavazi mapya na chakula cha sherehe','Salamu kwa wazazi na walimu','Timetable ya likizo'],
-  'Eid al-Adha': ['Kuthibitisha tarehe ya mwezi','Swala ya Eid','Maandalizi ya kuchinja na kugawa nyama','Sadaka kwa wahitaji','Salamu kwa wazazi na walimu','Timetable ya likizo'],
-  'New Year': ['Kushukuru kwa mwaka uliopita','Malengo ya mwaka mpya','Kalenda ya shule ya mwaka mzima','Timetable ya kufungua shule','Salamu kwa wazazi'],
-  'Pasaka': ['Ibada ya Pasaka','Nyimbo za ufufuo','Mapambo ya madarasa','Timetable ya likizo'],
+  'Christmas': ['Decorate tree and classrooms','Prepare Christmas carols','Plan school mass/service','Gifts for students and teachers','Holiday and school closing timetable','Greeting cards for parents'],
+  'Eid al-Fitr': ['Confirm moon date','Eid prayer and supplication','Fitr charity for the needy','New clothes and festive food','Greetings to parents and teachers','Holiday timetable'],
+  'Eid al-Adha': ['Confirm moon date','Eid prayer','Preparations for slaughter and distributing meat','Charity for the needy','Greetings to parents and teachers','Holiday timetable'],
+  'New Year': ['Give thanks for the past year','New year goals','Full year school calendar','School opening timetable','Greetings to parents'],
+  'Easter': ['Easter service','Resurrection songs','Classroom decorations','Holiday timetable'],
 };
-const DEFAULT_PREP = ['Announcement kwa wazazi na students','Timetable ya siku hiyo','Mapambo ya shule','Shughuli za students'];
+const DEFAULT_PREP = ['Announcement to parents and students','Timetable for that day','School decorations','Student activities'];
 
 function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
 
@@ -39,7 +39,7 @@ function upcoming(){
   [now.getFullYear(), now.getFullYear()+1].forEach(y=>{
     FIXED.forEach(([md,name,icon,greet])=>list.push({date:new Date(y+'-'+md+'T00:00:00'),name,icon,greet}));
     (EID[y]||[]).forEach(([md,name,icon])=>list.push({date:new Date(y+'-'+md+'T00:00:00'),name,icon,greet:'Eid Mubarak!'}));
-    list.push({date:easter(y),name:'Pasaka',icon:'✝️',greet:'Heri ya Pasaka!'});
+    list.push({date:easter(y),name:'Easter',icon:'✝️',greet:'Happy Easter!'});
   });
   return list.map(e=>({...e,days:Math.round((e.date-now)/86400000)}))
     .filter(e=>e.days>=-1 && e.days<=30).sort((a,b)=>a.days-b.days)[0];
@@ -63,7 +63,7 @@ export default function EventBanner(){
         {open?<ChevronUp size={20}/>:<ChevronDown size={20}/>}
       </div>
       {open&&<div className="event-prep">
-        <p className="event-prep-title"><PartyPopper size={16}/> List ya maandalizi</p>
+        <p className="event-prep-title"><PartyPopper size={16}/> Preparation list</p>
         {prep.map((p,i)=>(
           <label key={i} className={done.includes(i)?'done':''}>
             <input type="checkbox" checked={done.includes(i)} onChange={()=>toggle(i)}/> {p}
@@ -73,6 +73,7 @@ export default function EventBanner(){
     </section>
   );
 }
+
 
 
 

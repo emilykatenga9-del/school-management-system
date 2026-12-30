@@ -58,7 +58,7 @@ export default function TeacherDashboard(){
           <button className="module-box" onClick={()=>go('exams')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><FileText size={22} color="#2563eb"/><b>Exams for my subjects</b><span className="module-big" style={{color:'#fff'}}>{exams.length}</span><span>{bilaMarks} still have no marks</span></button>
           <button className="module-box" onClick={()=>go('forms')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><BookOpen size={22} color="#16a34a"/><b>My Classes</b><span className="module-big" style={{color:'#fff'}}>{classes.length}</span><span>{classes.map(c=>c.className).join(', ')||'No class yet'}</span></button>
         </div>
-        <div className="card"><h3 className="card-title">Pending assignments</h3>{bilaMarks>0?<p>📌 Exams {bilaMarks} ya masomo yako bado haina alama. Academic anasubiri.</p>:<p className="muted">No kinachosubiri. Assignment safi. ✅</p>}</div>
+        <div className="card"><h3 className="card-title">Pending assignments</h3>{bilaMarks>0?<p>📌 {bilaMarks} exams for your subjects still have no marks. Academic is waiting.</p>:<p className="muted">Nothing waiting. All clear. ✅</p>}</div>
       </>}
       {tab==='forms' && <TeacherForms/>}
       {tab==='submissions' && <TeacherSubmissions/>}
@@ -71,6 +71,7 @@ export default function TeacherDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

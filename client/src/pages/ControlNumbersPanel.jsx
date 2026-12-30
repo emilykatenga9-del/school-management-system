@@ -30,7 +30,7 @@ export default function ControlNumbersPanel({ mode }) {
     {msg && <p><b>{msg}</b></p>}
     {isAdmin && pending.length > 0 && <p style={{background:'#fff7ed',padding:10,borderRadius:8}}>⏳ Maombi yanayosubiri upitishaji: <b>{pending.length}</b></p>}
     <input placeholder="Search student, class or bill..." value={q} onChange={e => setQ(e.target.value)} style={{width:'100%',padding:10,margin:'10px 0'}} />
-    {list.length === 0 ? <p className="muted">No student bado.</p> :
+    {list.length === 0 ? <p className="muted">No students yet.</p> :
     <table className="data-table"><thead><tr><th>Student</th><th>Class</th><th>Parent</th><th>Control Number</th><th>Status</th><th></th></tr></thead>
     <tbody>{list.map(p => <tr key={p._id}>
       <td><b>{name(p)}</b></td><td>{p.class?.className || '-'}</td><td>{((p.guardian?.user?.firstName || '') + ' ' + (p.guardian?.user?.lastName || '')).trim() || '-'}</td>
@@ -45,6 +45,7 @@ export default function ControlNumbersPanel({ mode }) {
     </tr>)}</tbody></table>}
   </div>;
 }
+
 
 
 
