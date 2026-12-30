@@ -2,21 +2,21 @@
 import { Users, School, ClipboardCheck, FileText, CalendarDays, Wallet, BookOpen, Bus, BedDouble, HeartPulse, Banknote, BarChart3, ShieldCheck, Settings, Search } from 'lucide-react';
 
 export const MODULES = {
-  students: ['Wanafunzi', Users, 'Orodha, wasifu, darasa na walezi wa wanafunzi wote.', ['Orodha ya wanafunzi','Wasifu na picha','Kuhamisha darasa','Kadi za wanafunzi (ID)']],
-  teachers: ['Walimu', Users, 'Walimu, masomo wanayofundisha na majukumu yao.', ['Orodha ya walimu','Masomo na madarasa','Majukumu (class teacher)','Tathmini ya ufundishaji']],
-  classes: ['Madarasa', School, 'Madarasa, mikondo (streams) na walimu wa madarasa.', ['Madarasa na streams','Idadi ya wanafunzi','Class teacher','Ratiba ya darasa']],
-  attendance: ['Mahudhurio', ClipboardCheck, 'Mahudhurio ya wanafunzi na walimu kila siku.', ['Mahudhurio ya leo','Waliokosa / waliochelewa','Ripoti ya wiki na mwezi','SMS kwa mzazi']],
-  exams: ['Mitihani & Matokeo', FileText, 'Mitihani, alama, nafasi na ripoti za matokeo.', ['Ratiba ya mitihani','Kuingiza alama','Nafasi darasani','Report cards']],
-  timetable: ['Ratiba', CalendarDays, 'Ratiba ya masomo kwa kila darasa na mwalimu.', ['Ratiba ya darasa','Ratiba ya mwalimu','Vipindi na mapumziko','Mabadiliko ya ratiba']],
-  fees: ['Ada & Malipo', Wallet, 'Ada, malipo, madeni na risiti.', ['Ada kwa darasa','Malipo yaliyofanyika','Wenye madeni','Risiti']],
-  library: ['Maktaba', BookOpen, 'Vitabu, kukopa na kurudisha.', ['Orodha ya vitabu','Kukopa / kurudisha','Vitabu vilivyochelewa','Faini']],
-  transport: ['Usafiri', Bus, 'Mabasi, njia (routes) na wanafunzi wanaotumia.', ['Mabasi na madereva','Routes na vituo','Wanafunzi kwa basi','Ada ya usafiri']],
-  hostel: ['Bweni / Hostel', BedDouble, 'Mabweni, vyumba na wanafunzi wa bweni.', ['Mabweni na vyumba','Wanafunzi wa bweni','Nafasi zilizobaki','Ada ya bweni']],
-  health: ['Afya', HeartPulse, 'Kliniki ya shule, magonjwa na ruhusa za matibabu.', ['Wagonjwa wa leo','Historia ya afya','Ruhusa za kwenda hospitali','Chanjo']],
-  payroll: ['Mishahara', Banknote, 'Mishahara ya walimu na wafanyakazi.', ['Mshahara wa mwezi','Makato na posho','Payslips','Historia ya malipo']],
-  reports: ['Ripoti', BarChart3, 'Ripoti za shule nzima kwa uongozi.', ['Ripoti ya ada','Ripoti ya matokeo','Ripoti ya mahudhurio','Kupakua PDF / Excel']],
-  users: ['Watumiaji & Ruhusa', ShieldCheck, 'Akaunti za admin, walimu, wazazi na ruhusa zao.', ['Akaunti zote','Roles (admin/mwalimu/mzazi)','Kubadili password','Kuzuia akaunti']],
-  settings: ['Mipangilio', Settings, 'Taarifa za shule na mipangilio ya mfumo.', ['Jina na nembo ya shule','Mwaka na muhula','SMS / email','Backup ya data']],
+  students: ['Students', Users, 'List, profiles, class and guardians of all students.', ['Student list','Profiles and photos','Transfer class','Student ID cards']],
+  teachers: ['Teachers', Users, 'Teachers, masomo wanayofundisha na majukumu yao.', ['Teacher list','Subjects and classes','Responsibilities (class teacher)','Teaching evaluation']],
+  classes: ['Classes', School, 'Classes, mikondo (streams) na walimu wa madarasa.', ['Classes na streams','Number of students','Class teacher','Class timetable']],
+  attendance: ['Attendance', ClipboardCheck, 'Attendance ya wanafunzi na walimu kila siku.', ['Attendance ya leo','Absent / late','Reports ya wiki na mwezi','SMS to parent']],
+  exams: ['Exams & Results', FileText, 'Exams, marks, positions and result reports.', ['Exam timetable','Enter marks','Class position','Report cards']],
+  timetable: ['Timetable', CalendarDays, 'Timetable ya masomo kwa kila darasa na mwalimu.', ['Class timetable','Timetable ya mwalimu','Periods and breaks','Timetable changes']],
+  fees: ['Fees & Payments', Wallet, 'Fees, payments, debts and receipts.', ['Fees by class','Payments made','With debts','Receipts']],
+  library: ['Library', BookOpen, 'Vitabu, kukopa na kurudisha.', ['Orodha ya vitabu','Kukopa / kurudisha','Vitabu vilivyochelewa','Faini']],
+  transport: ['Transport', Bus, 'Buses, routes and students who use them.', ['Buses and drivers','Routes and stops','Students kwa basi','Transport fee']],
+  hostel: ['Hostel', BedDouble, 'Dormitories, rooms and boarding students.', ['Dormitories and rooms','Students wa bweni','Remaining spaces','Boarding fee']],
+  health: ['Health', HeartPulse, 'School clinic, illnesses and medical leave.', ['Sick today','Health history','Hospital leave permits','Vaccination']],
+  payroll: ['Payroll', Banknote, 'Payroll ya walimu na wafanyakazi.', ['Monthly salary','Deductions and allowances','Payslips','Payment history']],
+  reports: ['Reports', BarChart3, 'Reports za shule nzima kwa uongozi.', ['Reports ya ada','Reports ya matokeo','Reports ya mahudhurio','Download PDF / Excel']],
+  users: ['Users & Permissions', ShieldCheck, 'Accounts for admin, teachers, parents and their permissions.', ['All accounts','Roles (admin/teacher/parent)','Change password','Block account']],
+  settings: ['Settings', Settings, 'School information and system settings.', ['School name and logo','Year and term','SMS / email','Data backup']],
 };
 
 function StudentsPanel({ lists, onDelete, onEditPerson }) {
@@ -33,9 +33,9 @@ function StudentsPanel({ lists, onDelete, onEditPerson }) {
   const rows = lists.students.filter(s => JSON.stringify(s).toLowerCase().includes(q.toLowerCase())); const pages = Math.max(Math.ceil(rows.length/25),1); const pageRows = rows.slice((page-1)*25, page*25);
   return (
     <div className="card">
-      <div className="card-head"><h3 className="card-title"><Users size={20} /> Wanafunzi</h3><span className="badge">{lists.students.length}</span></div>
+      <div className="card-head"><h3 className="card-title"><Users size={20} /> Students</h3><span className="badge">{lists.students.length}</span></div>
       <label className="search-box" style={{marginBottom:14}}><Search size={18} /><input placeholder="Tafuta mwanafunzi, email, darasa..." value={q} onChange={e=>{setQ(e.target.value); setPage(1);}} /></label>
-      {rows.length === 0 ? <div className="empty"><Users size={34} /><b>Hakuna mwanafunzi</b><small>Sajili mwanafunzi kwenye menu ya Usajili.</small></div> :
+      {rows.length === 0 ? <div className="empty"><Users size={34} /><b>Hakuna mwanafunzi</b><small>Sajili mwanafunzi kwenye menu ya Registration.</small></div> :
       <table className="data-table"><thead><tr><th>Jina</th><th>Email</th><th>Simu</th><th>Jinsia</th><th>Darasa</th><th>Mlezi</th><th>Vitendo</th></tr></thead>
         <tbody>{pageRows.map(s => <tr key={s._id}>
           <td><b>{s.user?.firstName} {s.user?.lastName}</b></td>
@@ -56,10 +56,10 @@ function TeachersPanel({ lists, onDelete, onEditPerson }) {
   const rows = lists.teachers.filter(t => JSON.stringify(t).toLowerCase().includes(q.toLowerCase())); const pages = Math.max(Math.ceil(rows.length/25),1); const pageRows = rows.slice((page-1)*25, page*25);
   return (
     <div className="card">
-      <div className="card-head"><h3 className="card-title"><Users size={20} /> Walimu</h3><span className="badge">{lists.teachers.length}</span></div>
+      <div className="card-head"><h3 className="card-title"><Users size={20} /> Teachers</h3><span className="badge">{lists.teachers.length}</span></div>
       <label className="search-box" style={{marginBottom:14}}><Search size={18} /><input placeholder="Tafuta mwalimu, email, darasa..." value={q} onChange={e=>{setQ(e.target.value); setPage(1);}} /></label>
-      {rows.length === 0 ? <div className="empty"><Users size={34} /><b>Hakuna mwalimu</b><small>Sajili mwalimu kwenye menu ya Usajili.</small></div> :
-      <table className="data-table"><thead><tr><th>Jina</th><th>Email</th><th>Simu</th><th>Jinsia</th><th>Sifa</th><th>Madarasa</th><th>Vitendo</th></tr></thead>
+      {rows.length === 0 ? <div className="empty"><Users size={34} /><b>Hakuna mwalimu</b><small>Sajili mwalimu kwenye menu ya Registration.</small></div> :
+      <table className="data-table"><thead><tr><th>Jina</th><th>Email</th><th>Simu</th><th>Jinsia</th><th>Sifa</th><th>Classes</th><th>Vitendo</th></tr></thead>
         <tbody>{pageRows.map(t => <tr key={t._id}>
           <td><b>{t.user?.firstName} {t.user?.lastName}</b></td>
           <td>{t.user?.email || '-'}</td><td>{t.user?.phone || '-'}</td>
@@ -79,10 +79,10 @@ function ClassesPanel({ lists, onDelete, onEditClass }) {
   const rows = lists.classes.filter(c => JSON.stringify(c).toLowerCase().includes(q.toLowerCase())); const pages = Math.max(Math.ceil(rows.length/25),1); const pageRows = rows.slice((page-1)*25, page*25);
   return (
     <div className="card">
-      <div className="card-head"><h3 className="card-title"><School size={20} /> Madarasa</h3><span className="badge">{lists.classes.length}</span></div>
+      <div className="card-head"><h3 className="card-title"><School size={20} /> Classes</h3><span className="badge">{lists.classes.length}</span></div>
       <label className="search-box" style={{marginBottom:14}}><Search size={18} /><input placeholder="Tafuta darasa au code..." value={q} onChange={e=>{setQ(e.target.value); setPage(1);}} /></label>
-      {rows.length === 0 ? <div className="empty"><School size={34} /><b>Hakuna darasa</b><small>Sajili darasa kwenye menu ya Usajili.</small></div> :
-      <table className="data-table"><thead><tr><th>Darasa</th><th>Code</th><th>Wanafunzi</th><th>Walimu</th><th>Vitendo</th></tr></thead>
+      {rows.length === 0 ? <div className="empty"><School size={34} /><b>Hakuna darasa</b><small>Sajili darasa kwenye menu ya Registration.</small></div> :
+      <table className="data-table"><thead><tr><th>Darasa</th><th>Code</th><th>Students</th><th>Teachers</th><th>Vitendo</th></tr></thead>
         <tbody>{pageRows.map(c => <tr key={c._id}>
           <td><b>{c.className}</b></td><td>{c.classCode || '-'}</td>
           <td>{studentCount(c)}</td><td>{teacherNames(c)}</td><td><button onClick={()=>onEditClass(c)}>Edit</button> <button onClick={()=>onDelete('classes',c._id,c.className)}>Futa</button></td>
@@ -127,7 +127,7 @@ function AttendancePanel({ lists }) {
         (d.data || []).forEach(a => { m[a.student?._id || a.student] = a.status; });
         setMarks(m); setSaved((d.data || []).length > 0); setSavedRecords(d.data || []);
         const r = {}; (d.data || []).forEach(a => { r[a.student?._id || a.student] = a.note || ''; }); setReasons(r);
-        setMsg((d.data || []).length ? 'Mahudhurio ya tarehe hii tayari yamechukuliwa. Unaweza kuyabadili na kuhifadhi tena.' : '');
+        setMsg((d.data || []).length ? 'Attendance ya tarehe hii tayari yamechukuliwa. Unaweza kuyabadili na kuhifadhi tena.' : '');
       }).catch(() => setMsg('Imeshindwa kupakia. Angalia kama api inawaka.'));
   }, [classId, date]);
   const save = async () => {
@@ -143,7 +143,7 @@ function AttendancePanel({ lists }) {
       setSaved(true);
       const fresh = await (await fetch(ATT_BASE + '/attendance?classId=' + classId + '&date=' + date, { headers: attHeaders() })).json();
       setSavedRecords(fresh.data || []);
-      setMsg('Mahudhurio yamehifadhiwa: wanafunzi ' + records.length + ' wa ' + (lists.classes.find(c => c._id === classId)?.className || '') + ', tarehe ' + date);
+      setMsg('Attendance yamehifadhiwa: wanafunzi ' + records.length + ' wa ' + (lists.classes.find(c => c._id === classId)?.className || '') + ', tarehe ' + date);
     } catch { setMsg('Imeshindwa kuunganika na api.'); }
   };
   const count = (st) => students.filter(x => (marks[x._id] || 'present') === st).length;
@@ -171,7 +171,7 @@ function AttendancePanel({ lists }) {
   const OPTS = [['present','Yupo','#16a34a'],['absent','Hayupo','#dc2626'],['late','Amechelewa','#d97706'],['excused','Ruhusa','#2563eb']];
   return (
     <div className="card">
-      <div className="card-head"><div><h3 className="card-title"><ClipboardCheck size={20} /> Mahudhurio</h3>
+      <div className="card-head"><div><h3 className="card-title"><ClipboardCheck size={20} /> Attendance</h3>
       <small className="muted">Chagua darasa na tarehe, weka hali ya kila mwanafunzi, hifadhi mara moja</small></div>
       <span className="badge">{students.length} wanafunzi</span></div>
       <form className="admin-form" onSubmit={e => e.preventDefault()}>
@@ -189,7 +189,7 @@ function AttendancePanel({ lists }) {
       {msg && <p style={{margin:'12px 0',fontWeight:600}}>{msg}</p>}
       <div style={{margin:'16px 0'}}>
         <h4>Muhtasari wa {date}: madarasa {classSummary.filter(c => c.total && c.marked >= c.total).length}/{classSummary.filter(c => c.total).length} yamekamilisha, wasiokuwepo shule nzima {todayAll.filter(a => a.status === 'absent').length}</h4>
-        <table className="data-table"><thead><tr><th>Darasa</th><th>Wanafunzi</th><th>Wamechukuliwa</th><th>Hawapo</th><th>Hali</th></tr></thead>
+        <table className="data-table"><thead><tr><th>Darasa</th><th>Students</th><th>Wamechukuliwa</th><th>Hawapo</th><th>Hali</th></tr></thead>
         <tbody>{classSummary.map(c => <tr key={c._id} onClick={() => { setClassId(c._id); setMarks({}); }} style={{cursor:'pointer', background: classId === c._id ? '#f0fdf4' : 'transparent'}}>
           <td><b>{c.className}</b></td><td>{c.total}</td><td>{c.marked}</td><td>{c.absent}</td>
           <td>{!c.total ? <span className="muted">Hakuna wanafunzi</span> :
@@ -199,13 +199,13 @@ function AttendancePanel({ lists }) {
         </tr>)}</tbody></table>
         <small className="muted">Bonyeza darasa kulichagua.</small>
       </div>
-      {!classId ? <div className="empty"><ClipboardCheck size={34} /><b>Chagua darasa</b><small>Wanafunzi wa darasa hilo wataonekana hapa.</small></div> :
+      {!classId ? <div className="empty"><ClipboardCheck size={34} /><b>Chagua darasa</b><small>Students wa darasa hilo wataonekana hapa.</small></div> :
       students.length === 0 ? <div className="empty"><ClipboardCheck size={34} /><b>Hakuna wanafunzi</b><small>Darasa hili halina mwanafunzi.</small></div> : <>
         <div style={{display:'flex',gap:10,flexWrap:'wrap',margin:'14px 0'}}>
           {OPTS.map(([k,label,color]) => <span key={k} style={{padding:'8px 14px',borderRadius:99,color:'#fff',fontWeight:700,background:color}}>{label}: {count(k)}</span>)}
           <button onClick={() => { const m = {}; students.forEach(st => m[st._id] = 'present'); setMarks(m); }}>Wote Yupo</button>
         </div>
-        <table className="data-table"><thead><tr><th>#</th><th>Mwanafunzi</th><th>Mzazi / Mawasiliano</th><th>Mahudhurio</th><th>Hali</th></tr></thead>
+        <table className="data-table"><thead><tr><th>#</th><th>Mwanafunzi</th><th>Mzazi / Mawasiliano</th><th>Attendance</th><th>Hali</th></tr></thead>
           <tbody>{rows.map((st,i) => <tr key={st._id}><td>{i + 1}</td>
             <td><b>{st.user?.firstName} {st.user?.lastName}</b></td><td>{(() => { const g = guardianInfo(st); return <><b>{g.name}</b>{g.phone ? <><br /><a href={'tel:' + g.phone}>{g.phone}</a></> : <><br /><small className="muted">Hakuna simu</small></>}</>; })()}</td>
             <td>{(() => { const s = statsOf(st); if (!s.total) return <small className="muted">Bado hakuna</small>;
@@ -217,7 +217,7 @@ function AttendancePanel({ lists }) {
                 background: (marks[st._id] || 'present') === k ? color : 'transparent',
                 color: (marks[st._id] || 'present') === k ? '#fff' : color}}>{label}</button>)}</div></td>
           </tr>)}</tbody></table>
-        <button className="upload-btn" style={{marginTop:16}} onClick={save}>{saved ? 'Hifadhi Mabadiliko' : 'Hifadhi Mahudhurio'}</button>
+        <button className="upload-btn" style={{marginTop:16}} onClick={save}>{saved ? 'Hifadhi Mabadiliko' : 'Hifadhi Attendance'}</button>
         {saved && students.some(st => marks[st._id] === 'absent') && (
           <div style={{marginTop:24}}>
             <h4>Wasiokuwepo leo: wafuatilie wazazi</h4>
@@ -287,7 +287,7 @@ function TimetablePanel({ lists }) {
       <form className="admin-form" onSubmit={e => e.preventDefault()} style={{margin:'12px 0'}}>
         <input type="date" value={date} onChange={e => setDate(e.target.value)} />
         <select value={filterTeacher} onChange={e => setFilterTeacher(e.target.value)}>
-          <option value="">Walimu wote</option>
+          <option value="">Teachers wote</option>
           {lists.teachers.map(t => <option key={t._id} value={t._id}>{t.user?.firstName} {t.user?.lastName}</option>)}
         </select>
         <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
