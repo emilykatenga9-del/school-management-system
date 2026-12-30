@@ -868,3 +868,8 @@ body{font-size:14px!important}
 .bottom-nav button,.acad-nav button{font-size:10px!important}
 .card h3{font-size:15px!important}
 input,select,textarea{font-size:14px}
+
+/* Simu: punguza kulingana na upana wa skrini */
+@media(max-width:820px){
+  html{zoom:calc(100vw / 460)}
+}
