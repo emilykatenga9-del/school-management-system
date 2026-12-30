@@ -1354,3 +1354,74 @@ body:has(.login-page) .install-card{display:none!important}
     font-size: 10px !important;
   }
 }
+
+/* ===== ANDROID FONT FIX ===== */
+html {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  zoom: 1 !important;
+}
+body {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+@media (max-width: 820px) {
+  html {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    zoom: 1 !important;
+  }
+  body {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  .login-title {
+    font-size: 20px !important;
+    letter-spacing: 1px !important;
+  }
+  .login-school, .login-diocese {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  .login-welcome {
+    font-size: 18px !important;
+  }
+  .login-sub {
+    font-size: 11px !important;
+  }
+  .login-label {
+    font-size: 11px !important;
+  }
+  .login-field input {
+    font-size: 13px !important;
+  }
+  .login-field input::placeholder {
+    font-size: 12px !important;
+  }
+  .login-row {
+    font-size: 11px !important;
+  }
+  .login-remember {
+    font-size: 11px !important;
+  }
+  .login-forgot2 {
+    font-size: 11px !important;
+  }
+  .login-btn {
+    font-size: 14px !important;
+  }
+  .login-register {
+    font-size: 11px !important;
+  }
+  .login-footer {
+    font-size: 9px !important;
+  }
+  /* Zuia font boosting kwenye element zote za login */
+  .login-page * {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+  }
+}
