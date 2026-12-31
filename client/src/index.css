@@ -222,3 +222,18 @@ h3,.card-title,.topbar h3{font-size:15px}
 .login-bottom input{height:34px;padding:6px 9px;font-size:9px!important}
 .login-bottom button{height:36px;padding:6px;font-size:9px!important}
 }
+/* LOGIN STYLE 4 */
+.login-content{display:grid;grid-template-columns:1fr 1fr;max-width:820px;width:92%;margin:24px auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.login-top{background:linear-gradient(160deg,#0a1f44,#123a7a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 22px}
+.login-top .login-school,.login-top .login-diocese,.login-top .login-title{color:#fff}
+.login-bottom{background:#0d1526;color:#fff;padding:32px 26px}
+.login-bottom input{background:#16233c!important;color:#fff!important;border:1px solid #2b3d5f!important}
+.login-bottom button{background:linear-gradient(90deg,#2563eb,#1ca9e1)!important;color:#fff!important;border:0}
+@media(max-width:820px){
+.login-content{grid-template-columns:1fr;max-width:340px;margin:12px auto;border-radius:14px}
+.login-top{padding:14px 12px 10px}
+.login-crest{width:40px;height:40px}
+.login-bottom{padding:14px 14px 16px}
+.login-bottom input{height:36px}
+.login-bottom button{height:38px}
+}
