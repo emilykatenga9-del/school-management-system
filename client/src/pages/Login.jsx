@@ -67,7 +67,31 @@ export default function Login() {
         .hl-reg{text-align:center;color:#94a3b8}
         .hl-foot{text-align:center;color:#64748b;margin-top:18px;font-size:12px;letter-spacing:2px}
         input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #101f3a inset;-webkit-text-fill-color:#fff;caret-color:#fff} .hl-error{background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5;border-radius:12px;padding:12px;margin-bottom:16px}
-      `}</style>
+              .hl-page{font-size:14px !important}
+        .hl-top{padding:26px 14px 16px !important}
+        .hl-logo{padding:7px 16px !important}
+        .hl-logo img{width:34px !important;height:34px !important}
+        .hl-logo b{font-size:19px !important}
+        .hl-wish{font-size:15px !important;margin-top:10px !important}
+        .hl-count{margin-top:10px !important;gap:6px !important}
+        .hl-box{width:50px !important;padding:5px 0 !important;border-radius:11px !important}
+        .hl-box b{font-size:19px !important}
+        .hl-box small{font-size:11px !important}
+        .hl-body{padding:18px 20px !important;max-width:400px !important}
+        .hl-body h1{font-size:24px !important;margin-bottom:4px !important}
+        .hl-sub{font-size:13px !important;margin-bottom:14px !important}
+        .hl-chip{padding:8px 12px !important;margin-bottom:12px !important}
+        .hl-avatar{width:36px !important;height:36px !important;font-size:16px !important}
+        .hl-chip input{font-size:14px !important;padding:0 !important}
+        .hl-chip small{font-size:11px !important}
+        .hl-label{font-size:13px !important;margin-bottom:7px !important}
+        .hl-field{margin-bottom:12px !important;padding:2px 12px !important}
+        .hl-field input{font-size:14px !important;padding:9px 0 !important}
+        .hl-eye{font-size:16px !important}
+        .hl-btn{padding:12px !important;font-size:15px !important;border-radius:13px !important}
+        .hl-forgot{font-size:13px !important;margin:14px 0 5px !important}
+        .hl-reg{font-size:13px !important}
+        .hl-foot{font-size:10px !important;margin-top:16px !important}`}</style>
       <div className="hl-top">
         <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
         <div className="hl-logo"><img src="/icon-512.png" alt="Newman" /><span><b>NEWMAN</b><small>SAINT JOHN HENRY NEWMAN SCHOOL</small></span></div>
@@ -102,4 +126,5 @@ export default function Login() {
     </div>
   );
 }
+
 
