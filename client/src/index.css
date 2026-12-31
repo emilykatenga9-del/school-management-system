@@ -249,3 +249,10 @@ h3,.card-title,.topbar h3{font-size:15px}
 .admin-login-card input:focus{border-color:#0a2a5e!important}
 .admin-signin-btn{background:#0a2a5e!important;color:#fff!important}
 .admin-forgot{color:#0a2a5e!important}
+/* ADMIN LOGIN FIX */
+.admin-login-page{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:20px!important;box-sizing:border-box!important}
+.admin-login-card{width:min(380px,92vw)!important;max-width:380px!important;margin:auto!important;padding:28px 24px!important;border-radius:18px!important;box-sizing:border-box!important;text-align:center!important}
+.admin-login-card form{display:flex!important;flex-direction:column!important;gap:10px!important;text-align:left!important}
+.admin-login-card input{width:100%!important;box-sizing:border-box!important;padding:12px!important;border-radius:12px!important}
+.admin-signin-btn{width:100%!important;padding:13px!important;border-radius:12px!important;border:0!important}
+.admin-forgot{background:none!important;border:0!important}
