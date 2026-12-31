@@ -192,3 +192,7 @@ h2,.stat-card h2,.module-big{font-size:10px}
 h3,.card-title,.topbar h3,.module-box b{font-size:8px}
 .login-title{font-size:10px;letter-spacing:1px}
 .login-welcome,.login-school,.login-diocese,.login-bottom p,.login-bottom label,.login-bottom input,.login-bottom button{font-size:7px!important}
+.admin-side button{width:100%;display:flex;align-items:center;gap:10px;background:transparent;color:#cbd5e1;border:0;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer}
+.admin-side button:hover{background:#14263f;color:#fff}
+.admin-side button.active{background:#c9a227;color:#0d1b33;font-weight:700}
+.admin-side div button{padding-left:38px}
