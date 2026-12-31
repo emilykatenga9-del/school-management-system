@@ -194,3 +194,11 @@ small{font-size:11px !important}
 button{font-size:14px !important;font-weight:600 !important}
 input,select,textarea{font-size:14px !important}
 .card-title{font-size:15px !important}
+
+/* heslb-font-v3 */
+#root{zoom:.9}
+#root *{font-size:14px !important;line-height:1.45 !important}
+#root h1{font-size:20px !important;font-weight:600 !important}
+#root h2{font-size:16px !important;font-weight:600 !important}
+#root h3{font-size:15px !important;font-weight:600 !important}
+#root small{font-size:11px !important}
