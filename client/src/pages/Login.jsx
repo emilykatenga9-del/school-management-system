@@ -34,7 +34,7 @@ export default function Login() {
     <div className="hl-page">
       <style>{`
         .hl-page{min-height:100dvh;background:#071226;color:#fff;position:relative;overflow:hidden}
-        .hl-top{background:linear-gradient(160deg,#1d7ed6,#0b3d91 75%);padding:36px 20px 30px;border-radius:0 0 34px 34px;text-align:center;position:relative}
+        .hl-top{background:linear-gradient(160deg,#1d7ed6,#0b3d91 75%);padding:28px 20px 18px;border-radius:0 0 34px 34px;text-align:center;position:relative}
         .ny-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 4px}
         .ny-lights span{width:11px;height:11px;border-radius:50%;background:#facc15;box-shadow:0 0 12px 4px #facc15;animation:nyBlink .7s infinite alternate}
         .ny-lights span:nth-child(4n+2){background:#ef4444;box-shadow:0 0 12px 4px #ef4444}
@@ -42,31 +42,31 @@ export default function Login() {
         .ny-lights span:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 12px 4px #38bdf8}
         @keyframes nyBlink{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
         .hl-logo{background:#fff;border-radius:20px;padding:10px 24px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-        .hl-logo img{width:54px;height:54px;object-fit:contain}
-        .hl-logo b{color:#0b3d91;font-size:27px;letter-spacing:2px;display:block;line-height:1}
+        .hl-logo img{width:40px;height:40px;object-fit:contain}
+        .hl-logo b{color:#0b3d91;font-size:22px;letter-spacing:2px;display:block;line-height:1}
         .hl-logo small{color:#334155;font-size:9px;letter-spacing:1px}
-        .hl-wish{margin-top:18px;color:#facc15;font-weight:800;font-size:20px;text-shadow:0 0 14px rgba(250,204,21,.85)}
+        .hl-wish{margin-top:12px;color:#facc15;font-weight:800;font-size:17px;text-shadow:0 0 14px rgba(250,204,21,.85)}
         .hl-count{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
-        .hl-box{background:rgba(2,20,50,.65);border:1px solid #38bdf8;border-radius:14px;width:64px;padding:8px 0;box-shadow:0 0 14px rgba(56,189,248,.35)}
-        .hl-box b{font-size:27px;display:block;line-height:1}
+        .hl-box{background:rgba(2,20,50,.65);border:1px solid #38bdf8;border-radius:14px;width:54px;padding:6px 0;box-shadow:0 0 14px rgba(56,189,248,.35)}
+        .hl-box b{font-size:21px;display:block;line-height:1}
         .hl-box small{color:#7dd3fc}
-        .hl-body{max-width:460px;margin:0 auto;padding:30px 24px}
-        .hl-body h1{font-size:32px;margin:0 0 8px}
-        .hl-sub{color:#94a3b8;margin:0 0 24px}
-        .hl-chip{display:flex;align-items:center;gap:14px;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:12px 16px;margin-bottom:20px}
-        .hl-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+        .hl-body{max-width:400px;margin:0 auto;padding:20px 22px}
+        .hl-body h1{font-size:26px;margin:0 0 8px}
+        .hl-sub{color:#94a3b8;margin:0 0 16px}
+        .hl-chip{display:flex;align-items:center;gap:14px;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:9px 14px;margin-bottom:14px}
+        .hl-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
         .hl-chip input{background:none;border:0;outline:0;color:#fff;font-size:16px;width:100%}
         .hl-chip small{color:#94a3b8;display:block;font-size:12px}
         .hl-label{font-weight:700;margin:0 0 10px}
-        .hl-field{display:flex;align-items:center;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:4px 16px;margin-bottom:20px}
-        .hl-field input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:15px 0;min-width:0}
+        .hl-field{display:flex;align-items:center;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:4px 16px;margin-bottom:14px}
+        .hl-field input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:10px 0;min-width:0}
         .hl-eye{background:none;border:0;color:#94a3b8;font-size:20px;cursor:pointer}
-        .hl-btn{width:100%;border:0;border-radius:16px;padding:17px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1d9bf0,#2563eb);cursor:pointer}
+        .hl-btn{width:100%;border:0;border-radius:16px;padding:13px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1d9bf0,#2563eb);cursor:pointer}
         .hl-btn:disabled{opacity:.6}
-        .hl-forgot{text-align:center;color:#38bdf8;font-weight:700;margin:22px 0 8px}
+        .hl-forgot{text-align:center;color:#38bdf8;font-weight:700;margin:16px 0 6px}
         .hl-reg{text-align:center;color:#94a3b8}
-        .hl-foot{text-align:center;color:#64748b;margin-top:30px;font-size:12px;letter-spacing:2px}
-        .hl-error{background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5;border-radius:12px;padding:12px;margin-bottom:16px}
+        .hl-foot{text-align:center;color:#64748b;margin-top:18px;font-size:12px;letter-spacing:2px}
+        input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #101f3a inset;-webkit-text-fill-color:#fff;caret-color:#fff} .hl-error{background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5;border-radius:12px;padding:12px;margin-bottom:16px}
       `}</style>
       <div className="hl-top">
         <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
@@ -102,3 +102,4 @@ export default function Login() {
     </div>
   );
 }
+
