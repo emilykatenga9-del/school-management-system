@@ -85,7 +85,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
     const results = classStudents.filter(s => marks[s._id] !== '' && marks[s._id] != null)
       .map(s => ({ student: s._id, marksObtained: Math.min(+marks[s._id] || 0, exam.totalMarks), grade: gradeOf(Math.round((+marks[s._id] || 0) / exam.totalMarks * 100)) }));
     const r = await (await fetch(base + '/exams/' + exam._id + '/results', { method:'PATCH', headers: headers(), body: JSON.stringify({ results }) })).json();
-    setMsg(r.success ? 'Marks za ' + exam.subject + ' zhas been saved.' : (r.message || 'Imeshindikana'));
+    const t=r.success ? 'Marks za ' + exam.subject + ' zimehifadhiwa.' : (r.message || 'Imeshindikana'); setMsg(t); alert(t);
     if (r.success) load();
   };
   const saveChars = async () => {
@@ -223,6 +223,7 @@ export default function ResultsSystem({ mode = 'academic' }) {
     </div>
   );
 }
+
 
 
 
