@@ -213,3 +213,7 @@ input,select,textarea{font-size:14px !important}
   #root h3{font-size:14px !important}
   #root small{font-size:11px !important}
 }
+
+/* brand-fix-v5 */
+#root .brand-name{font-size:18px !important;letter-spacing:2px !important;text-align:center !important;line-height:1.1 !important}
+#root .brand-sub{font-size:8px !important;letter-spacing:.3px !important;text-align:center !important;white-space:normal !important;line-height:1.2 !important}
