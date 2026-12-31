@@ -190,3 +190,5 @@ small,.muted,.hero p,.module-box span{font-size:6px}
 h1,.hero h1{font-size:12px}
 h2,.stat-card h2,.module-big{font-size:10px}
 h3,.card-title,.topbar h3,.module-box b{font-size:8px}
+.login-title{font-size:10px;letter-spacing:1px}
+.login-welcome,.login-school,.login-diocese,.login-bottom p,.login-bottom label,.login-bottom input,.login-bottom button{font-size:7px!important}
