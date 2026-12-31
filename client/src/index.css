@@ -171,3 +171,17 @@ body{font-size:14px}
 .module-box{padding:12px;min-height:104px}
 .bottom-nav button,.acad-nav button{font-size:9px;letter-spacing:-.2px}
 }
+body{font-size:11px}
+p,span,div,button,input,select,textarea,label,td,th{font-size:11px}
+small,.muted,.stat-card p,.hero p,.module-box span{font-size:9px}
+h1,.hero h1{font-size:16px;line-height:1.25}
+h2,.stat-card h2{font-size:14px}
+h3,.card-title,.topbar h3{font-size:12px}
+.module-box b{font-size:11px}
+.module-big{font-size:14px}
+.data-table{font-size:10px}
+.admin-side button,.bottom-nav button,.acad-nav button{font-size:10px}
+.side-label{font-size:9px}
+.login-title{font-size:19px}
+.login-welcome{font-size:16px}
+.login-school,.login-diocese{font-size:10px}
