@@ -53,7 +53,7 @@ export default function AcademicDashboard() {
             <p>Master timetable, teacher reports, exams and results are under you.</p>
           </section>
         )}
-        {tab === 'home' && <EventBanner />}
+        {tab === 'home' && }
         {tab === 'home' && <AcademicHome go={go} />}
         {tab === 'timetable' && <TimetablePanel />}
         {tab === 'reports' && <AcademicReports />}
@@ -82,6 +82,7 @@ export default function AcademicDashboard() {
     </div>
   );
 }
+
 
 
 

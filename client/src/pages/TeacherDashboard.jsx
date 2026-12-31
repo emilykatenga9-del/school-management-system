@@ -52,7 +52,7 @@ export default function TeacherDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your teaching reports, assignments and subject marks are here.</p></div></section><EventBanner />
+      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your teaching reports, assignments and subject marks are here.</p></div></section>
       {tab==='home' && <>
         <div className="module-grid">
           <button className="module-box" onClick={()=>go('exams')} style={{textAlign:'left',cursor:'pointer',border:'none',color:'#f8fafc'}}><FileText size={22} color="#2563eb"/><b>Exams for my subjects</b><span className="module-big" style={{color:'#fff'}}>{exams.length}</span><span>{bilaMarks} still have no marks</span></button>
@@ -71,6 +71,7 @@ export default function TeacherDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

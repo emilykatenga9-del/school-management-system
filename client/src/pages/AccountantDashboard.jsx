@@ -77,7 +77,7 @@ export default function AccountantDashboard() {
         <section className="hero"><div>
           <h1>Welcome, {user?.firstName}</h1>
           <p>You record the payments. The Head only views reports.</p>
-        </div></section><EventBanner />
+        </div></section>
         {tab === 'home' && <>
           <div className="module-grid">
             {[[Wallet,'Fees & Payments','Record and edit payments','payments','#2563eb'],
@@ -102,6 +102,7 @@ export default function AccountantDashboard() {
     </div>
   );
 }
+
 
 
 

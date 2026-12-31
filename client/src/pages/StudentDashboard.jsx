@@ -92,7 +92,7 @@ export default function StudentDashboard(){
     </aside>
     <main className="admin-main">
       <div className="topbar"><div><h3 style={{color:'#fff'}}>{labels[tab]}</h3><p style={{color:'#cbd5e1'}}>{user?.firstName} {user?.lastName}</p></div></div>
-      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your assignments, notes, exams and payments are here.</p></div></section><EventBanner />
+      <section className="hero"><div><h1>Welcome, {user?.firstName}</h1><p>Your assignments, notes, exams and payments are here.</p></div></section>
       {tab==='home' && <>
         <div className="module-grid">
           {box('assignments',ClipboardList,'#dc2626','Pending assignments',pending,'of '+asg.length+' total')}
@@ -116,6 +116,7 @@ export default function StudentDashboard(){
     </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} />
   </div>;
 }
+
 
 
 

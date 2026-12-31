@@ -79,7 +79,7 @@ export default function AdminDashboard() {
         {showBell && <div className="card bell-panel"><div className="card-head"><h3 className="card-title"><Megaphone size={20} /> Announcements ({lists.announcements.length})</h3><button className="link-btn" onClick={()=>setShowBell(false)}>Close</button></div>{lists.announcements.slice().reverse().map(a=><div className="ann-row" key={a._id}><b>{a.title}</b><p>{a.content||a.message||""}</p></div>)}{lists.announcements.length===0 && <p className="muted">No announcements.</p>}</div>}        <section className="hero"><div><small>{new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small>
           <h1>Welcome back, {me?.firstName || "Admin"}</h1><p>School summary for today: students, teachers, classes and payments.</p></div>
           <div className="hero-btns"><button onClick={()=>setTab('register')}>New Registration</button><button className="ghost" onClick={()=>setTab('extras')}>View Payments</button></div>
-        </section><EventBanner />
+        </section>
         {msg && <div className="card"><p>{msg}</p></div>}        {me && !me.photo && <div className="card photo-prompt"><div><b>Add your profile picture</b><p>Tap your name circle at the top right, choose a photo.</p></div><label className="upload-btn">Choose Photo<input type="file" accept="image/*" hidden onChange={uploadPhoto} /></label></div>}
         {tab==='overview' && <>
           <div className="stat-grid">{stats.map(([Icon,label,value,sub,color])=>(
@@ -142,6 +142,7 @@ export default function AdminDashboard() {
         </>}
       </main><BottomNav menu={menu} tab={tab} go={setTab} onLogout={() => { logout(); navigate('/login'); }} /></div>);
 }
+
 
 
 

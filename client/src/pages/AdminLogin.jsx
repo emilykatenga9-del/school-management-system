@@ -61,7 +61,7 @@ export default function AdminLogin() {
   const backToLogin = () => { setStep('login'); setError(''); setNotice(''); };
 
   return (
-    <main className="admin-login-page"><SeasonFX />
+    <main className="admin-login-page">
       <div className="admin-login-card">
         <div className="admin-login-logo">
           <span><GraduationCap size={20} /></span><b>SchoolPro</b>
@@ -127,6 +127,7 @@ export default function AdminLogin() {
     </main>
   );
 }
+
 
 
 
