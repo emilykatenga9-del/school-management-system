@@ -36,7 +36,7 @@ export default function Login() {
         .lg-left{background:linear-gradient(160deg,#0a2a5e,#071426);padding:44px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
         .lg-right{background:#0d1526;padding:44px 34px}
         .lg-cap{font-size:84px;line-height:1}
-        input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #16283d inset;-webkit-text-fill-color:#fff}
+        input::-ms-reveal{display:block} input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #16283d inset;-webkit-text-fill-color:#fff}
         @media(max-width:820px){
           .lg-page{padding:12px;align-items:flex-start}
           .lg-card{grid-template-columns:1fr;max-width:340px;border-radius:16px}
@@ -71,8 +71,7 @@ export default function Login() {
             </div>
             <div style={{display:'flex',alignItems:'center',gap:10,background:'#16283d',border:'1px solid #2b425f',borderRadius:16,padding:'4px 14px',marginBottom:16}}>
               <span style={{fontSize:14}}>🔒</span>
-              <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} required style={{...input,padding:'11px 0'}} />
-              <button type="button" onClick={()=>setShowPassword(!showPassword)} style={{background:'none',border:0,color:'#94a3b8',fontSize:15,cursor:'pointer',padding:0}}>👁️</button>
+              <input type="password" placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} required style={{...input,padding:'11px 0'}} />
             </div>
             <button disabled={loading} style={{width:'100%',border:0,borderRadius:16,padding:14,fontSize:15,fontWeight:600,color:'#fff',background:'linear-gradient(90deg,#2563eb,#19b5e6)',cursor:'pointer',fontFamily:font,opacity:loading?.6:1}}>{loading ? 'Signing in...' : 'Sign In  →'}</button>
           </form>
@@ -82,3 +81,4 @@ export default function Login() {
     </div>
   );
 }
+
