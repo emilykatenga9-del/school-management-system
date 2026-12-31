@@ -196,3 +196,17 @@ h3,.card-title,.topbar h3,.module-box b{font-size:8px}
 .admin-side button:hover{background:#14263f;color:#fff}
 .admin-side button.active{background:#c9a227;color:#0d1b33;font-weight:700}
 .admin-side div button{padding-left:38px}
+@media(min-width:821px){
+body,p,span,div,input,select,textarea,label,td,th{font-size:13px}
+button,.hero-btns button,.admin-form button,.admin-side button,.login-bottom button{font-size:12px!important}
+small,.muted,.hero p,.module-box span,.side-label{font-size:11px}
+h1,.hero h1{font-size:22px}
+h2,.stat-card h2{font-size:18px}
+h3,.card-title,.topbar h3{font-size:15px}
+.module-box b{font-size:13px}
+.module-big{font-size:18px}
+.data-table{font-size:12px}
+.login-title{font-size:22px}
+.login-welcome{font-size:18px}
+.login-school,.login-diocese,.login-bottom p,.login-bottom label,.login-bottom input{font-size:12px!important}
+}
