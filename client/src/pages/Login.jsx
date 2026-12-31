@@ -103,7 +103,27 @@ export default function Login() {
         .hl-label{display:none !important}
         .hl-field input{font-size:14px !important}
         .hl-btn{font-size:15px !important;font-weight:600 !important}
-        .hl-forgot,.hl-reg{font-weight:500 !important}`}</style>
+        .hl-forgot,.hl-reg{font-weight:500 !important}        /* heslb-exact-v3 */
+        .hl-top{padding:30px 16px 22px !important}
+        .hl-logo{width:min(300px,78%) !important;justify-content:center !important;padding:12px 10px !important;border-radius:18px !important}
+        .hl-logo img{width:42px !important;height:42px !important}
+        .hl-logo b{font-size:24px !important;font-weight:800 !important}
+        .hl-logo small{display:none !important}
+        .hl-wish{font-size:15px !important;font-weight:700 !important;margin-top:16px !important}
+        .hl-box{width:52px !important}
+        .hl-body{max-width:420px !important;padding:26px 22px !important}
+        .hl-body h1{font-size:20px !important;font-weight:600 !important;text-align:center !important;margin:0 0 6px !important}
+        .hl-sub{font-size:13px !important;text-align:center !important;margin:0 0 22px !important}
+        .hl-chip{height:64px !important;border-radius:16px !important;padding:0 16px !important;margin-bottom:16px !important;box-sizing:border-box !important}
+        .hl-avatar{width:44px !important;height:44px !important;font-size:17px !important;font-weight:700 !important}
+        .hl-chip input{font-size:15px !important;font-weight:600 !important}
+        .hl-chip small{font-size:12px !important}
+        .hl-label{display:none !important}
+        .hl-field{height:56px !important;border-radius:16px !important;padding:0 16px !important;margin-bottom:16px !important;box-sizing:border-box !important}
+        .hl-field input{font-size:15px !important;padding:0 !important}
+        .hl-btn{height:54px !important;border-radius:14px !important;font-size:16px !important;font-weight:600 !important;padding:0 !important}
+        .hl-forgot{font-size:14px !important;font-weight:600 !important;margin:20px 0 10px !important}
+        .hl-reg{font-size:13px !important}`}</style>
       <div className="hl-top">
         <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
         <div className="hl-logo"><img src="/icon-512.png" alt="Newman" /><span><b>NEWMAN</b><small>SAINT JOHN HENRY NEWMAN SCHOOL</small></span></div>
@@ -126,7 +146,7 @@ export default function Login() {
           </div>
           <p className="hl-label">Password</p>
           <div className="hl-field">
-            <input type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e)=>setPassword(e.target.value)} required />
+            <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} required />
             <button type="button" className="hl-eye" onClick={()=>setShowPassword(!showPassword)}>&#128065;</button>
           </div>
           <button className="hl-btn" disabled={loading}>{loading ? 'Signing in...' : 'Sign In →'}</button>
@@ -138,6 +158,7 @@ export default function Login() {
     </div>
   );
 }
+
 
 
 
