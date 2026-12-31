@@ -91,7 +91,19 @@ export default function Login() {
         .hl-btn{padding:12px !important;font-size:15px !important;border-radius:13px !important}
         .hl-forgot{font-size:13px !important;margin:14px 0 5px !important}
         .hl-reg{font-size:13px !important}
-        .hl-foot{font-size:10px !important;margin-top:16px !important}`}</style>
+        .hl-foot{font-size:10px !important;margin-top:16px !important}        /* heslb-font-v2 */
+        .hl-page,.hl-page input,.hl-page button{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif !important;font-weight:400 !important}
+        .hl-logo{max-width:92% !important}
+        .hl-logo b{font-size:20px !important;font-weight:800 !important;white-space:nowrap !important}
+        .hl-logo small{font-size:7px !important;white-space:nowrap !important;letter-spacing:.5px !important}
+        .hl-wish{font-size:15px !important;font-weight:700 !important}
+        .hl-body h1{font-size:21px !important;font-weight:600 !important;text-align:center !important}
+        .hl-sub{font-size:13px !important;text-align:center !important}
+        .hl-chip input{font-size:14px !important;font-weight:500 !important}
+        .hl-label{display:none !important}
+        .hl-field input{font-size:14px !important}
+        .hl-btn{font-size:15px !important;font-weight:600 !important}
+        .hl-forgot,.hl-reg{font-weight:500 !important}`}</style>
       <div className="hl-top">
         <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
         <div className="hl-logo"><img src="/icon-512.png" alt="Newman" /><span><b>NEWMAN</b><small>SAINT JOHN HENRY NEWMAN SCHOOL</small></span></div>
@@ -126,5 +138,6 @@ export default function Login() {
     </div>
   );
 }
+
 
 
