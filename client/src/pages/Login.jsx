@@ -14,11 +14,10 @@ export default function Login() {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   const diff = Math.max(0, new Date('2027-01-01T00:00:00').getTime() - now);
-  const parts = [[Math.floor(diff/86400000),'Days'],[Math.floor(diff/3600000)%24,'Hrs'],[Math.floor(diff/60000)%60,'Min'],[Math.floor(diff/1000)%60,'Sec']];
-  const initial = (savedName[0] || email[0] || 'N').toUpperCase();
+  const d = Math.floor(diff/86400000), h = Math.floor(diff/3600000)%24, m = Math.floor(diff/60000)%60, s = Math.floor(diff/1000)%60;
+  const initials = savedName ? savedName.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase() : (email[0] || 'N').toUpperCase();
   const font = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  const field = {display:'flex',alignItems:'center',gap:12,background:'#101f3a',border:'1px solid #24365a',borderRadius:14,padding:'9px 12px',marginBottom:12};
-  const input = {background:'transparent',border:0,outline:0,color:'#fff',fontSize:14,fontFamily:font,width:'100%',padding:0};
+  const input = {background:'transparent',border:0,outline:0,color:'#fff',fontSize:13,fontFamily:font,width:'100%',height:'auto',margin:0,padding:0,lineHeight:1.3,boxSizing:'border-box'};
 
   const handleSubmit = async (e) => {
     e.preventDefault(); setError(''); setLoading(true);
@@ -34,45 +33,52 @@ export default function Login() {
   };
 
   return (
-    <div style={{minHeight:'100dvh',background:'#081426',color:'#fff',fontFamily:font}}>
-      <style>{`@keyframes nyBlink{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}} input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #101f3a inset;-webkit-text-fill-color:#fff}`}</style>
-      <div style={{background:'linear-gradient(160deg,#1d7ed6,#0b3d91 75%)',padding:'30px 16px 20px',borderRadius:'0 0 28px 28px',textAlign:'center',position:'relative'}}>
-        <div style={{position:'absolute',top:0,left:0,right:0,display:'flex',justifyContent:'space-between',padding:'7px 4px'}}>
-          {Array.from({length:24}).map((_,i)=><span key={i} style={{width:10,height:10,borderRadius:'50%',background:['#facc15','#ef4444','#22c55e','#38bdf8'][i%4],boxShadow:'0 0 10px 3px '+['#facc15','#ef4444','#22c55e','#38bdf8'][i%4],animation:'nyBlink .7s infinite alternate',animationDelay:(i%6)*0.18+'s'}} />)}
-        </div>
-        <div style={{background:'#fff',borderRadius:16,padding:'8px 18px',display:'inline-flex',alignItems:'center',gap:10}}>
-          <img src="/icon-512.png" alt="Newman" style={{width:38,height:38,objectFit:'contain'}} />
-          <span style={{textAlign:'left'}}>
-            <span style={{display:'block',color:'#0b3d91',fontSize:20,fontWeight:800,letterSpacing:2,lineHeight:1}}>NEWMAN</span>
-            <span style={{display:'block',color:'#334155',fontSize:7,letterSpacing:.5,whiteSpace:'nowrap'}}>SAINT JOHN HENRY NEWMAN SCHOOL</span>
-          </span>
-        </div>
-        <div style={{marginTop:14,color:'#facc15',fontWeight:700,fontSize:15}}>✨ Welcoming 2027, Happy New Year to All ✨</div>
-        <div style={{display:'flex',justifyContent:'center',alignItems:'center',gap:6,marginTop:10,fontSize:14}}>
-          {parts.map(([v,l],i)=><span key={l} style={{display:'flex',alignItems:'center',gap:6}}>{i>0 && ':'}<span style={{background:'rgba(2,20,50,.65)',border:'1px solid #38bdf8',borderRadius:11,width:52,padding:'5px 0',display:'block'}}><b style={{fontSize:19,display:'block',lineHeight:1.1}}>{v}</b><small style={{color:'#7dd3fc',fontSize:11}}>{l}</small></span></span>)}
-        </div>
+    <div style={{minHeight:'100dvh',background:'linear-gradient(165deg,#0e5a7d,#0a2e4a 55%)',color:'#fff',fontFamily:font,position:'relative'}}>
+      <style>{`@keyframes nyBlink{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}} input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #16283d inset;-webkit-text-fill-color:#fff}`}</style>
+      <div style={{display:'flex',justifyContent:'space-between',padding:'6px 4px 0'}}>
+        {Array.from({length:24}).map((_,i)=><span key={i} style={{width:9,height:9,borderRadius:'50%',background:['#facc15','#ef4444','#22c55e','#38bdf8'][i%4],boxShadow:'0 0 9px 3px '+['#facc15','#ef4444','#22c55e','#38bdf8'][i%4],animation:'nyBlink .7s infinite alternate',animationDelay:(i%6)*0.18+'s'}} />)}
       </div>
-      <div style={{maxWidth:380,margin:'0 auto',padding:'22px'}}>
-        <h1 style={{fontSize:21,fontWeight:600,textAlign:'center',margin:0}}>Welcome Back{savedName ? ', ' + savedName : ''}</h1>
-        <p style={{fontSize:13,color:'#94a3b8',textAlign:'center',margin:'6px 0 18px'}}>Sign in to Saint John Henry Newman School</p>
-        <form onSubmit={handleSubmit}>
-          {error && <div style={{background:'rgba(239,68,68,.15)',border:'1px solid #ef4444',color:'#fca5a5',borderRadius:12,padding:10,marginBottom:12,fontSize:13}}>{error}</div>}
-          <div style={field}>
-            <div style={{width:38,height:38,borderRadius:'50%',background:'linear-gradient(135deg,#38bdf8,#2563eb)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:16,flex:'none'}}>{initial}</div>
-            <div style={{flex:1,minWidth:0}}>
-              <input type="email" placeholder="Enter your email" value={email} onChange={(e)=>setEmail(e.target.value)} required style={input} />
-              <small style={{color:'#94a3b8',fontSize:11}}>Catholic Diocese of Kigoma</small>
+      <div style={{maxWidth:420,margin:'0 auto',padding:'14px 22px 0'}}>
+        <div style={{display:'flex',alignItems:'center',gap:8}}>
+          <img src="/icon-512.png" alt="Newman" style={{width:26,height:26,objectFit:'contain'}} />
+          <b style={{fontSize:15,letterSpacing:1}}>NEWMAN</b>
+        </div>
+        <h1 style={{fontSize:26,fontWeight:600,margin:'26px 0 6px'}}>Sign In</h1>
+        <div style={{width:44,height:4,borderRadius:99,background:'#e2e8f0'}} />
+        <p style={{color:'#facc15',fontSize:12,fontWeight:700,margin:'12px 0 0'}}>✨ Welcoming 2027, Happy New Year to All · {d}d : {h}h : {m}m : {s}s</p>
+      </div>
+      <div style={{background:'#101c2e',borderRadius:'26px 26px 0 0',marginTop:20,minHeight:'62dvh'}}>
+        <div style={{maxWidth:420,margin:'0 auto',padding:'24px 22px'}}>
+          <div style={{background:'#fff',borderRadius:16,padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'center',gap:10}}>
+            <img src="/icon-512.png" alt="Newman" style={{width:36,height:36,objectFit:'contain'}} />
+            <span>
+              <span style={{display:'block',color:'#0b7ea4',fontSize:22,fontWeight:800,letterSpacing:1,lineHeight:1}}>NEWMAN</span>
+              <span style={{display:'block',color:'#334155',fontSize:7,letterSpacing:.5,whiteSpace:'nowrap'}}>SAINT JOHN HENRY NEWMAN SCHOOL</span>
+            </span>
+          </div>
+          <h2 style={{fontSize:19,fontWeight:600,textAlign:'center',margin:'24px 0 4px'}}>Welcome Back</h2>
+          <p style={{fontSize:12,color:'#94a3b8',textAlign:'center',margin:'0 0 20px'}}>Enter your password to continue</p>
+          <form onSubmit={handleSubmit}>
+            {error && <div style={{background:'rgba(239,68,68,.15)',border:'1px solid #ef4444',color:'#fca5a5',borderRadius:12,padding:10,marginBottom:12,fontSize:12}}>{error}</div>}
+            <div style={{display:'flex',alignItems:'center',gap:12,background:'#16283d',border:'1px solid #2b425f',borderRadius:16,padding:'10px 14px',marginBottom:12}}>
+              <div style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#22b8e6,#0e7fb8)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:600,fontSize:15,flex:'none'}}>{initials}</div>
+              <div style={{flex:1,minWidth:0}}>
+                {savedName && <div style={{fontSize:13,fontWeight:600,letterSpacing:.5,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{savedName.toUpperCase()}</div>}
+                <input type="email" placeholder="Enter your email" value={email} onChange={(e)=>setEmail(e.target.value)} required style={{...input,color:savedName?'#94a3b8':'#fff',fontSize:savedName?12:13}} />
+              </div>
+              <span style={{color:'#38bdf8',fontSize:18,flex:'none'}}>🛡️</span>
             </div>
-          </div>
-          <div style={field}>
-            <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} required style={{...input,padding:'8px 0'}} />
-            <button type="button" onClick={()=>setShowPassword(!showPassword)} style={{background:'none',border:0,color:'#94a3b8',fontSize:16,cursor:'pointer',padding:0}}>&#128065;</button>
-          </div>
-          <button disabled={loading} style={{width:'100%',border:0,borderRadius:13,padding:13,fontSize:15,fontWeight:600,color:'#fff',background:'linear-gradient(90deg,#1d9bf0,#2563eb)',cursor:'pointer',fontFamily:font,opacity:loading?.6:1}}>{loading ? 'Signing in...' : 'Sign In'}</button>
-        </form>
-        <p style={{textAlign:'center',color:'#38bdf8',fontSize:13,margin:'16px 0 5px'}}>Forgot Password?</p>
-        <p style={{textAlign:'center',color:'#94a3b8',fontSize:13,margin:0}}>Don't have an account? <b style={{color:'#38bdf8'}}>Register</b></p>
-        <p style={{textAlign:'center',color:'#64748b',fontSize:10,letterSpacing:2,marginTop:20}}>FAITH &bull; EDUCATION &bull; SERVICE</p>
+            <div style={{display:'flex',alignItems:'center',gap:10,background:'#16283d',border:'1px solid #2b425f',borderRadius:16,padding:'4px 14px',marginBottom:16}}>
+              <span style={{fontSize:14}}>🔒</span>
+              <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} required style={{...input,padding:'11px 0'}} />
+              <button type="button" onClick={()=>setShowPassword(!showPassword)} style={{background:'none',border:0,color:'#94a3b8',fontSize:15,cursor:'pointer',padding:0}}>👁️</button>
+            </div>
+            <button disabled={loading} style={{width:'100%',border:0,borderRadius:16,padding:15,fontSize:15,fontWeight:600,color:'#fff',background:'linear-gradient(90deg,#19b5e6,#0e7fb8)',cursor:'pointer',fontFamily:font,opacity:loading?.6:1}}>{loading ? 'Signing in...' : 'Sign In  →'}</button>
+          </form>
+          <p style={{textAlign:'center',color:'#38bdf8',fontSize:12,margin:'18px 0 5px'}}>Forgot Password?</p>
+          <p style={{textAlign:'center',color:'#94a3b8',fontSize:12,margin:0}}>Don't have an account? <b style={{color:'#38bdf8'}}>Register</b></p>
+          <p style={{textAlign:'center',color:'#475569',fontSize:9,letterSpacing:2,marginTop:34}}>🔒 NEWMAN · FAITH &bull; EDUCATION &bull; SERVICE</p>
+        </div>
       </div>
     </div>
   );
