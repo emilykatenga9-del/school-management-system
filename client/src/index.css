@@ -210,3 +210,15 @@ h3,.card-title,.topbar h3{font-size:15px}
 .login-welcome{font-size:18px}
 .login-school,.login-diocese,.login-bottom p,.login-bottom label,.login-bottom input{font-size:12px!important}
 }
+@media(max-width:820px){
+.login-content{max-width:320px;margin:0 auto}
+.login-top{padding:10px 12px 8px}
+.login-crest{width:34px;height:34px}
+.login-title{font-size:10px}
+.login-school,.login-diocese{font-size:7px;margin:1px 0}
+.login-bottom{padding:10px 12px}
+.login-welcome{font-size:11px;margin:0 0 2px}
+.login-bottom p,.login-bottom label{font-size:7px}
+.login-bottom input{height:34px;padding:6px 9px;font-size:9px!important}
+.login-bottom button{height:36px;padding:6px;font-size:9px!important}
+}
