@@ -3019,3 +3019,14 @@ input,select,textarea{font-size:14px !important}
 #root h2{font-size:16px !important;font-weight:600 !important}
 #root h3{font-size:15px !important;font-weight:600 !important}
 #root small{font-size:11px !important}
+
+/* mobile-font-v4 */
+@media (max-width:640px){
+  #root{zoom:1}
+  html{font-size:14px !important}
+  #root *{font-size:13px !important;line-height:1.4 !important}
+  #root h1{font-size:18px !important}
+  #root h2{font-size:15px !important}
+  #root h3{font-size:14px !important}
+  #root small{font-size:11px !important}
+}
