@@ -1,95 +1,104 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(localStorage.getItem('newman_email') || '');
+  const [savedName] = useState(localStorage.getItem('newman_name') || '');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const diff = Math.max(0, new Date('2027-01-01T00:00:00').getTime() - now);
+  const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+  const initial = (savedName[0] || email[0] || 'N').toUpperCase();
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+    e.preventDefault(); setError(''); setLoading(true);
     try {
       const user = await login(email, password);
+      localStorage.setItem('newman_email', email);
+      const nm = user.firstName || user.name || user.user?.firstName || user.user?.name || '';
+      if (nm) localStorage.setItem('newman_name', nm);
       navigate('/' + user.role);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to sign in. Try again.');
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   };
 
   return (
-    <div className="login-page">      <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
-      <div className="ny-banner">✨ Welcoming 2027 ✨<br/>🎉 Happy New Year to All 🎉</div>
+    <div className="hl-page">
       <style>{`
-        .login-page{position:relative;overflow:hidden}
-        .ny-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 4px;z-index:10;pointer-events:none}
-        .ny-lights span{width:12px;height:12px;border-radius:50%;background:#facc15;box-shadow:0 0 12px 4px #facc15;animation:nyBlink .7s infinite alternate}
+        .hl-page{min-height:100dvh;background:#071226;color:#fff;position:relative;overflow:hidden}
+        .hl-top{background:linear-gradient(160deg,#1d7ed6,#0b3d91 75%);padding:36px 20px 30px;border-radius:0 0 34px 34px;text-align:center;position:relative}
+        .ny-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 4px}
+        .ny-lights span{width:11px;height:11px;border-radius:50%;background:#facc15;box-shadow:0 0 12px 4px #facc15;animation:nyBlink .7s infinite alternate}
         .ny-lights span:nth-child(4n+2){background:#ef4444;box-shadow:0 0 12px 4px #ef4444}
         .ny-lights span:nth-child(4n+3){background:#22c55e;box-shadow:0 0 12px 4px #22c55e}
         .ny-lights span:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 12px 4px #38bdf8}
         @keyframes nyBlink{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
-        .ny-banner{position:relative;z-index:10;text-align:center;color:#facc15;font-weight:800;font-size:21px;line-height:1.35;padding:30px 10px 2px;text-shadow:0 0 14px rgba(250,204,21,.85);animation:nyGlow 1s infinite alternate}
-        @keyframes nyGlow{from{opacity:.75}to{opacity:1}}
+        .hl-logo{background:#fff;border-radius:20px;padding:10px 24px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+        .hl-logo img{width:54px;height:54px;object-fit:contain}
+        .hl-logo b{color:#0b3d91;font-size:27px;letter-spacing:2px;display:block;line-height:1}
+        .hl-logo small{color:#334155;font-size:9px;letter-spacing:1px}
+        .hl-wish{margin-top:18px;color:#facc15;font-weight:800;font-size:20px;text-shadow:0 0 14px rgba(250,204,21,.85)}
+        .hl-count{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+        .hl-box{background:rgba(2,20,50,.65);border:1px solid #38bdf8;border-radius:14px;width:64px;padding:8px 0;box-shadow:0 0 14px rgba(56,189,248,.35)}
+        .hl-box b{font-size:27px;display:block;line-height:1}
+        .hl-box small{color:#7dd3fc}
+        .hl-body{max-width:460px;margin:0 auto;padding:30px 24px}
+        .hl-body h1{font-size:32px;margin:0 0 8px}
+        .hl-sub{color:#94a3b8;margin:0 0 24px}
+        .hl-chip{display:flex;align-items:center;gap:14px;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:12px 16px;margin-bottom:20px}
+        .hl-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+        .hl-chip input{background:none;border:0;outline:0;color:#fff;font-size:16px;width:100%}
+        .hl-chip small{color:#94a3b8;display:block;font-size:12px}
+        .hl-label{font-weight:700;margin:0 0 10px}
+        .hl-field{display:flex;align-items:center;background:#101f3a;border:1px solid #24365a;border-radius:16px;padding:4px 16px;margin-bottom:20px}
+        .hl-field input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:15px 0;min-width:0}
+        .hl-eye{background:none;border:0;color:#94a3b8;font-size:20px;cursor:pointer}
+        .hl-btn{width:100%;border:0;border-radius:16px;padding:17px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1d9bf0,#2563eb);cursor:pointer}
+        .hl-btn:disabled{opacity:.6}
+        .hl-forgot{text-align:center;color:#38bdf8;font-weight:700;margin:22px 0 8px}
+        .hl-reg{text-align:center;color:#94a3b8}
+        .hl-foot{text-align:center;color:#64748b;margin-top:30px;font-size:12px;letter-spacing:2px}
+        .hl-error{background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5;border-radius:12px;padding:12px;margin-bottom:16px}
       `}</style>
-      <div className="login-content">
-        <div className="login-top">
-          <img className="login-crest" src="/icon-512.png" alt="Newman" />
-          <h1 className="login-title">NEWMAN</h1>
-          <div className="login-divider"><span></span><i></i><span></span></div>
-          <p className="login-school">Saint John Henry Newman School,</p>
-          <p className="login-diocese">Catholic Diocese of Kigoma</p>
+      <div className="hl-top">
+        <div className="ny-lights">{Array.from({length:24}).map((_,i)=><span key={i} style={{animationDelay:(i%6)*0.18+'s'}} />)}</div>
+        <div className="hl-logo"><img src="/icon-512.png" alt="Newman" /><span><b>NEWMAN</b><small>SAINT JOHN HENRY NEWMAN SCHOOL</small></span></div>
+        <div className="hl-wish">✨ Welcoming 2027, Happy New Year to All ✨</div>
+        <div className="hl-count">
+          <div className="hl-box"><b>{d}</b><small>Days</small></div>:
+          <div className="hl-box"><b>{h}</b><small>Hrs</small></div>:
+          <div className="hl-box"><b>{m}</b><small>Min</small></div>:
+          <div className="hl-box"><b>{s}</b><small>Sec</small></div>
         </div>
-        <div className="login-bottom">
-          <h2 className="login-welcome">Welcome</h2>
-          
-          <form className="login-form" onSubmit={handleSubmit}>
-            {error && <div className="error">{error}</div>}
-            <label className="login-label">Email</label>
-            <div className="login-field"><span className="login-icon">&#9993;</span>
-              <input type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </div>
-            <label className="login-label">Password</label>
-            <div className="login-field"><span className="login-icon">&#128274;</span>
-              <input type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-              <button type="button" className="login-eye" aria-label="Show password" onClick={() => setShowPassword(!showPassword)}>&#128065;</button>
-            </div>
-            <div className="login-row">
-              <label className="login-remember"><input type="checkbox" /> Remember me</label>
-              <span className="login-forgot2">Forgot Password?</span>
-            </div>
-            <button className="login-btn" disabled={loading}>{loading ? 'Signing in...' : <>Sign In <span className="login-arrow">&#8594;</span></>}</button>
-          </form>
-          <p className="login-register">Don't have an account? <b>Register</b></p>
-          <div className="login-divider login-divider2"><span></span><i></i><span></span></div>
-          <p className="login-footer">FAITH &bull; EDUCATION &bull; SERVICE</p>
-        </div>
+      </div>
+      <div className="hl-body">
+        <h1>Welcome Back{savedName ? ', ' + savedName : ''}</h1>
+        <p className="hl-sub">Sign in to Saint John Henry Newman School</p>
+        <form onSubmit={handleSubmit}>
+          {error && <div className="hl-error">{error}</div>}
+          <div className="hl-chip">
+            <div className="hl-avatar">{initial}</div>
+            <div style={{flex:1,minWidth:0}}><input type="email" placeholder="Enter your email" value={email} onChange={(e)=>setEmail(e.target.value)} required /><small>Catholic Diocese of Kigoma</small></div>
+          </div>
+          <p className="hl-label">Password</p>
+          <div className="hl-field">
+            <input type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e)=>setPassword(e.target.value)} required />
+            <button type="button" className="hl-eye" onClick={()=>setShowPassword(!showPassword)}>&#128065;</button>
+          </div>
+          <button className="hl-btn" disabled={loading}>{loading ? 'Signing in...' : 'Sign In →'}</button>
+        </form>
+        <p className="hl-forgot">Forgot Password?</p>
+        <p className="hl-reg">Don't have an account? <b style={{color:'#38bdf8'}}>Register</b></p>
+        <p className="hl-foot">FAITH &bull; EDUCATION &bull; SERVICE</p>
       </div>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
