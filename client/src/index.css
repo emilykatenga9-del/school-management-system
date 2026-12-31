@@ -184,3 +184,9 @@ h3,.card-title,.topbar h3{font-size:11px}
 .login-title{font-size:17px}
 .login-welcome{font-size:14px}
 .login-school,.login-diocese{font-size:8px}
+body,p,span,div,input,select,textarea,label,td,th{font-size:7px}
+button,.hero-btns button,.admin-form button,.bottom-nav button,.acad-nav button,.admin-side button,.login-bottom button{font-size:7px!important}
+small,.muted,.hero p,.module-box span{font-size:6px}
+h1,.hero h1{font-size:12px}
+h2,.stat-card h2,.module-big{font-size:10px}
+h3,.card-title,.topbar h3,.module-box b{font-size:8px}
