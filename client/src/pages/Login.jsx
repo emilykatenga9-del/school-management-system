@@ -51,8 +51,8 @@ export default function Login() {
           <div style={{background:'#fff',borderRadius:16,padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'center',gap:10}}>
             <img src="/icon-512.png" alt="Newman" style={{width:36,height:36,objectFit:'contain'}} />
             <span>
-              <span style={{display:'block',color:'#0b7ea4',fontSize:22,fontWeight:800,letterSpacing:1,lineHeight:1}}>NEWMAN</span>
-              <span style={{display:'block',color:'#334155',fontSize:7,letterSpacing:.5,whiteSpace:'nowrap'}}>SAINT JOHN HENRY NEWMAN SCHOOL</span>
+              <span style={{display:'block',color:'#0b7ea4',fontSize:18,fontWeight:800,letterSpacing:2,lineHeight:1.1,textAlign:'center'}}>NEWMAN</span>
+              <span style={{display:'block',color:'#334155',fontSize:8,letterSpacing:.3,lineHeight:1.2,textAlign:'center'}}>SAINT JOHN HENRY NEWMAN SCHOOL</span>
             </span>
           </div>
           <h2 style={{fontSize:19,fontWeight:600,textAlign:'center',margin:'24px 0 4px'}}>Welcome Back</h2>
@@ -80,5 +80,6 @@ export default function Login() {
     </div>
   );
 }
+
 
 
